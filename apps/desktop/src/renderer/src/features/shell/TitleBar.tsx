@@ -20,7 +20,7 @@ export function TitleBar({ electron }: { electron: boolean }) {
   return (
     <header
       className={cn(
-        'drag relative flex h-10 shrink-0 items-center gap-2 border-b border-line bg-surface',
+        'drag relative flex h-11 shrink-0 items-center gap-2 border-b border-line bg-surface',
         electron && isMac ? 'pl-[84px]' : 'pl-3',
         electron && !isMac ? 'pr-[150px]' : 'pr-2',
       )}
@@ -49,7 +49,7 @@ export function TitleBar({ electron }: { electron: boolean }) {
         <button
           type="button"
           onClick={openCommands}
-          className="no-drag flex h-7 w-[340px] items-center gap-2 rounded-[8px] bg-ink/[0.04] px-2.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.06] hover:text-fg-muted"
+          className="no-drag flex h-7 w-[360px] items-center gap-2 rounded-[8px] bg-ink/[0.035] px-2.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.06] hover:text-fg-muted"
         >
           <Search size={13} />
           <span className="flex-1 text-left">Search components and commands…</span>
@@ -75,15 +75,17 @@ export function TitleBar({ electron }: { electron: boolean }) {
                 <Save size={14} />
               </IconButton>
             </Tooltip>
-            <span className="mx-1.5 h-4 w-px bg-line" />
-            <PanelToggle view="code" label="Python" icon={<Code2 size={14} />} shortcut="mod+j" />
-            <PanelToggle
-              view="chat"
-              label="Chat"
-              icon={<MessageSquare size={13} />}
-              shortcut="mod+l"
-            />
-            <span className="mx-1.5 h-4 w-px bg-line" />
+            <span className="mx-2 h-4 w-px bg-line" />
+            <div className="flex h-7 items-center gap-px rounded-[8px] bg-ink/[0.045] p-0.5">
+              <PanelToggle view="code" label="Code" icon={<Code2 size={13} />} shortcut="mod+j" />
+              <PanelToggle
+                view="chat"
+                label="Chat"
+                icon={<MessageSquare size={12} />}
+                shortcut="mod+l"
+              />
+            </div>
+            <span className="mx-2 h-4 w-px bg-line" />
             <RunControl />
           </>
         )}
@@ -115,10 +117,10 @@ function PanelToggle({
         onClick={() => togglePanel(view)}
         aria-pressed={active}
         className={cn(
-          'flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-xs font-medium transition-colors',
+          'flex h-6 items-center gap-1.5 rounded-[6px] px-2.5 text-xs font-medium transition-colors',
           active
-            ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_var(--color-brand-line)]'
-            : 'text-fg-muted hover:bg-hover hover:text-fg',
+            ? 'bg-surface text-fg shadow-[0_0_0_1px_var(--color-line),0_1px_2px_rgb(28_25_23/0.08)]'
+            : 'text-fg-subtle hover:text-fg',
         )}
       >
         {icon}

@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { Button, cx, REPO } from '../ui'
 
 const LINKS = [
-  ['#story', 'How it works'],
-  ['#flock', 'Features'],
+  ['#product', 'Product'],
+  ['#features', 'Features'],
   ['#download', 'Download'],
   ['#faq', 'FAQ'],
 ] as const
@@ -28,8 +28,8 @@ export function Nav() {
         )}
       >
         <a href="#top" className="flex items-center gap-2 no-underline" aria-label="Shepherd, home">
-          <LogoMark size={34} />
-          <span className="font-display text-[24px] leading-none tracking-[-0.01em]">Shepherd</span>
+          <LogoMark size={28} />
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">Shepherd</span>
         </a>
         <nav aria-label="Sections" className="mx-auto hidden gap-1 md:flex">
           {LINKS.map(([href, label]) => (

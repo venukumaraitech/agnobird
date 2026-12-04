@@ -17,10 +17,11 @@ import { IconButton } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { cn } from '@/lib/cn'
-import { KindIcon, KindTile } from '@/lib/kinds'
+import { KindTile } from '@/lib/kinds'
 import {
   AlertCircle,
   AlertTriangle,
+  CheckCircle2,
   ChevronRight,
   Copy,
   Info,
@@ -386,27 +387,46 @@ function FlowOverview() {
           />
         </div>
 
-        <div className="border-t border-line px-4 py-3">
-          <div className="mb-2 text-xs font-medium text-fg-muted">Components</div>
+        <div className="border-t border-line px-3 py-3">
+          <div className="mb-1.5 flex items-center justify-between px-1">
+            <span className="text-xs font-medium text-fg-muted">Components</span>
+            <span className="text-[11px] text-fg-faint tabular-nums">
+              {[...counts.entries()]
+                .map(
+                  ([kind, n]) =>
+                    `${n} ${kind ? (n === 1 ? KINDS[kind].label : KINDS[kind].plural).toLowerCase() : 'other'}`,
+                )
+                .join(' · ')}
+            </span>
+          </div>
           {counts.size === 0 ? (
-            <p className="text-xs text-fg-subtle">
-              Nothing here yet. Drag something in from the left.
+            <p className="px-1 text-xs text-fg-subtle">
+              Nothing here yet. Drag a component in from the left, or press{' '}
+              <span className="font-medium text-fg-muted">Ctrl K</span> to search.
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-1.5">
-              {[...counts.entries()].map(([kind, n]) => (
-                <div
-                  key={kind ?? 'unknown'}
-                  className="flex items-center gap-2 rounded-[8px] bg-ink/[0.025] px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
-                >
-                  <KindIcon kind={kind} size={14} />
-                  <span className="flex-1 truncate text-xs text-fg-muted">
-                    {kind ? KINDS[kind].plural : 'Unknown'}
-                  </span>
-                  <span className="text-sm font-semibold text-fg tabular-nums">{n}</span>
-                </div>
-              ))}
-            </div>
+            <ul>
+              {Object.entries(flow.components).map(([id, c]) => {
+                const e = catalog?.get(c.type)
+                return (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => select([id])}
+                      className="flex h-9 w-full items-center gap-2.5 rounded-[7px] px-1.5 text-left hover:bg-hover"
+                    >
+                      <KindTile kind={e?.kind} size={22} />
+                      <span className="min-w-0 flex-1 truncate text-sm text-fg">
+                        {titleOf(c, e)}
+                      </span>
+                      <span className="text-[11px] text-fg-faint">
+                        {e ? KINDS[e.kind].label : ''}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
           )}
         </div>
 
@@ -416,7 +436,9 @@ function FlowOverview() {
             {problems.length > 0 && <span className="text-fg-faint">· {problems.length}</span>}
           </div>
           {problems.length === 0 && notes.length === 0 && (
-            <p className="px-1 text-xs text-fg-subtle">No problems. Nice.</p>
+            <p className="flex items-center gap-1.5 px-1 text-xs text-fg-subtle">
+              <CheckCircle2 size={13} className="text-success" /> No problems found
+            </p>
           )}
           {[...problems, ...notes].map((d, i) => {
             const c = flow.components[d.componentId]

@@ -66,7 +66,7 @@ export function Chapter({
     <header className={cx('max-w-190', center && 'mx-auto text-center', className)}>
       <p
         className={cx(
-          'flex items-center gap-3 text-[12.5px] font-medium tracking-[0.16em] text-fg-subtle uppercase',
+          'flex items-center gap-3 text-[13px] font-medium text-brand',
           center && 'justify-center',
         )}
       >
@@ -76,13 +76,13 @@ export function Chapter({
         {n !== undefined && <span className="h-px w-8 flex-none bg-line-strong" />}
         {label}
       </p>
-      <h2 className="mt-5 font-display text-[clamp(40px,5.6vw,72px)] leading-[0.98] tracking-[-0.02em] text-balance [&_em]:text-brand [&_em]:italic">
+      <h2 className="mt-4 text-[clamp(34px,4.4vw,54px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance [&_em]:font-display [&_em]:font-normal [&_em]:tracking-[-0.01em] [&_em]:text-brand [&_em]:italic">
         {title}
       </h2>
       {children && (
         <p
           className={cx(
-            'mt-6 text-[18px] leading-[1.6] text-fg-muted',
+            'mt-5 text-[17.5px] leading-[1.65] text-fg-muted',
             center && 'mx-auto max-w-160',
           )}
         >
@@ -105,26 +105,37 @@ export function Wrap({ className, children }: { className?: string; children: Re
   return <div className={cx('mx-auto w-[min(1200px,100%-48px)]', className)}>{children}</div>
 }
 
+/** A product screenshot in a quiet window frame. */
 export function Shot({
   src,
   alt,
-  width,
-  height,
+  className,
+  eager,
+  width = 2400,
+  height = 1500,
 }: {
   src: string
   alt: string
-  width: number
-  height: number
+  className?: string
+  eager?: boolean
+  width?: number
+  height?: number
 }) {
   return (
-    <figure className="m-0 overflow-hidden rounded-[14px] border border-line-strong bg-surface shadow-card">
+    <figure
+      className={cx(
+        'm-0 overflow-hidden rounded-[14px] bg-surface p-1.5 shadow-[0_0_0_1px_rgb(28_25_23/0.08),0_2px_4px_rgb(28_25_23/0.04),0_40px_80px_-32px_rgb(28_25_23/0.35)]',
+        className,
+      )}
+    >
       <img
-        className="block h-auto w-full"
+        className="block h-auto w-full rounded-[9px] border border-line"
         src={asset(src)}
         alt={alt}
         width={width}
         height={height}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
       />
     </figure>
   )

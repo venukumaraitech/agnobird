@@ -52,8 +52,20 @@ function PaletteFull() {
 
   return (
     <aside className="flex h-full w-[264px] shrink-0 flex-col border-r border-line bg-surface">
-      <div className="flex items-center gap-1 px-3 pt-3 pb-2">
-        <div className="relative min-w-0 flex-1">
+      <div className="flex h-11 items-center justify-between pr-2 pl-4">
+        <span className="text-[12.5px] font-semibold text-fg">Components</span>
+        <Tooltip content="Collapse components" shortcut="mod+b">
+          <IconButton
+            size="sm"
+            aria-label="Collapse components"
+            onClick={() => useUi.getState().setPaletteCollapsed(true)}
+          >
+            <PanelLeftClose size={15} />
+          </IconButton>
+        </Tooltip>
+      </div>
+      <div className="px-3 pb-3">
+        <div className="relative">
           <Search
             size={13}
             className="pointer-events-none absolute top-2.5 left-2.5 text-fg-faint"
@@ -75,19 +87,9 @@ function PaletteFull() {
             </button>
           )}
         </div>
-        <Tooltip content="Collapse components" shortcut="mod+b">
-          <IconButton
-            size="sm"
-            aria-label="Collapse components"
-            onClick={() => useUi.getState().setPaletteCollapsed(true)}
-            className="-mr-1"
-          >
-            <PanelLeftClose size={15} />
-          </IconButton>
-        </Tooltip>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto border-t border-line px-2 pb-4">
         {query ? (
           <div className="pt-1">
             {results.length === 0 && (
@@ -101,7 +103,10 @@ function PaletteFull() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-3 gap-1.5 px-1 pt-1 pb-3">
+            <div className="px-2 pt-3 pb-1.5 text-[11px] font-medium text-fg-subtle">
+              Building blocks
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 px-1 pb-3">
               {HERO.map((kind) => {
                 const entry = catalog.ofKind(kind)[0]
                 if (!entry) return null
@@ -112,15 +117,18 @@ function PaletteFull() {
                       draggable
                       onDragStart={(e) => setDragPayload(e, entry.type)}
                       onClick={() => place(entry)}
-                      className="group flex cursor-grab flex-col items-center gap-2 rounded-[10px] bg-ink/[0.025] px-1 pt-3 pb-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-all duration-150 hover:-translate-y-px hover:bg-ink/[0.045] active:cursor-grabbing"
+                      className="group flex cursor-grab flex-col items-center gap-2 rounded-[10px] bg-surface px-1 pt-3 pb-2.5 shadow-[inset_0_0_0_1px_var(--color-line),0_1px_2px_rgb(28_25_23/0.04)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_var(--color-line-strong),0_2px_6px_-2px_rgb(28_25_23/0.12)] active:cursor-grabbing"
                       style={{ ['--k' as string]: kindColor(kind) }}
                     >
-                      <KindTile kind={kind} size={32} />
+                      <KindTile kind={kind} size={28} />
                       <span className="text-xs font-medium text-fg">{KINDS[kind].label}</span>
                     </button>
                   </Tooltip>
                 )
               })}
+            </div>
+            <div className="mt-1 border-t border-line px-2 pt-3 pb-1.5 text-[11px] font-medium text-fg-subtle">
+              Library
             </div>
             {PALETTE_KINDS.filter((k) => !HERO.includes(k)).map((kind) => (
               <KindSection
@@ -146,7 +154,7 @@ function KindSection({
   items: CatalogComponent[]
   onBrowse: () => void
 }) {
-  const [open, setOpen] = useState(kind === 'model' || kind === 'toolkit')
+  const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
   const featured = items.filter(isFeatured)
   const shown = all ? items : (featured.length ? featured : items).slice(0, PREVIEW)
@@ -156,25 +164,26 @@ function KindSection({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex h-8 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-xs font-semibold text-fg-muted hover:text-fg"
+        className="flex h-8 w-full items-center gap-2.5 rounded-[7px] px-2 text-left text-sm text-fg-muted hover:bg-hover hover:text-fg"
       >
+        <KindIcon kind={kind} size={15} />
+        <span className="flex-1">{KINDS[kind].plural}</span>
+        <span className="text-[11px] text-fg-faint tabular-nums">{items.length}</span>
         <ChevronRight
           size={13}
           className={cn('text-fg-faint transition-transform duration-150', open && 'rotate-90')}
         />
-        <span className="flex-1">{KINDS[kind].plural}</span>
-        <span className="text-[10.5px] font-normal text-fg-faint tabular-nums">{items.length}</span>
       </button>
       {open && (
-        <div className="pb-1">
+        <div className="mb-1 ml-[15px] border-l border-line pb-1 pl-1.5">
           {shown.map((c) => (
-            <PaletteItem key={c.type} entry={c} />
+            <PaletteItem key={c.type} entry={c} quiet />
           ))}
           {hidden > 0 && (
             <button
               type="button"
               onClick={() => (items.length > 40 ? onBrowse() : setAll(true))}
-              className="ml-2 flex h-7 items-center rounded-[6px] px-2 text-xs text-fg-subtle hover:bg-hover hover:text-fg"
+              className="flex h-7 items-center rounded-[6px] px-2 text-xs font-medium text-brand hover:bg-hover"
             >
               Show {hidden} more
             </button>
@@ -189,10 +198,13 @@ function PaletteItem({
   entry,
   showKind,
   onDone,
+  quiet,
 }: {
   entry: CatalogComponent
   showKind?: boolean
   onDone?: () => void
+  /** Inside a section: the section already shows the kind, so no icon. */
+  quiet?: boolean
 }) {
   return (
     <button
@@ -205,9 +217,12 @@ function PaletteItem({
         onDone?.()
       }}
       title={entry.description ?? entry.type}
-      className="group flex h-8 w-full cursor-grab items-center gap-2.5 rounded-[7px] px-2 text-left text-sm text-fg-muted transition-colors duration-100 hover:bg-hover hover:text-fg active:cursor-grabbing"
+      className={cn(
+        'group flex w-full cursor-grab items-center gap-2.5 rounded-[7px] px-2 text-left text-fg-muted transition-colors duration-100 hover:bg-hover hover:text-fg active:cursor-grabbing',
+        quiet ? 'h-7 text-[12.5px]' : 'h-8 text-sm',
+      )}
     >
-      <KindIcon kind={entry.kind} size={14} />
+      {!quiet && <KindIcon kind={entry.kind} size={14} />}
       <span className="flex-1 truncate">{labelFor(entry)}</span>
       {showKind && <span className="text-[10.5px] text-fg-faint">{KINDS[entry.kind].label}</span>}
     </button>
@@ -246,9 +261,9 @@ function PaletteRail() {
               onDragStart={(e) => setDragPayload(e, entry.type)}
               onClick={() => place(entry)}
               aria-label={`Add ${KINDS[kind].label}`}
-              className="flex size-10 cursor-grab items-center justify-center rounded-[10px] transition-transform duration-150 hover:-translate-y-px active:cursor-grabbing"
+              className="flex size-9 cursor-grab items-center justify-center rounded-[8px] transition-colors hover:bg-hover active:cursor-grabbing"
             >
-              <KindTile kind={kind} size={32} />
+              <KindTile kind={kind} size={26} />
             </button>
           </Tooltip>
         )

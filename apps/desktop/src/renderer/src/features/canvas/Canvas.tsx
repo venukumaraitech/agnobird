@@ -13,7 +13,6 @@ import {
   type EdgeChangeset,
   type FitViewOptions,
   type IsValidConnection,
-  MiniMap,
   NodeChangeset,
   ReactFlow,
   ReactFlowProvider,
@@ -40,6 +39,8 @@ function fitOptions(duration: number): FitViewOptions {
   return {
     duration,
     maxZoom: 1,
+    // Keep nodes readable when a side panel narrows the canvas; pan to see the rest.
+    minZoom: 0.7,
     // Pixels: xyflow reads a bare number as px, not a fraction.
     padding: { top: 56, bottom: 72, left: 48, right: right + 48 },
   }
@@ -300,20 +301,9 @@ function CanvasInner() {
       >
         <Background
           variant={BackgroundVariant.Dots}
-          gap={20}
-          size={1.2}
-          color="rgb(28 25 23 / 0.16)"
-        />
-        <MiniMap
-          position="bottom-right"
-          pannable
-          zoomable
-          nodeColor={(n) => (n.selected ? 'var(--color-brand)' : '#d6d3d1')}
-          nodeStrokeWidth={0}
-          nodeBorderRadius={6}
-          maskColor="rgb(247 246 244 / 0.7)"
-          className="minimap"
-          style={{ width: 168, height: 108 }}
+          gap={22}
+          size={1.1}
+          color="rgb(28 25 23 / 0.13)"
         />
         <ZoomControls />
       </ReactFlow>

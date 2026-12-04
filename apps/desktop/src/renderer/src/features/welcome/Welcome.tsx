@@ -10,8 +10,9 @@ import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { host } from '@/host'
 import { KindTile } from '@/lib/kinds'
-import { ArrowUpRight, FolderOpen, Plus } from '@/lib/ui-icons'
+import { ArrowUpRight, Code2, FolderOpen, KeyRound, Plus, Search } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
+import { useUi } from '@/store/ui'
 import { newProject, openProject } from './actions'
 import { FlowPreview } from './FlowPreview'
 
@@ -46,8 +47,8 @@ export function Welcome() {
       <div className="relative mx-auto flex w-full max-w-[1120px] flex-col px-12 pt-[8vh] pb-16">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <LogoMark size={40} />
-            <h1 className="mt-6 text-[34px] leading-[1.15] font-semibold tracking-[-0.03em] text-fg">
+            <LogoMark size={32} />
+            <h1 className="mt-5 text-[32px] leading-[1.15] font-semibold tracking-[-0.03em] text-fg">
               What will you build today?
             </h1>
             <p className="mt-3 max-w-[540px] text-[15px] leading-[1.6] text-fg-subtle">
@@ -118,6 +119,47 @@ export function Welcome() {
               )
             })}
           </div>
+        </section>
+
+        <section className="mt-12 grid grid-cols-3 gap-4 border-t border-line pt-8">
+          {[
+            {
+              icon: <KeyRound size={15} />,
+              title: 'Add a model key',
+              body: 'Keys live in your project’s .env file and never leave your computer.',
+              action: 'Manage keys',
+              onClick: () => useUi.getState().setKeys({ open: true }),
+            },
+            {
+              icon: <Search size={15} />,
+              title: 'Find anything',
+              body: 'Search all 342 Agno components and every command from one box.',
+              action: 'Open search',
+              onClick: () => useUi.getState().openCommands(),
+            },
+            {
+              icon: <Code2 size={15} />,
+              title: 'Plain Python out',
+              body: 'Every project is a normal uv project you can open and run without Shepherd.',
+              action: 'Open a folder',
+              onClick: () => void openProject(),
+            },
+          ].map((c) => (
+            <div key={c.title}>
+              <div className="flex items-center gap-2 text-sm font-medium text-fg">
+                <span className="text-fg-subtle">{c.icon}</span>
+                {c.title}
+              </div>
+              <p className="mt-1.5 text-xs leading-[1.6] text-fg-subtle">{c.body}</p>
+              <button
+                type="button"
+                onClick={c.onClick}
+                className="mt-2 text-xs font-medium text-brand hover:text-brand-strong"
+              >
+                {c.action} →
+              </button>
+            </div>
+          ))}
         </section>
 
         {recent.length > 0 && (

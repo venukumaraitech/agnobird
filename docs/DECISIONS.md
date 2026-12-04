@@ -305,17 +305,17 @@ Shepherd has **its own look**, light only. It does not copy agno.com or any othe
   app and the website: 24px grid, round caps and joins, 1.75 stroke. Each icon uses the plainest
   picture of its idea (robot head for an agent, people for a team, chip for a model, wrench for a
   tool, open book for knowledge, shield for a guardrail) so it reads at 14px. No third-party icon set.
-- **Mascots and logo**: Shep, a sheepdog in a navy bandana, and the Bleeps, agent-sheep with a
-  screen for eyes in their kind's color. Shepherd's logo *is* Shep's head: both are drawn from
-  the same parts in `packages/icons/src/shep.tsx`, so they can never drift apart. The favicon and
+- **Logo**: Shep, a sheepdog's head, drawn from the parts in `packages/icons/src/shep.tsx`. The favicon and
   the desktop app icon are rendered from that component by `apps/site/scripts/logo.mjs`.
   Below 40px the logo uses a bolder cut (thicker outlines, no fine details) so it stays crisp.
-  Each kind's Bleep wears its own gear (headset, cap, hard hat, goggles, grad cap, shield).
-- **Motion budget**: mascots animate only while on screen and never under reduced motion; sun
-  and clouds are CSS animations. Numbers on the page are checked against the bundled catalog.
-- **Website**: tells Shepherd's story in chapters (a scattered flock, rounded up on the canvas,
-  turned into code, out on a run, brought home), with Instrument Serif headlines (OFL) over
-  Geist, scroll-driven scenes and a fallback still frame for reduced motion.
+- **Screenshots are real**: captured from the app's web build (`pnpm --filter @shepherd/desktop
+  web`). Numbers on the page are checked against the bundled catalog.
+- **App defaults**: the code panel starts closed so the canvas has room; panels toggle from one
+  neutral segmented control, and Run is the only filled button in the title bar.
+- **Website**: product first. The hero is a real screenshot of a team mid-run, then the three
+  takeaways, then one row per job (design, configure, code), each shown with a crop of the app.
+  Headlines are Geist with an Instrument Serif italic accent. Shep is the logo; the cartoon
+  scenes were removed because they made the page read as a toy rather than a tool.
 - **Light only**: no dark theme. One well-made theme beats two half-made ones.
 
 Shepherd uses Agno's name only to say what it builds on, never Agno's logo, wordmark or

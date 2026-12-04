@@ -1,6 +1,5 @@
 import { ArrowDown } from '@shepherd/icons'
 import { type ReactNode, useEffect, useState } from 'react'
-import { FenceScene } from '../brand/Fence'
 import { Reveal } from '../brand/motion'
 import { Button, cx, DOWNLOAD, RELEASES, Wrap } from '../ui'
 
@@ -60,7 +59,7 @@ const SETUP: Array<[string, ReactNode]> = [
   ],
 ]
 
-/** Chapter V: bring them home. A sunset panel with the flock hopping the fence. */
+/** Download: three setup steps, then one card per platform. */
 export function Download() {
   const [mine, setMine] = useState<Os | null>(null)
   useEffect(() => {
@@ -69,31 +68,33 @@ export function Download() {
   }, [])
 
   return (
-    <section id="download" className="pb-36 max-md:pb-24">
+    <section id="download" className="scroll-mt-20 pb-32 max-md:pb-20">
       <Wrap>
-        <Reveal className="relative overflow-hidden rounded-[40px] bg-[radial-gradient(120%_90%_at_50%_0%,#ff9d5c_0%,#ec6a1f_45%,#b8430c_100%)] pt-20 text-white shadow-[0_40px_120px_-40px_rgb(184_67_12/0.7)] max-md:rounded-[28px] max-md:pt-14">
-          <div className="grain pointer-events-none absolute inset-0 opacity-70 mix-blend-overlay" />
+        <Reveal className="relative overflow-hidden rounded-[32px] bg-[#16130f] pt-20 pb-10 text-white shadow-[0_40px_120px_-40px_rgb(28_25_23/0.6)] max-md:rounded-[24px] max-md:pt-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgb(232_89_12/0.28),transparent_70%)]"
+          />
           <div className="relative mx-auto max-w-200 px-6 text-center">
-            <p className="flex items-center justify-center gap-3 text-[12.5px] font-medium tracking-[0.16em] uppercase text-white/75">
-              <span className="text-white">Chapter V</span>
-              <span className="h-px w-8 bg-white/40" />
-              Bring them home
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] tracking-[-0.02em]">
-              Your flock is <em className="italic">waiting.</em>
+            <p className="text-[13px] font-medium text-[#ff9d5c]">Download</p>
+            <h2 className="mt-4 text-[clamp(34px,4.4vw,54px)] leading-[1.05] font-semibold tracking-[-0.035em]">
+              Up and running{' '}
+              <em className="font-display font-normal tracking-[-0.01em] text-[#ff9d5c] italic">
+                in minutes.
+              </em>
             </h2>
             <ol className="mx-auto mt-9 grid max-w-200 grid-cols-3 gap-3 text-left max-md:grid-cols-1">
               {SETUP.map(([title, body], i) => (
                 <li
                   key={title}
-                  className="flex gap-3.5 rounded-2xl border border-white/25 bg-white/10 p-4 backdrop-blur-sm"
+                  className="flex gap-3.5 rounded-2xl border border-white/12 bg-white/[0.04] p-4"
                 >
-                  <span className="grid size-7 flex-none place-items-center rounded-full bg-white font-mono text-[13px] font-semibold text-brand-strong">
+                  <span className="grid size-7 flex-none place-items-center rounded-full bg-white/12 font-mono text-[13px] font-semibold text-white">
                     {i + 1}
                   </span>
                   <span>
                     <span className="block text-[15px] font-semibold">{title}</span>
-                    <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-white/80">
+                    <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-white/65">
                       {body}
                     </span>
                   </span>
@@ -109,12 +110,12 @@ export function Download() {
                 <article
                   key={p.os}
                   className={cx(
-                    'flex flex-col rounded-[22px] border bg-white/95 p-6 text-fg shadow-[0_20px_50px_-24px_rgb(60_20_0/0.6)] backdrop-blur',
-                    mine === p.os ? 'border-white ring-4 ring-white/35' : 'border-white/60',
+                    'flex flex-col rounded-[18px] border bg-white p-6 text-fg',
+                    mine === p.os ? 'border-brand ring-4 ring-brand/30' : 'border-white/60',
                   )}
                 >
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-[30px] leading-none">{p.name}</h3>
+                    <h3 className="text-[20px] font-semibold tracking-[-0.02em]">{p.name}</h3>
                     {mine === p.os && (
                       <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11.5px] font-medium text-brand-strong">
                         Your system
@@ -138,10 +139,6 @@ export function Download() {
                 </article>
               )
             })}
-          </div>
-
-          <div className="relative mt-6">
-            <FenceScene />
           </div>
         </Reveal>
         <p className="mt-6 text-center text-[13px] text-fg-subtle">

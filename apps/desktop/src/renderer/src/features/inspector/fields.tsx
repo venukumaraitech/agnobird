@@ -336,7 +336,7 @@ function TextField({ param, value, onChange }: Omit<FieldProps, 'ownerId'>) {
   const text = typeof value === 'string' ? value : ''
   const secret = SECRET.test(param.name)
   if (secret) return <SecretField param={param} value={value} onChange={onChange} />
-  const placeholder = defaultText(param) || (param.required ? 'Required' : 'Not set')
+  const placeholder = defaultText(param) || (param.required ? 'Required' : 'Default')
   if (MULTILINE.has(param.name)) {
     return (
       <AutoTextarea
@@ -399,7 +399,7 @@ function NumberInput({
     <Input
       inputMode={integer ? 'numeric' : 'decimal'}
       value={shown}
-      placeholder={defaultText(param) || 'Not set'}
+      placeholder={defaultText(param) || 'Default'}
       mono
       onChange={(e) => setDraft(e.target.value)}
       onBlur={(e) => commit(e.target.value)}
@@ -429,7 +429,7 @@ function Select<T extends string | number>({
           className="flex h-8 w-full items-center justify-between rounded-[7px] bg-ink/[0.035] px-2.5 text-sm text-fg shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
         >
           <span className={cn('truncate', !current && 'text-fg-faint')}>
-            {current?.label ?? 'Not set'}
+            {current?.label ?? 'Default'}
           </span>
           <ChevronDown size={14} className="text-fg-subtle" />
         </button>

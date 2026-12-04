@@ -16,7 +16,12 @@ export const Input = forwardRef<
 >(({ className, mono, ...props }, ref) => (
   <input
     ref={ref}
-    className={cn(field, 'h-8', mono && 'font-mono text-xs', className)}
+    className={cn(
+      field,
+      'h-8',
+      mono && 'font-mono text-xs placeholder:font-sans placeholder:text-sm',
+      className,
+    )}
     spellCheck={false}
     {...props}
   />
@@ -53,7 +58,7 @@ export const AutoTextarea = forwardRef<
       className={cn(
         field,
         'resize-none py-1.5 leading-[18px]',
-        mono && 'font-mono text-xs',
+        mono && 'font-mono text-xs placeholder:font-sans placeholder:text-sm',
         className,
       )}
       {...props}

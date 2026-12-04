@@ -54,14 +54,14 @@ const QUESTIONS: Array<[string, ReactNode]> = [
 
 export function Faq() {
   return (
-    <section id="faq" className="pb-36 max-md:pb-24">
+    <section id="faq" className="scroll-mt-20 border-t border-line pt-32 pb-32 max-md:py-20">
       <Wrap className="grid grid-cols-[5fr_7fr] gap-16 max-lg:grid-cols-1 max-lg:gap-10">
         <Reveal>
           <Chapter
-            label="Questions"
+            label="FAQ"
             title={
               <>
-                Good to <em>know.</em>
+                Questions, <em>answered.</em>
               </>
             }
           />

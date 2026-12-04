@@ -14,9 +14,9 @@ interface Persisted {
 const KEY = 'shepherd.ui'
 const DEFAULTS: Persisted = {
   paletteCollapsed: null,
-  panelOpen: true,
+  panelOpen: false,
   panelView: 'code',
-  panelWidth: 520,
+  panelWidth: 440,
 }
 
 function load(): Persisted {
@@ -55,7 +55,7 @@ interface UiStore extends Persisted {
   setCodeFile(path: string | null): void
 }
 
-export const PANEL_WIDTH = { min: 360, max: 960, default: 520 }
+export const PANEL_WIDTH = { min: 360, max: 960, default: 440 }
 
 export const useUi = create<UiStore>((set, get) => ({
   ...load(),

@@ -5,7 +5,7 @@ canvas and get real, idiomatic Agno Python.
 
 **[Website](https://venukumaraitech.github.io/agnobird/) · [Download](https://github.com/venukumaraitech/agnobird/releases/latest)**
 
-![Shepherd running a team: the canvas shows who is working while the chat streams the answer](apps/site/public/assets/img/hero-live.webp)
+![Shepherd running a team: the canvas shows who is working while the chat streams the answer](apps/site/public/assets/img/app-run.webp)
 
 > Status: **M3 (teams)**. Design flows, get real Agno Python live, run them with one click to
 > chat with your agents, teams and workflows, and watch the canvas show who is working. See [PLAN.md](PLAN.md) for the roadmap and
