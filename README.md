@@ -7,8 +7,8 @@ canvas and get real, idiomatic Agno Python.
 
 ![Shepherd running a team: the canvas shows who is working while the chat streams the answer](apps/site/assets/img/hero-live.webp)
 
-> Status: **M2 (run and chat)**. Design flows, get real Agno Python live, and run them with one
-> click to chat with your agents, teams and workflows. See [PLAN.md](PLAN.md) for the roadmap and
+> Status: **M3 (teams)**. Design flows, get real Agno Python live, run them with one click to
+> chat with your agents, teams and workflows, and watch the canvas show who is working. See [PLAN.md](PLAN.md) for the roadmap and
 > [docs/DECISIONS.md](docs/DECISIONS.md) for why things are the way they are.
 
 ## What works today
@@ -29,6 +29,12 @@ canvas and get real, idiomatic Agno Python.
   starts its AgentOS app on this computer and opens a chat that streams answers, tool calls,
   team members at work and workflow steps. Saving restarts it with your changes. Server logs
   are one click away.
+- **Live activity on the canvas.** While a run streams, the agent, team member or workflow step
+  that is working lights up with what it is doing (thinking, delegating, or the tool it is
+  calling), the edge it is working through animates, and each node shows how long it took.
+  Click a member or step in the chat to find it on the canvas.
+- **Teams.** All four Agno team modes (coordinate, route, broadcast, tasks), each explained in
+  the inspector and shown on the node. Teams can be members of other teams.
 - **Bring your own key.** New agents use NVIDIA NIM by default. The first Run asks for the keys
   your components need, links to where you get them, and keeps them in the project's
   git-ignored `.env`, never in the flow or the generated code.
