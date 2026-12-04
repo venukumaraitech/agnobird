@@ -3,8 +3,8 @@
 **The visual IDE for [Agno](https://docs.agno.com).** Design agents, teams and workflows on a
 canvas and get real, idiomatic Agno Python.
 
-> Status: **M0 (foundation)**. The editor, catalog and document model work. Code generation (M1)
-> and running flows through AgentOS (M2) come next. See [PLAN.md](PLAN.md) for the roadmap and
+> Status: **M1 (code generation)**. Design flows and get real, Ruff-formatted Agno Python live.
+> Running flows through AgentOS (M2) comes next. See [PLAN.md](PLAN.md) for the roadmap and
 > [docs/DECISIONS.md](docs/DECISIONS.md) for why things are the way they are.
 
 ## What works today
@@ -17,6 +17,12 @@ canvas and get real, idiomatic Agno Python.
 - **Inspector.** Every Agno parameter, grouped the way Agno groups them, with "Essentials" first.
 - **Undo/redo for everything**, live validation, templates, and a ⌘K command palette that can add
   any component by name.
+- **Live Python.** A code panel shows the generated Agno code as you edit. Select a component
+  to see its code; click code to select the component. Saving writes a runnable project:
+  `app.py` (AgentOS), `pyproject.toml` with exactly the packages your components need, and
+  `.env.example` with the API keys they read. Run it with `uv run --env-file .env app.py`.
+- **Verified against real Agno.** Every template's generated project passes `ruff format
+  --check` and `ruff check`, installs from its own `pyproject.toml`, and constructs with Agno.
 - **Projects are plain folders** (`shepherd.json` + `flows/*.flow.json`), easy to diff and commit.
 
 ## Develop

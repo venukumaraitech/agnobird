@@ -3,7 +3,9 @@ import { Toaster } from '@/components/Toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { host } from '@/host'
 import { useDoc } from '@/store/document'
+import { useUi } from '@/store/ui'
 import { Canvas } from './features/canvas/Canvas'
+import { CodePanel } from './features/code/CodePanel'
 import { CommandPalette } from './features/command/CommandPalette'
 import { Inspector } from './features/inspector/Inspector'
 import { Palette } from './features/palette/Palette'
@@ -13,8 +15,28 @@ import { useShortcuts, useWindowTitle } from './features/shell/useShortcuts'
 import { NewProjectDialog } from './features/welcome/NewProjectDialog'
 import { Welcome } from './features/welcome/Welcome'
 
+const PALETTE_W = 264
+const INSPECTOR_W = 340
+const MIN_CANVAS_W = 480
+
+function useWindowWidth(): number {
+  const [width, setWidth] = useState(window.innerWidth)
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return width
+}
+
 export function App() {
   const project = useDoc((s) => s.project)
+  const codeOpen = useUi((s) => s.codeOpen)
+  const codeWidth = useUi((s) => s.codeWidth)
+  const windowWidth = useWindowWidth()
+  // Dock the code panel beside the canvas when the canvas keeps room to work; otherwise it
+  // floats over the canvas' right side so narrow windows stay usable.
+  const docked = windowWidth - PALETTE_W - INSPECTOR_W - codeWidth >= MIN_CANVAS_W
   const [electron, setElectron] = useState(false)
 
   useEffect(() => {
@@ -33,13 +55,21 @@ export function App() {
         <TitleBar electron={electron} />
         {project ? (
           <div className="flex min-h-0 flex-1">
-            <aside className="w-[264px] shrink-0 border-r border-line bg-surface">
+            <aside
+              className="shrink-0 border-r border-line bg-surface"
+              style={{ width: PALETTE_W }}
+            >
               <Palette />
             </aside>
             <main className="relative min-w-0 flex-1">
               <Canvas />
+              {codeOpen && !docked && <CodePanel floating />}
             </main>
-            <aside className="w-[340px] shrink-0 border-l border-line bg-surface">
+            {codeOpen && docked && <CodePanel />}
+            <aside
+              className="shrink-0 border-l border-line bg-surface"
+              style={{ width: INSPECTOR_W }}
+            >
               <Inspector />
             </aside>
           </div>

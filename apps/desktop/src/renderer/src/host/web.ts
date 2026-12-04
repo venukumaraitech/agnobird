@@ -47,6 +47,8 @@ export function createWebHost(): HostApi {
       if (!project) throw new Error('Unknown project')
       project.flows[request.slug] = { flow: request.flow, layout: request.layout }
       persist(store)
+      // No file system in the browser: generated files are only shown, never written.
+      return { written: [], skipped: [] }
     },
     recentProjects: async (): Promise<RecentProject[]> =>
       Object.values(load()).map((p) => ({ path: p.path, name: p.manifest.name, openedAt: 0 })),

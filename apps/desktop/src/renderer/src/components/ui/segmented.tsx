@@ -30,7 +30,7 @@ export function Segmented<T extends string | number | boolean>({
             aria-checked={selected}
             onClick={() => onChange(o.value)}
             className={cn(
-              'h-full flex-1 truncate rounded-[6px] px-2 text-xs capitalize transition-colors duration-100',
+              'h-full min-w-0 flex-auto truncate rounded-[6px] px-1.5 text-xs capitalize transition-colors duration-100',
               selected
                 ? 'bg-raised text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)]'
                 : 'text-fg-subtle hover:text-fg',

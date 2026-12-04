@@ -1,5 +1,5 @@
 import { canRedo, canUndo } from '@shepherd/core'
-import { Redo2, Save, Search, Undo2 } from 'lucide-react'
+import { Code2, Redo2, Save, Search, Undo2 } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { IconButton } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
@@ -15,6 +15,8 @@ export function TitleBar({ electron }: { electron: boolean }) {
   const dirty = useIsDirty()
   const { undo, redo, save } = useDoc.getState()
   const openCommands = useUi((s) => s.openCommands)
+  const codeOpen = useUi((s) => s.codeOpen)
+  const toggleCode = useUi((s) => s.toggleCode)
 
   return (
     <header
@@ -73,6 +75,23 @@ export function TitleBar({ electron }: { electron: boolean }) {
               <IconButton size="sm" disabled={!dirty} onClick={() => void save()} aria-label="Save">
                 <Save size={14} />
               </IconButton>
+            </Tooltip>
+            <span className="mx-1.5 h-4 w-px bg-line" />
+            <Tooltip content={codeOpen ? 'Hide code' : 'Show code'} shortcut="mod+j">
+              <button
+                type="button"
+                onClick={() => toggleCode()}
+                aria-pressed={codeOpen}
+                className={cn(
+                  'flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-xs font-medium transition-colors',
+                  codeOpen
+                    ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_oklch(0.84_0.15_162/0.25)]'
+                    : 'text-fg-muted hover:bg-hover hover:text-fg',
+                )}
+              >
+                <Code2 size={14} />
+                Python
+              </button>
             </Tooltip>
           </>
         )}

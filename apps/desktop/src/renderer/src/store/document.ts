@@ -31,6 +31,7 @@ import {
   writeLayout,
 } from '@shepherd/core'
 import { create } from 'zustand'
+import { generate } from '@/features/code/generated'
 import { host } from '@/host'
 import { toast } from './toasts'
 
@@ -39,6 +40,8 @@ export interface OpenProject {
   name: string
   /** Flow slug inside the project (one flow per project for now). */
   slug: string
+  /** PEP 440 range of Agno versions, from shepherd.json. */
+  agno: string
 }
 
 interface DocStore {
@@ -178,7 +181,12 @@ export const useDoc = create<DocStore>((set, get) => ({
         `Converted from format v${flow.migratedFrom}. Save to keep it.`,
       )
     set((s) => ({
-      project: { path: snapshot.path, name: snapshot.manifest.name, slug },
+      project: {
+        path: snapshot.path,
+        name: snapshot.manifest.name,
+        slug,
+        agno: snapshot.manifest.agno,
+      },
       doc,
       history: createHistory(),
       revision: 0,
@@ -200,17 +208,36 @@ export const useDoc = create<DocStore>((set, get) => ({
   },
 
   async save() {
-    const { project, doc, revision } = get()
+    const { project, doc, revision, catalog } = get()
     if (!project) return
     try {
-      await host.saveFlow({
+      const files = catalog
+        ? generate(doc.flow, catalog, project).files.map(({ path, content, owner }) => ({
+            path,
+            content,
+            owner,
+          }))
+        : []
+      const result = await host.saveFlow({
         projectPath: project.path,
         slug: project.slug,
         flow: writeFlow(doc.flow),
         layout: writeLayout(doc.layout),
+        files,
       })
       set({ savedRevision: revision })
-      toast.quiet('Saved')
+      if (result.skipped.length) {
+        toast.warning(
+          `Saved, but ${result.skipped.length} file${result.skipped.length > 1 ? 's were' : ' was'} not updated`,
+          result.skipped.map((s) => `${s.path}: ${s.reason}`).join('\n'),
+        )
+      } else {
+        toast.quiet(
+          result.written.length
+            ? `Saved · ${result.written.length} Python file${result.written.length > 1 ? 's' : ''} updated`
+            : 'Saved',
+        )
+      }
     } catch (e) {
       toast.error('Save failed', (e as Error).message)
     }

@@ -4,8 +4,10 @@
  */
 import { canRedo, canUndo, deleteComponents, duplicateComponents } from '@shepherd/core'
 import { useDoc } from '@/store/document'
+import { toast } from '@/store/toasts'
 import { useUi } from '@/store/ui'
 import { canvasBridge } from '../canvas/bridge'
+import { generate } from '../code/generated'
 import { newProject, openProject } from '../welcome/actions'
 
 export interface AppCommand {
@@ -112,6 +114,27 @@ export const COMMANDS: AppCommand[] = [
     run: () => {
       const s = useDoc.getState()
       s.select(Object.keys(s.doc.layout.nodes).filter((id) => s.doc.flow.components[id]))
+    },
+  },
+  {
+    id: 'view.code',
+    title: 'Toggle Python code',
+    group: 'View',
+    shortcut: 'mod+j',
+    enabled: hasProject,
+    run: () => useUi.getState().toggleCode(),
+  },
+  {
+    id: 'code.copy',
+    title: 'Copy generated Python',
+    group: 'View',
+    enabled: hasProject,
+    run: () => {
+      const { doc, catalog, project } = useDoc.getState()
+      if (!catalog || !project) return
+      const main = generate(doc.flow, catalog, project).files.find((f) => f.role === 'flow')
+      if (main)
+        void navigator.clipboard.writeText(main.content).then(() => toast.quiet('Python copied'))
     },
   },
   {

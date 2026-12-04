@@ -32,6 +32,11 @@ export function useShortcuts(): void {
         runCommand('project.save')
         return
       }
+      if (mod && key === 'j') {
+        e.preventDefault()
+        runCommand('view.code')
+        return
+      }
       if (mod && key === 'n') {
         e.preventDefault()
         runCommand('project.new')
@@ -77,6 +82,7 @@ export function useShortcuts(): void {
       host.on('menu:select-all', () =>
         isEditingText() ? document.execCommand('selectAll') : runCommand('edit.select-all'),
       ),
+      host.on('menu:toggle-code', () => runCommand('view.code')),
       host.on('menu:command-palette', () => useUi.getState().openCommands()),
     ]
     return () => {

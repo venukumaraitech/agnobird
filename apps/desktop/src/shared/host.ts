@@ -38,13 +38,37 @@ export interface RecentProject {
   openedAt: number
 }
 
+/**
+ * Project-relative path of a generated file: forward slashes, no `..`, no hidden folders
+ * except a top-level `.env.example`, and never Shepherd's own documents.
+ */
+export const GENERATED_FILE_PATH =
+  /^(?!flows\/|shepherd\.json$|\.env$)(?:\.env\.example|[A-Za-z0-9_][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_][A-Za-z0-9_.-]*)*)$/
+
+export const generatedFileSchema = z.object({
+  path: z.string().max(260).regex(GENERATED_FILE_PATH),
+  content: z.string().max(5_000_000),
+  /** `shepherd`: rewritten when changed. `user`: only created, never overwritten. */
+  owner: z.enum(['shepherd', 'user']),
+})
+export type GeneratedFile = z.infer<typeof generatedFileSchema>
+
 export const saveFlowRequestSchema = z.object({
   projectPath: z.string().min(1),
   slug: z.string().regex(/^[a-z0-9][a-z0-9-_]*$/),
   flow: z.string(),
   layout: z.string(),
+  /** The generated Python project (docs/DECISIONS.md, D3, D7). */
+  files: z.array(generatedFileSchema).max(500).default([]),
 })
-export type SaveFlowRequest = z.infer<typeof saveFlowRequestSchema>
+export type SaveFlowRequest = z.input<typeof saveFlowRequestSchema>
+
+export interface SaveResult {
+  /** Files written because they were new or changed. */
+  written: string[]
+  /** Files left alone on purpose, e.g. a file Shepherd would own but that a person wrote. */
+  skipped: Array<{ path: string; reason: string }>
+}
 
 export const createProjectRequestSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -69,6 +93,7 @@ export type HostEvent =
   | 'menu:undo'
   | 'menu:redo'
   | 'menu:select-all'
+  | 'menu:toggle-code'
   | 'menu:command-palette'
 
 export interface HostApi {
@@ -77,7 +102,7 @@ export interface HostApi {
   openProject(path?: string): Promise<ProjectSnapshot | null>
   /** Create a project folder (asks for a location when `parent` is omitted). */
   createProject(request: CreateProjectRequest): Promise<ProjectSnapshot | null>
-  saveFlow(request: SaveFlowRequest): Promise<void>
+  saveFlow(request: SaveFlowRequest): Promise<SaveResult>
   recentProjects(): Promise<RecentProject[]>
   /** Subscribe to host events; returns an unsubscribe function. */
   on(event: HostEvent, listener: () => void): () => void

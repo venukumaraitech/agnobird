@@ -147,6 +147,11 @@ function buildMenu(): void {
       label: 'View',
       submenu: [
         {
+          label: 'Show Python Code',
+          ...shown('CmdOrCtrl+J'),
+          click: () => send('menu:toggle-code'),
+        },
+        {
           label: 'Command Palette…',
           ...shown('CmdOrCtrl+K'),
           click: () => send('menu:command-palette'),
@@ -225,7 +230,7 @@ function registerIpc(): void {
     if (!trustedRoots.has(request.projectPath)) {
       throw new Error('Refusing to write outside a project opened in this session.')
     }
-    await saveFlow(request.projectPath, request.slug, request.flow, request.layout)
+    return saveFlow(request.projectPath, request.slug, request.flow, request.layout, request.files)
   })
 
   ipcMain.on(IPC.documentState, (event, raw: unknown) => {
