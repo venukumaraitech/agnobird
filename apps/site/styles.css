@@ -1,14 +1,14 @@
 /* Shepherd landing page. Light only, Shepherd's own palette: warm stone neutrals, ember accent. */
 
 @font-face {
-  font-family: 'Geist';
-  src: url('assets/fonts/geist.woff2') format('woff2');
+  font-family: "Geist";
+  src: url("assets/fonts/geist.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Geist Mono';
-  src: url('assets/fonts/geist-mono.woff2') format('woff2');
+  font-family: "Geist Mono";
+  src: url("assets/fonts/geist-mono.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -31,8 +31,8 @@
   --shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06);
   --shadow: 0 1px 2px rgb(28 25 23 / 0.05), 0 8px 24px -8px rgb(28 25 23 / 0.12);
   --shadow-lg: 0 2px 4px rgb(28 25 23 / 0.04), 0 30px 80px -24px rgb(28 25 23 / 0.28);
-  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 *,
@@ -48,7 +48,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font: 16px/1.6 var(--sans);
+  font: 16px / 1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -115,10 +115,14 @@ symbol .d {
   padding: 0 16px;
   border-radius: 10px;
   border: 1px solid transparent;
-  font: 500 14px/1 var(--sans);
+  font: 500 14px / 1 var(--sans);
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
 }
 .btn:active {
   transform: translateY(1px);
@@ -132,7 +136,9 @@ symbol .d {
 .btn-brand {
   background: var(--brand);
   color: #fff;
-  box-shadow: 0 1px 2px rgb(194 71 10 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  box-shadow:
+    0 1px 2px rgb(194 71 10 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 .btn-brand:hover {
   background: var(--brand-deep);
@@ -260,7 +266,7 @@ symbol .d {
   position: relative;
 }
 .hero h1 em::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 2%;
   right: 2%;
@@ -461,7 +467,7 @@ h2 {
   background: var(--brand-soft);
   color: var(--brand-deep);
   border: 1px solid rgb(232 89 12 / 0.2);
-  font: 600 15px/1 var(--mono);
+  font: 600 15px / 1 var(--mono);
   margin-bottom: 18px;
 }
 .step h3 {
@@ -514,7 +520,10 @@ h2 {
   border-radius: var(--radius);
   background: var(--canvas);
   border: 1px solid var(--line);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 .card:hover {
   border-color: color-mix(in srgb, var(--k) 35%, transparent);
@@ -608,7 +617,7 @@ h2 {
   margin: 0;
   padding: 20px 0;
   overflow-x: auto;
-  font: 13.5px/1.75 var(--mono);
+  font: 13.5px / 1.75 var(--mono);
   color: var(--ink);
 }
 .editor code {
@@ -660,7 +669,9 @@ h2 {
 }
 .dl.mine {
   border-color: rgb(232 89 12 / 0.45);
-  box-shadow: 0 0 0 4px rgb(232 89 12 / 0.1), var(--shadow);
+  box-shadow:
+    0 0 0 4px rgb(232 89 12 / 0.1),
+    var(--shadow);
 }
 .dl h3 {
   font-size: 20px;
@@ -716,8 +727,8 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary::after {
-  content: '+';
-  font: 400 22px/1 var(--sans);
+  content: "+";
+  font: 400 22px / 1 var(--sans);
   color: var(--subtle);
   transition: transform 0.2s;
 }
