@@ -83,9 +83,13 @@ export function isListParam(catalog: Catalog | undefined, type: string, key: str
   const param = catalog?.param(type, key)
   if (!param) return false
   const t = param.type
-  if (t.kind === 'array') return true
-  return t.kind === 'union' && t.anyOf.some((m) => m.kind === 'array')
+  const isList = (m: typeof t): boolean =>
+    m.kind === 'array' || (m.kind === 'class' && LIST_ALIASES.has(m.name))
+  return isList(t) || (t.kind === 'union' && t.anyOf.some(isList))
 }
+
+/** Agno type aliases that are lists at heart (e.g. `WorkflowSteps = Union[..., List[...]]`). */
+const LIST_ALIASES = new Set(['WorkflowSteps'])
 
 /**
  * Point `from.params[key]` at component `to`. List parameters get the reference appended

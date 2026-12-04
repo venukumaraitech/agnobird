@@ -185,3 +185,30 @@ describe('commands', () => {
     expect(s2.layout.nodes[newAgent]).toEqual({ x: 40, y: 40 })
   })
 })
+
+describe('list aliases', () => {
+  it('treats WorkflowSteps as a list', async () => {
+    const { isListParam, Catalog } = await import('../src')
+    const catalog = new Catalog({
+      format: 1,
+      agno: 'x',
+      components: [
+        {
+          type: 'agno.workflow.Workflow',
+          kind: 'workflow',
+          className: 'Workflow',
+          module: 'agno.workflow',
+          label: 'Workflow',
+          params: [
+            {
+              name: 'steps',
+              type: { kind: 'class', name: 'WorkflowSteps', optional: true },
+              default: null,
+            },
+          ],
+        },
+      ],
+    })
+    expect(isListParam(catalog, 'agno.workflow.Workflow', 'steps')).toBe(true)
+  })
+})

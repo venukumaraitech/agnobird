@@ -1,0 +1,438 @@
+/**
+ * Right-hand inspector: the selected component's parameters, or the flow overview.
+ */
+import { KINDS, labelFor, paramSections } from '@shepherd/catalog'
+import {
+  type CatalogComponent,
+  type Component,
+  type ComponentKind,
+  type Diagnostic,
+  deleteComponents,
+  duplicateComponents,
+  type ParamValue,
+  setParam,
+} from '@shepherd/core'
+import {
+  AlertCircle,
+  AlertTriangle,
+  ChevronRight,
+  Copy,
+  Info,
+  MoreHorizontal,
+  Search,
+  Trash2,
+  X,
+} from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { IconButton } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+import { cn } from '@/lib/cn'
+import { KindIcon, KindTile } from '@/lib/kinds'
+import { useDoc } from '@/store/document'
+import { toast } from '@/store/toasts'
+import { titleOf } from '../canvas/graph'
+import { ParamField } from './fields'
+
+export function Inspector() {
+  const selection = useDoc((s) => s.selection)
+  const components = useDoc((s) => s.doc.flow.components)
+  const selected = selection.filter((id) => components[id])
+  return (
+    <aside className="flex h-full w-[344px] shrink-0 flex-col border-l border-line bg-surface">
+      {selected.length === 1 && selected[0] ? (
+        <ComponentInspector key={selected[0]} id={selected[0]} />
+      ) : selected.length > 1 ? (
+        <MultiInspector ids={selected} />
+      ) : (
+        <FlowOverview />
+      )}
+    </aside>
+  )
+}
+
+// ------------------------------------------------------------------------------ one component
+
+function ComponentInspector({ id }: { id: string }) {
+  const component = useDoc((s) => s.doc.flow.components[id]) as Component
+  const catalog = useDoc((s) => s.catalog)
+  const diagnostics = useDoc((s) => s.diagnostics)
+  const apply = useDoc((s) => s.apply)
+  const entry = catalog?.get(component.type)
+  const [filter, setFilter] = useState('')
+  const own = diagnostics.filter((d) => d.componentId === id)
+
+  const sections = useMemo(() => (entry ? paramSections(entry) : []), [entry])
+  const q = filter.trim().toLowerCase()
+  const filtered = q
+    ? sections
+        .map((s) => ({
+          ...s,
+          params: s.params.filter(
+            (p) => p.name.toLowerCase().includes(q) || p.description?.toLowerCase().includes(q),
+          ),
+        }))
+        .filter((s) => s.params.length)
+    : sections
+
+  const change = (key: string, value: ParamValue | undefined, opts?: { coalesce?: boolean }) => {
+    const state = useDoc.getState()
+    state.apply(setParam(state.doc, state.catalog ?? undefined, id, key, value), {
+      label: `Edit ${key.replace(/_/g, ' ')}`,
+      ...(opts?.coalesce ? { coalesceKey: `${id}.${key}` } : {}),
+    })
+  }
+
+  const totalParams = sections.reduce((n, s) => n + s.params.length, 0)
+
+  return (
+    <>
+      <header className="border-b border-line px-4 pt-3.5 pb-3">
+        <div className="flex items-start gap-3">
+          <KindTile kind={entry?.kind} size={36} />
+          <div className="min-w-0 flex-1 pt-0.5">
+            <div className="truncate text-[15px] font-semibold tracking-[-0.01em] text-fg">
+              {titleOf(component, entry)}
+            </div>
+            <div className="flex items-center gap-1 text-xs text-fg-subtle">
+              {entry ? KINDS[entry.kind].label : 'Unknown'}
+              {entry &&
+                entry.kind !== 'agent' &&
+                entry.kind !== 'team' &&
+                entry.kind !== 'workflow' && (
+                  <span className="text-fg-faint">· {labelFor(entry)}</span>
+                )}
+            </div>
+          </div>
+          <Menu>
+            <MenuTrigger asChild>
+              <IconButton size="sm" aria-label="More actions">
+                <MoreHorizontal size={15} />
+              </IconButton>
+            </MenuTrigger>
+            <MenuContent align="end">
+              <MenuItem
+                icon={<Copy size={14} />}
+                shortcut="mod+d"
+                onSelect={() => {
+                  const state = useDoc.getState()
+                  const created = state.apply(duplicateComponents(state.doc, [id]), {
+                    label: 'Duplicate',
+                  })
+                  if (created.length) state.select(created)
+                }}
+              >
+                Duplicate
+              </MenuItem>
+              <MenuItem
+                icon={<Copy size={14} />}
+                onSelect={() => {
+                  void navigator.clipboard.writeText(component.type)
+                  toast.quiet('Import path copied')
+                }}
+              >
+                Copy import path
+              </MenuItem>
+              <MenuItem
+                danger
+                icon={<Trash2 size={14} />}
+                shortcut="backspace"
+                onSelect={() =>
+                  apply(deleteComponents(useDoc.getState().doc, [id]), {
+                    label: 'Delete component',
+                  })
+                }
+              >
+                Delete
+              </MenuItem>
+            </MenuContent>
+          </Menu>
+        </div>
+        <button
+          type="button"
+          title="Copy import path"
+          onClick={() => {
+            void navigator.clipboard.writeText(component.type)
+            toast.quiet('Import path copied')
+          }}
+          className="mt-2.5 block max-w-full truncate rounded-[5px] bg-white/[0.03] px-1.5 py-0.5 text-left font-mono text-[11px] text-fg-subtle hover:text-fg-muted"
+        >
+          {component.type}
+        </button>
+        {entry?.description && (
+          <p className="mt-2 line-clamp-3 text-xs leading-[17px] text-fg-muted">
+            {entry.description}
+          </p>
+        )}
+      </header>
+
+      {own.length > 0 && (
+        <div className="flex flex-col gap-1 border-b border-line px-3 py-2">
+          {own.map((d, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: diagnostics have no ids
+            <DiagnosticRow key={i} d={d} />
+          ))}
+        </div>
+      )}
+
+      {totalParams > 8 && (
+        <div className="border-b border-line px-3 py-2">
+          <div className="relative">
+            <Search
+              size={13}
+              className="pointer-events-none absolute top-2.5 left-2.5 text-fg-faint"
+            />
+            <Input
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              placeholder={`Filter ${totalParams} settings…`}
+              className="pl-7"
+            />
+            {filter && (
+              <button
+                type="button"
+                onClick={() => setFilter('')}
+                className="absolute top-2 right-2 text-fg-faint hover:text-fg"
+                aria-label="Clear filter"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="min-h-0 flex-1 overflow-y-auto pb-6">
+        {!entry && (
+          <p className="px-4 py-4 text-xs text-fg-subtle">
+            This component type is not in the Agno catalog, so its settings can't be edited here.
+          </p>
+        )}
+        {filtered.map((section, i) => (
+          <Section
+            key={section.title}
+            title={section.title}
+            count={section.params.filter((p) => component.params[p.name] !== undefined).length}
+            defaultOpen={i === 0 || Boolean(q)}
+            forceOpen={Boolean(q)}
+          >
+            {section.params.map((p) => (
+              <ParamField
+                key={p.name}
+                param={p}
+                value={component.params[p.name]}
+                ownerId={id}
+                onChange={(v, opts) => change(p.name, v, opts)}
+              />
+            ))}
+          </Section>
+        ))}
+        {q && filtered.length === 0 && (
+          <p className="px-4 py-6 text-center text-xs text-fg-subtle">
+            No settings match “{filter}”.
+          </p>
+        )}
+      </div>
+    </>
+  )
+}
+
+function Section({
+  title,
+  count,
+  defaultOpen,
+  forceOpen,
+  children,
+}: {
+  title: string
+  count: number
+  defaultOpen: boolean
+  forceOpen: boolean
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(defaultOpen)
+  const isOpen = forceOpen || open
+  return (
+    <section className="border-b border-line last:border-b-0">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="sticky top-0 z-[1] flex h-9 w-full items-center gap-1.5 bg-surface px-3 text-left text-xs font-semibold text-fg-muted hover:text-fg"
+      >
+        <ChevronRight
+          size={13}
+          className={cn('text-fg-faint transition-transform duration-150', isOpen && 'rotate-90')}
+        />
+        <span className="flex-1">{title}</span>
+        {count > 0 && (
+          <span className="rounded-full bg-brand-soft px-1.5 text-[10.5px] font-medium text-brand tabular-nums">
+            {count}
+          </span>
+        )}
+      </button>
+      {isOpen && <div className="pb-2">{children}</div>}
+    </section>
+  )
+}
+
+function DiagnosticRow({ d, onClick }: { d: Diagnostic; onClick?: () => void }) {
+  const Icon =
+    d.severity === 'error' ? AlertCircle : d.severity === 'warning' ? AlertTriangle : Info
+  const color =
+    d.severity === 'error'
+      ? 'text-danger'
+      : d.severity === 'warning'
+        ? 'text-warning'
+        : 'text-fg-subtle'
+  const Tag = onClick ? 'button' : 'div'
+  return (
+    <Tag
+      type={onClick ? 'button' : undefined}
+      onClick={onClick}
+      className={cn(
+        'flex w-full items-start gap-2 rounded-[6px] px-1.5 py-1 text-left text-xs text-fg-muted',
+        onClick && 'hover:bg-hover',
+      )}
+    >
+      <Icon size={13} className={cn('mt-px shrink-0', color)} />
+      <span className="flex-1">{d.message}</span>
+    </Tag>
+  )
+}
+
+// ------------------------------------------------------------------------------ several
+
+function MultiInspector({ ids }: { ids: string[] }) {
+  const apply = useDoc((s) => s.apply)
+  return (
+    <div className="flex flex-col gap-3 p-4">
+      <div className="text-[15px] font-semibold text-fg">{ids.length} components selected</div>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            const state = useDoc.getState()
+            const created = state.apply(duplicateComponents(state.doc, ids), {
+              label: `Duplicate ${ids.length} components`,
+            })
+            state.select(created)
+          }}
+          className="flex h-8 items-center gap-2 rounded-[8px] bg-raised px-3 text-sm text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-overlay"
+        >
+          <Copy size={14} /> Duplicate
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            apply(deleteComponents(useDoc.getState().doc, ids), {
+              label: `Delete ${ids.length} components`,
+            })
+          }
+          className="flex h-8 items-center gap-2 rounded-[8px] px-3 text-sm text-danger hover:bg-danger/10"
+        >
+          <Trash2 size={14} /> Delete
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ------------------------------------------------------------------------------ nothing selected
+
+function FlowOverview() {
+  const flow = useDoc((s) => s.doc.flow)
+  const catalog = useDoc((s) => s.catalog)
+  const diagnostics = useDoc((s) => s.diagnostics)
+  const project = useDoc((s) => s.project)
+  const select = useDoc((s) => s.select)
+  const apply = useDoc((s) => s.apply)
+
+  const counts = new Map<ComponentKind | undefined, number>()
+  for (const c of Object.values(flow.components)) {
+    const k = catalog?.kindOf(c.type)
+    counts.set(k, (counts.get(k) ?? 0) + 1)
+  }
+  const problems = diagnostics.filter((d) => d.severity !== 'info')
+  const notes = diagnostics.filter((d) => d.severity === 'info')
+
+  return (
+    <div className="flex h-full flex-col">
+      <header className="border-b border-line px-4 pt-3.5 pb-3">
+        <div className="text-xs font-medium text-fg-subtle">
+          {project?.name ?? 'Untitled project'}
+        </div>
+        <div className="mt-0.5 text-[15px] font-semibold text-fg">Flow overview</div>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="px-4 py-3">
+          <label
+            className="mb-1.5 block text-xs font-medium text-fg-muted"
+            htmlFor="flow-description"
+          >
+            Description
+          </label>
+          <textarea
+            id="flow-description"
+            value={flow.description ?? ''}
+            placeholder="What does this flow do?"
+            rows={3}
+            onChange={(e) =>
+              apply([{ op: 'setFlowInfo', description: e.target.value || null }], {
+                label: 'Edit description',
+                coalesceKey: 'flow.description',
+              })
+            }
+            className="w-full resize-none rounded-[7px] bg-white/[0.035] px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-faint shadow-[inset_0_0_0_1px_var(--color-line)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_var(--color-brand-soft)] focus:outline-none"
+          />
+        </div>
+
+        <div className="border-t border-line px-4 py-3">
+          <div className="mb-2 text-xs font-medium text-fg-muted">Components</div>
+          {counts.size === 0 ? (
+            <p className="text-xs text-fg-subtle">
+              Nothing here yet. Drag something in from the left.
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 gap-1.5">
+              {[...counts.entries()].map(([kind, n]) => (
+                <div
+                  key={kind ?? 'unknown'}
+                  className="flex items-center gap-2 rounded-[8px] bg-white/[0.025] px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
+                >
+                  <KindIcon kind={kind} size={14} />
+                  <span className="flex-1 truncate text-xs text-fg-muted">
+                    {kind ? KINDS[kind].plural : 'Unknown'}
+                  </span>
+                  <span className="text-sm font-semibold text-fg tabular-nums">{n}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-line px-3 py-3">
+          <div className="mb-1.5 px-1 text-xs font-medium text-fg-muted">
+            Problems{' '}
+            {problems.length > 0 && <span className="text-fg-faint">· {problems.length}</span>}
+          </div>
+          {problems.length === 0 && notes.length === 0 && (
+            <p className="px-1 text-xs text-fg-subtle">No problems. Nice.</p>
+          )}
+          {[...problems, ...notes].map((d, i) => {
+            const c = flow.components[d.componentId]
+            const e: CatalogComponent | undefined = c ? catalog?.get(c.type) : undefined
+            return (
+              // biome-ignore lint/suspicious/noArrayIndexKey: diagnostics have no ids
+              <div key={i}>
+                <DiagnosticRow
+                  d={{ ...d, message: `${c ? titleOf(c, e) : 'Component'}: ${d.message}` }}
+                  onClick={() => select([d.componentId])}
+                />
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
