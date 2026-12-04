@@ -1370,8 +1370,47 @@
      "name": "events_to_skip",
      "type": {
       "items": {
-       "kind": "class",
-       "name": "RunEvent"
+       "enumClass": "agno.run.agent.RunEvent",
+       "kind": "enum",
+       "values": [
+        "RunStarted",
+        "RunContent",
+        "RunContentCompleted",
+        "RunIntermediateContent",
+        "RunCompleted",
+        "RunError",
+        "RunCancelled",
+        "RunPaused",
+        "RunContinued",
+        "PreHookStarted",
+        "PreHookCompleted",
+        "PostHookStarted",
+        "PostHookCompleted",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolCallError",
+        "ReasoningStarted",
+        "ReasoningStep",
+        "ReasoningContentDelta",
+        "ReasoningCompleted",
+        "MemoryUpdateStarted",
+        "MemoryUpdateCompleted",
+        "SessionSummaryStarted",
+        "SessionSummaryCompleted",
+        "ParserModelResponseStarted",
+        "ParserModelResponseCompleted",
+        "OutputModelResponseStarted",
+        "OutputModelResponseCompleted",
+        "ModelRequestStarted",
+        "ModelRequestCompleted",
+        "CompressionStarted",
+        "CompressionCompleted",
+        "CompactionStarted",
+        "CompactionCompleted",
+        "FollowupsStarted",
+        "FollowupsCompleted",
+        "CustomEvent"
+       ]
       },
       "kind": "array",
       "optional": true,
@@ -1936,7 +1975,7 @@
    "description": "ClickHouse-backed database adapter for traces and spans only.",
    "kind": "db",
    "label": "Clickhouse",
-   "module": "agno.db",
+   "module": "agno.db.clickhouse",
    "params": [
     {
      "default": "localhost",
@@ -2056,7 +2095,7 @@
    "pip": [
     "clickhouse-connect"
    ],
-   "type": "agno.db.ClickhouseDb"
+   "type": "agno.db.clickhouse.ClickhouseDb"
   },
   {
    "className": "DynamoDb",
@@ -2067,7 +2106,7 @@
    ],
    "kind": "db",
    "label": "Dynamo",
-   "module": "agno.db",
+   "module": "agno.db.dynamo",
    "params": [
     {
      "default": null,
@@ -2230,588 +2269,7 @@
    "pip": [
     "boto3"
    ],
-   "type": "agno.db.DynamoDb"
-  },
-  {
-   "className": "MongoDb",
-   "kind": "db",
-   "label": "Mongo",
-   "module": "agno.db",
-   "params": [
-    {
-     "default": null,
-     "description": "The MongoDB client to use.",
-     "name": "db_client",
-     "type": {
-      "kind": "class",
-      "name": "MongoClient",
-      "optional": true,
-      "raw": "Optional[MongoClient]"
-     }
-    },
-    {
-     "default": null,
-     "description": "The name of the database to use.",
-     "name": "db_name",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "The database URL to connect to.",
-     "name": "db_url",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store sessions.",
-     "name": "session_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store runs (one document per run).",
-     "name": "runs_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store memories.",
-     "name": "memory_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store metrics.",
-     "name": "metrics_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store the metrics of each agent, team and workflow.",
-     "name": "component_metrics_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store the metrics of each user.",
-     "name": "aggregate_metrics_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store the metrics refreshes.",
-     "name": "metrics_refreshes_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store evaluation runs.",
-     "name": "eval_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store knowledge documents.",
-     "name": "knowledge_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store traces.",
-     "name": "traces_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store spans.",
-     "name": "spans_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store schedules.",
-     "name": "schedules_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store schedule runs.",
-     "name": "schedule_runs_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the collection to store learnings.",
-     "name": "learnings_collection",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "ID of the database.",
-     "name": "id",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    }
-   ],
-   "pip": [
-    "pymongo"
-   ],
-   "type": "agno.db.MongoDb"
-  },
-  {
-   "className": "PostgresDb",
-   "kind": "db",
-   "label": "Postgres",
-   "module": "agno.db",
-   "params": [
-    {
-     "default": null,
-     "description": "The database URL to connect to.",
-     "name": "db_url",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "The SQLAlchemy database engine to use.",
-     "name": "db_engine",
-     "type": {
-      "kind": "class",
-      "name": "Engine",
-      "optional": true,
-      "raw": "Optional[Engine]"
-     }
-    },
-    {
-     "default": null,
-     "description": "The database schema to use.",
-     "name": "db_schema",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store Agent, Team and Workflow sessions.",
-     "name": "session_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store the runs of each session.",
-     "name": "runs_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store memories.",
-     "name": "memory_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store metrics.",
-     "name": "metrics_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store the metrics of each agent, team and workflow.",
-     "name": "component_metrics_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store the metrics of each user.",
-     "name": "aggregate_metrics_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store the metrics refreshes.",
-     "name": "metrics_refreshes_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store evaluation runs data.",
-     "name": "eval_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store knowledge content.",
-     "name": "knowledge_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store run traces.",
-     "name": "traces_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store span events.",
-     "name": "spans_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store schema versions.",
-     "name": "versions_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store components.",
-     "name": "components_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store component configurations.",
-     "name": "component_configs_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store component references.",
-     "name": "component_links_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store learnings.",
-     "name": "learnings_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store cron schedules.",
-     "name": "schedules_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store Company Goals.",
-     "name": "goals_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "name": "sources_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store Company Projects.",
-     "name": "projects_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store Company Tasks.",
-     "name": "tasks_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store schedule run history.",
-     "name": "schedule_runs_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store durable background run jobs.",
-     "name": "job_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "name": "approvals_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "name": "auth_tokens_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "name": "service_accounts_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store MCP OAuth client registrations.",
-     "name": "mcp_oauth_clients_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store MCP OAuth transactions.",
-     "name": "mcp_oauth_transactions_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store MCP OAuth authorization codes.",
-     "name": "mcp_oauth_codes_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store MCP OAuth refresh tokens.",
-     "name": "mcp_oauth_refresh_tokens_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store MCP OAuth signing keys.",
-     "name": "mcp_oauth_keys_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "ID of the database.",
-     "name": "id",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": true,
-     "description": "Whether to automatically create the database schema if it doesn't exist. Set to False if schema is managed externally (e.g., via migrations). Defaults to True.",
-     "name": "create_schema",
-     "type": {
-      "kind": "boolean",
-      "raw": "bool"
-     }
-    },
-    {
-     "default": null,
-     "description": "Name of the table to store sandbox session leases and recovery state. Defaults to \"<session_table>_sandbox_bindings\"; it serves exactly one session table.",
-     "name": "sandbox_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "The agno 3.2.0 name of goals_table.",
-     "name": "products_table",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    }
-   ],
-   "pip": [
-    "sqlalchemy"
-   ],
-   "type": "agno.db.PostgresDb"
+   "type": "agno.db.dynamo.DynamoDb"
   },
   {
    "className": "FirestoreDb",
@@ -3287,6 +2745,199 @@
    "type": "agno.db.json.JsonDb"
   },
   {
+   "className": "MongoDb",
+   "kind": "db",
+   "label": "Mongo",
+   "module": "agno.db.mongo",
+   "params": [
+    {
+     "default": null,
+     "description": "The MongoDB client to use.",
+     "name": "db_client",
+     "type": {
+      "kind": "class",
+      "name": "MongoClient",
+      "optional": true,
+      "raw": "Optional[MongoClient]"
+     }
+    },
+    {
+     "default": null,
+     "description": "The name of the database to use.",
+     "name": "db_name",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "The database URL to connect to.",
+     "name": "db_url",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store sessions.",
+     "name": "session_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store runs (one document per run).",
+     "name": "runs_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store memories.",
+     "name": "memory_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store metrics.",
+     "name": "metrics_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store the metrics of each agent, team and workflow.",
+     "name": "component_metrics_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store the metrics of each user.",
+     "name": "aggregate_metrics_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store the metrics refreshes.",
+     "name": "metrics_refreshes_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store evaluation runs.",
+     "name": "eval_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store knowledge documents.",
+     "name": "knowledge_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store traces.",
+     "name": "traces_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store spans.",
+     "name": "spans_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store schedules.",
+     "name": "schedules_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store schedule runs.",
+     "name": "schedule_runs_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the collection to store learnings.",
+     "name": "learnings_collection",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "ID of the database.",
+     "name": "id",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    }
+   ],
+   "pip": [
+    "pymongo"
+   ],
+   "type": "agno.db.mongo.MongoDb"
+  },
+  {
    "className": "MySQLDb",
    "kind": "db",
    "label": "MySQL",
@@ -3307,10 +2958,15 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -3467,6 +3123,399 @@
     "sqlalchemy"
    ],
    "type": "agno.db.mysql.MySQLDb"
+  },
+  {
+   "className": "PostgresDb",
+   "kind": "db",
+   "label": "Postgres",
+   "module": "agno.db.postgres",
+   "params": [
+    {
+     "default": null,
+     "description": "The database URL to connect to.",
+     "name": "db_url",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "The SQLAlchemy database engine to use.",
+     "name": "db_engine",
+     "type": {
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
+      "optional": true,
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
+     }
+    },
+    {
+     "default": null,
+     "description": "The database schema to use.",
+     "name": "db_schema",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store Agent, Team and Workflow sessions.",
+     "name": "session_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store the runs of each session.",
+     "name": "runs_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store memories.",
+     "name": "memory_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store metrics.",
+     "name": "metrics_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store the metrics of each agent, team and workflow.",
+     "name": "component_metrics_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store the metrics of each user.",
+     "name": "aggregate_metrics_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store the metrics refreshes.",
+     "name": "metrics_refreshes_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store evaluation runs data.",
+     "name": "eval_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store knowledge content.",
+     "name": "knowledge_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store run traces.",
+     "name": "traces_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store span events.",
+     "name": "spans_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store schema versions.",
+     "name": "versions_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store components.",
+     "name": "components_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store component configurations.",
+     "name": "component_configs_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store component references.",
+     "name": "component_links_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store learnings.",
+     "name": "learnings_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store cron schedules.",
+     "name": "schedules_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store Company Goals.",
+     "name": "goals_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "name": "sources_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store Company Projects.",
+     "name": "projects_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store Company Tasks.",
+     "name": "tasks_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store schedule run history.",
+     "name": "schedule_runs_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store durable background run jobs.",
+     "name": "job_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "name": "approvals_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "name": "auth_tokens_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "name": "service_accounts_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store MCP OAuth client registrations.",
+     "name": "mcp_oauth_clients_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store MCP OAuth transactions.",
+     "name": "mcp_oauth_transactions_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store MCP OAuth authorization codes.",
+     "name": "mcp_oauth_codes_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store MCP OAuth refresh tokens.",
+     "name": "mcp_oauth_refresh_tokens_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store MCP OAuth signing keys.",
+     "name": "mcp_oauth_keys_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "ID of the database.",
+     "name": "id",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": true,
+     "description": "Whether to automatically create the database schema if it doesn't exist. Set to False if schema is managed externally (e.g., via migrations). Defaults to True.",
+     "name": "create_schema",
+     "type": {
+      "kind": "boolean",
+      "raw": "bool"
+     }
+    },
+    {
+     "default": null,
+     "description": "Name of the table to store sandbox session leases and recovery state. Defaults to \"<session_table>_sandbox_bindings\"; it serves exactly one session table.",
+     "name": "sandbox_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "The agno 3.2.0 name of goals_table.",
+     "name": "products_table",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    }
+   ],
+   "pip": [
+    "sqlalchemy"
+   ],
+   "type": "agno.db.postgres.PostgresDb"
   },
   {
    "className": "RedisDb",
@@ -3670,10 +3719,15 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -3850,10 +3904,15 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -8049,9 +8108,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -8525,9 +8596,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -8882,9 +8965,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -9448,9 +9543,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -9844,9 +9951,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -10498,9 +10617,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -11150,9 +11281,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -11689,9 +11832,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -12124,9 +12279,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -12723,9 +12890,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -13342,9 +13521,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -13692,9 +13883,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -14303,9 +14506,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -14939,9 +15154,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -15528,9 +15755,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -16137,9 +16376,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -16737,9 +16988,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -17339,9 +17602,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -17923,9 +18198,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -18419,9 +18706,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -18862,9 +19161,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -19472,9 +19783,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -19878,9 +20201,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -20030,7 +20365,7 @@
     }
    ],
    "pip": [
-    "huggingface-hub"
+    "huggingface_hub"
    ],
    "provider": "HuggingFace",
    "type": "agno.models.huggingface.HuggingFace"
@@ -20211,9 +20546,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -20820,9 +21167,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -21421,9 +21780,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -22049,9 +22420,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -22373,9 +22756,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -22966,9 +23361,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -23567,9 +23974,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -24176,9 +24595,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -24775,9 +25206,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -25170,9 +25613,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -25795,9 +26250,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -26387,9 +26854,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -26745,9 +27224,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -27355,9 +27846,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -27955,9 +28458,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -28555,9 +29070,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -29155,9 +29682,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -29756,9 +30295,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -30355,9 +30906,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -30659,9 +31222,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -31275,9 +31850,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -31851,9 +32438,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -32463,9 +33062,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -33030,9 +33641,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -33635,9 +34258,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -34248,9 +34883,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -34853,9 +35500,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -35470,9 +36129,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -36088,9 +36759,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -36721,9 +37404,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -37322,9 +38017,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -37921,9 +38628,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -38531,9 +39250,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -39131,9 +39862,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -39731,9 +40474,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -40331,9 +41086,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -40931,9 +41698,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -41531,9 +42310,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -42132,9 +42923,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -42732,9 +43535,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -43262,9 +44077,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -43889,9 +44716,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -44498,9 +45337,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -45136,9 +45987,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -45747,9 +46610,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -46347,9 +47222,21 @@
      "inherited": true,
      "name": "model_type",
      "type": {
-      "kind": "class",
-      "name": "ModelType",
-      "raw": "ModelType"
+      "enumClass": "agno.metrics.ModelType",
+      "kind": "enum",
+      "raw": "ModelType",
+      "values": [
+       "model",
+       "output_model",
+       "parser_model",
+       "memory_model",
+       "reasoning_model",
+       "session_summary_model",
+       "learning_model",
+       "compression_model",
+       "compaction_model",
+       "followup_model"
+      ]
      }
     },
     {
@@ -50148,10 +51035,16 @@
      "group": "Team execution settings",
      "name": "mode",
      "type": {
-      "kind": "class",
-      "name": "TeamMode",
+      "enumClass": "agno.team.TeamMode",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[TeamMode]"
+      "raw": "Optional[TeamMode]",
+      "values": [
+       "coordinate",
+       "route",
+       "broadcast",
+       "tasks"
+      ]
      }
     },
     {
@@ -51426,12 +52319,95 @@
       "items": {
        "anyOf": [
         {
-         "kind": "class",
-         "name": "RunEvent"
+         "enumClass": "agno.run.agent.RunEvent",
+         "kind": "enum",
+         "values": [
+          "RunStarted",
+          "RunContent",
+          "RunContentCompleted",
+          "RunIntermediateContent",
+          "RunCompleted",
+          "RunError",
+          "RunCancelled",
+          "RunPaused",
+          "RunContinued",
+          "PreHookStarted",
+          "PreHookCompleted",
+          "PostHookStarted",
+          "PostHookCompleted",
+          "ToolCallStarted",
+          "ToolCallCompleted",
+          "ToolCallError",
+          "ReasoningStarted",
+          "ReasoningStep",
+          "ReasoningContentDelta",
+          "ReasoningCompleted",
+          "MemoryUpdateStarted",
+          "MemoryUpdateCompleted",
+          "SessionSummaryStarted",
+          "SessionSummaryCompleted",
+          "ParserModelResponseStarted",
+          "ParserModelResponseCompleted",
+          "OutputModelResponseStarted",
+          "OutputModelResponseCompleted",
+          "ModelRequestStarted",
+          "ModelRequestCompleted",
+          "CompressionStarted",
+          "CompressionCompleted",
+          "CompactionStarted",
+          "CompactionCompleted",
+          "FollowupsStarted",
+          "FollowupsCompleted",
+          "CustomEvent"
+         ]
         },
         {
-         "kind": "class",
-         "name": "TeamRunEvent"
+         "enumClass": "agno.run.team.TeamRunEvent",
+         "kind": "enum",
+         "values": [
+          "TeamRunStarted",
+          "TeamRunContent",
+          "TeamRunIntermediateContent",
+          "TeamRunContentCompleted",
+          "TeamRunCompleted",
+          "TeamRunError",
+          "TeamRunCancelled",
+          "TeamPreHookStarted",
+          "TeamPreHookCompleted",
+          "TeamPostHookStarted",
+          "TeamPostHookCompleted",
+          "TeamToolCallStarted",
+          "TeamToolCallCompleted",
+          "TeamToolCallError",
+          "TeamReasoningStarted",
+          "TeamReasoningStep",
+          "TeamReasoningContentDelta",
+          "TeamReasoningCompleted",
+          "TeamMemoryUpdateStarted",
+          "TeamMemoryUpdateCompleted",
+          "TeamSessionSummaryStarted",
+          "TeamSessionSummaryCompleted",
+          "TeamParserModelResponseStarted",
+          "TeamParserModelResponseCompleted",
+          "TeamOutputModelResponseStarted",
+          "TeamOutputModelResponseCompleted",
+          "TeamModelRequestStarted",
+          "TeamModelRequestCompleted",
+          "TeamCompressionStarted",
+          "TeamCompressionCompleted",
+          "TeamCompactionStarted",
+          "TeamCompactionCompleted",
+          "TeamFollowupsStarted",
+          "TeamFollowupsCompleted",
+          "TeamRunPaused",
+          "TeamRunContinued",
+          "TeamTaskIterationStarted",
+          "TeamTaskIterationCompleted",
+          "TeamTaskStateUpdated",
+          "TeamTaskCreated",
+          "TeamTaskUpdated",
+          "CustomEvent"
+         ]
         }
        ],
        "kind": "union"
@@ -67102,7 +68078,7 @@
     }
    ],
    "pip": [
-    "pygithub",
+    "PyGithub",
     "urllib3"
    ],
    "type": "agno.tools.github.GithubTools"
@@ -68045,256 +69021,6 @@
     "google-genai"
    ],
    "type": "agno.tools.google.GmailTools"
-  },
-  {
-   "className": "GoogleAuth",
-   "description": "Toolkit that exposes authenticate_google tool for web/chat UI OAuth flows.",
-   "env": [
-    "GOOGLE_CLIENT_ID",
-    "GOOGLE_REDIRECT_URI"
-   ],
-   "kind": "toolkit",
-   "label": "GoogleAuth",
-   "module": "agno.tools.google",
-   "params": [
-    {
-     "default": null,
-     "name": "client_id",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "name": "redirect_uri",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": "toolkit",
-     "description": "A descriptive name for the toolkit",
-     "inherited": true,
-     "name": "name",
-     "type": {
-      "kind": "string",
-      "raw": "str"
-     }
-    },
-    {
-     "default": null,
-     "description": "A unique identifier for the toolkit. If not provided, one is generated from the name.",
-     "inherited": true,
-     "name": "id",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of tools to include in the toolkit (can be callables or Function objects from @tool decorator)",
-     "inherited": true,
-     "name": "tools",
-     "type": {
-      "items": {
-       "anyOf": [
-        {
-         "kind": "callable"
-        },
-        {
-         "kind": "class",
-         "name": "Function"
-        }
-       ],
-       "kind": "union"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[Sequence[Union[Callable[..., Any], Function]]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of (async_callable, tool_name) tuples for async variants. Used when async methods have different names than sync methods. Example: [(self.anavigate_to, \"navigate_to\"), (self.ascreenshot, \"screenshot\")]",
-     "inherited": true,
-     "name": "async_tools",
-     "type": {
-      "items": {
-       "items": {
-        "kind": "callable"
-       },
-       "kind": "array"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[Sequence[tuple[Callable[..., Any], str]]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Instructions for the toolkit",
-     "inherited": true,
-     "name": "instructions",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": false,
-     "description": "Whether to add instructions to the toolkit",
-     "inherited": true,
-     "name": "add_instructions",
-     "type": {
-      "kind": "boolean",
-      "raw": "bool"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of tool names to include in the toolkit",
-     "inherited": true,
-     "name": "include_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[list[str]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of tool names to exclude from the toolkit",
-     "inherited": true,
-     "name": "exclude_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[list[str]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of tool names that require user confirmation",
-     "inherited": true,
-     "name": "requires_confirmation_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[list[str]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of tool names that will be executed outside of the agent loop",
-     "inherited": true,
-     "name": "external_execution_required_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[list[str]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of function names that should stop the agent after execution.",
-     "inherited": true,
-     "name": "stop_after_tool_call_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[List[str]]"
-     }
-    },
-    {
-     "default": null,
-     "description": "List of function names whose results should be shown.",
-     "inherited": true,
-     "name": "show_result_tools",
-     "type": {
-      "items": {
-       "kind": "string"
-      },
-      "kind": "array",
-      "optional": true,
-      "raw": "Optional[List[str]]"
-     }
-    },
-    {
-     "default": false,
-     "description": "Enable in-memory caching of function results.",
-     "inherited": true,
-     "name": "cache_results",
-     "type": {
-      "kind": "boolean",
-      "raw": "bool"
-     }
-    },
-    {
-     "default": 3600,
-     "description": "Time-to-live for cached results in seconds.",
-     "inherited": true,
-     "name": "cache_ttl",
-     "type": {
-      "kind": "integer",
-      "raw": "int"
-     }
-    },
-    {
-     "default": null,
-     "description": "Directory to store cache files. Defaults to system temp dir.",
-     "inherited": true,
-     "name": "cache_dir",
-     "type": {
-      "kind": "string",
-      "optional": true,
-      "raw": "Optional[str]"
-     }
-    },
-    {
-     "default": null,
-     "description": "Timeout in seconds for the primary I/O operation this toolkit performs (e.g. HTTP request, SDK call, sandbox execution). Subclasses that talk to external systems should accept their own ``timeout`` and forward it via ``super().__init__(timeout=...)`` so agents have a uniform override path. Toolkits that also expose secondary timers (job-poll intervals, per-task budgets) should keep their own explicit names for those.",
-     "inherited": true,
-     "name": "timeout",
-     "type": {
-      "kind": "integer",
-      "optional": true,
-      "raw": "Optional[int]"
-     }
-    },
-    {
-     "default": true,
-     "description": "Whether to automatically register all methods in the class.",
-     "inherited": true,
-     "name": "auto_register",
-     "type": {
-      "kind": "boolean",
-      "raw": "bool"
-     }
-    }
-   ],
-   "type": "agno.tools.google.GoogleAuth"
   },
   {
    "className": "GoogleBigQueryTools",
@@ -70794,6 +71520,256 @@
     "google-genai"
    ],
    "type": "agno.tools.google.GoogleSlidesTools"
+  },
+  {
+   "className": "GoogleAuth",
+   "description": "Toolkit that exposes authenticate_google tool for web/chat UI OAuth flows.",
+   "env": [
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_REDIRECT_URI"
+   ],
+   "kind": "toolkit",
+   "label": "GoogleAuth",
+   "module": "agno.tools.google.auth",
+   "params": [
+    {
+     "default": null,
+     "name": "client_id",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "name": "redirect_uri",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": "toolkit",
+     "description": "A descriptive name for the toolkit",
+     "inherited": true,
+     "name": "name",
+     "type": {
+      "kind": "string",
+      "raw": "str"
+     }
+    },
+    {
+     "default": null,
+     "description": "A unique identifier for the toolkit. If not provided, one is generated from the name.",
+     "inherited": true,
+     "name": "id",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of tools to include in the toolkit (can be callables or Function objects from @tool decorator)",
+     "inherited": true,
+     "name": "tools",
+     "type": {
+      "items": {
+       "anyOf": [
+        {
+         "kind": "callable"
+        },
+        {
+         "kind": "class",
+         "name": "Function"
+        }
+       ],
+       "kind": "union"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[Sequence[Union[Callable[..., Any], Function]]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of (async_callable, tool_name) tuples for async variants. Used when async methods have different names than sync methods. Example: [(self.anavigate_to, \"navigate_to\"), (self.ascreenshot, \"screenshot\")]",
+     "inherited": true,
+     "name": "async_tools",
+     "type": {
+      "items": {
+       "items": {
+        "kind": "callable"
+       },
+       "kind": "array"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[Sequence[tuple[Callable[..., Any], str]]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Instructions for the toolkit",
+     "inherited": true,
+     "name": "instructions",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": false,
+     "description": "Whether to add instructions to the toolkit",
+     "inherited": true,
+     "name": "add_instructions",
+     "type": {
+      "kind": "boolean",
+      "raw": "bool"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of tool names to include in the toolkit",
+     "inherited": true,
+     "name": "include_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[list[str]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of tool names to exclude from the toolkit",
+     "inherited": true,
+     "name": "exclude_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[list[str]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of tool names that require user confirmation",
+     "inherited": true,
+     "name": "requires_confirmation_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[list[str]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of tool names that will be executed outside of the agent loop",
+     "inherited": true,
+     "name": "external_execution_required_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[list[str]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of function names that should stop the agent after execution.",
+     "inherited": true,
+     "name": "stop_after_tool_call_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[List[str]]"
+     }
+    },
+    {
+     "default": null,
+     "description": "List of function names whose results should be shown.",
+     "inherited": true,
+     "name": "show_result_tools",
+     "type": {
+      "items": {
+       "kind": "string"
+      },
+      "kind": "array",
+      "optional": true,
+      "raw": "Optional[List[str]]"
+     }
+    },
+    {
+     "default": false,
+     "description": "Enable in-memory caching of function results.",
+     "inherited": true,
+     "name": "cache_results",
+     "type": {
+      "kind": "boolean",
+      "raw": "bool"
+     }
+    },
+    {
+     "default": 3600,
+     "description": "Time-to-live for cached results in seconds.",
+     "inherited": true,
+     "name": "cache_ttl",
+     "type": {
+      "kind": "integer",
+      "raw": "int"
+     }
+    },
+    {
+     "default": null,
+     "description": "Directory to store cache files. Defaults to system temp dir.",
+     "inherited": true,
+     "name": "cache_dir",
+     "type": {
+      "kind": "string",
+      "optional": true,
+      "raw": "Optional[str]"
+     }
+    },
+    {
+     "default": null,
+     "description": "Timeout in seconds for the primary I/O operation this toolkit performs (e.g. HTTP request, SDK call, sandbox execution). Subclasses that talk to external systems should accept their own ``timeout`` and forward it via ``super().__init__(timeout=...)`` so agents have a uniform override path. Toolkits that also expose secondary timers (job-poll intervals, per-task budgets) should keep their own explicit names for those.",
+     "inherited": true,
+     "name": "timeout",
+     "type": {
+      "kind": "integer",
+      "optional": true,
+      "raw": "Optional[int]"
+     }
+    },
+    {
+     "default": true,
+     "description": "Whether to automatically register all methods in the class.",
+     "inherited": true,
+     "name": "auto_register",
+     "type": {
+      "kind": "boolean",
+      "raw": "bool"
+     }
+    }
+   ],
+   "type": "agno.tools.google.auth.GoogleAuth"
   },
   {
    "className": "GoogleToolkit",
@@ -76378,7 +77354,7 @@
     "files",
     "for",
     "MLX",
-    "mlx-whisper",
+    "mlx_whisper",
     "model",
     "module",
     "provides",
@@ -78205,9 +79181,17 @@
      "defaultExpr": "FileType.MP4",
      "name": "file_type",
      "type": {
-      "kind": "class",
-      "name": "FileType",
-      "raw": "FileType"
+      "enumClass": "agno.models.response.FileType",
+      "kind": "enum",
+      "raw": "FileType",
+      "values": [
+       "mp4",
+       "gif",
+       "mp3",
+       "wav",
+       "png",
+       "jpg"
+      ]
      }
     },
     {
@@ -91723,10 +92707,15 @@
      "default": null,
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -102970,9 +103959,14 @@
      "description": "The search type to use when searching for documents. - SearchType.vector: Pure vector similarity search (default) - SearchType.keyword: Keyword-based search using document content - SearchType.hybrid: Combines vector + FTS with Reciprocal Rank Fusion",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -103405,10 +104399,16 @@
      "description": "Elasticsearch similarity function for the dense_vector field. Takes precedence over distance, and reaches l2_norm, which distance cannot name.",
      "name": "similarity",
      "type": {
-      "kind": "class",
-      "name": "Similarity",
+      "enumClass": "agno.vectordb.elasticsearch.Similarity",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Similarity]"
+      "raw": "Optional[Similarity]",
+      "values": [
+       "cosine",
+       "l2_norm",
+       "dot_product",
+       "max_inner_product"
+      ]
      }
     },
     {
@@ -103416,9 +104416,14 @@
      "description": "Default search type (vector, keyword, or hybrid)",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -103426,9 +104431,13 @@
      "description": "How a hybrid search combines its two halves. Defaults to boost, which every distribution supports; rrf needs a platinum/enterprise licence or a trial.",
      "name": "hybrid_strategy",
      "type": {
-      "kind": "class",
-      "name": "HybridStrategy",
-      "raw": "HybridStrategy"
+      "enumClass": "agno.vectordb.elasticsearch.HybridStrategy",
+      "kind": "enum",
+      "raw": "HybridStrategy",
+      "values": [
+       "boost",
+       "rrf"
+      ]
      }
     },
     {
@@ -103715,9 +104724,14 @@
      "description": "The search type to use when searching for documents.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -104061,9 +105075,14 @@
      "description": "Type of search to perform (vector, keyword, or hybrid)",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -104269,9 +105288,14 @@
      "description": "The search type to use when searching for documents.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -104381,9 +105405,14 @@
      "description": "KNN engine to use (lucene, faiss, or nmslib). Defaults to lucene, which supports every space type on all currently supported OpenSearch versions. Note: faiss only gained cosinesimil support in OpenSearch 2.19, so pairing it with distance=cosine is rejected by older clusters. nmslib cannot be used for new indexes on OpenSearch 3.0.0+.",
      "name": "engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
-      "raw": "Engine"
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
+      "raw": "Engine",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -104401,9 +105430,14 @@
      "description": "Default search type (vector, keyword, or hybrid)",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -104600,10 +105634,15 @@
      "description": "SQLAlchemy database engine.",
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -104622,9 +105661,14 @@
      "description": "Type of search to perform.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -105160,9 +106204,14 @@
      "description": "Whether to use vector, keyword or hybrid search.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -105274,9 +106323,14 @@
      "description": "Type of search to perform.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -105396,10 +106450,15 @@
      "default": null,
      "name": "db_engine",
      "type": {
-      "kind": "class",
-      "name": "Engine",
+      "enumClass": "agno.vectordb.opensearch.Engine",
+      "kind": "enum",
       "optional": true,
-      "raw": "Optional[Engine]"
+      "raw": "Optional[Engine]",
+      "values": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ]
      }
     },
     {
@@ -105844,9 +106903,14 @@
      "description": "Type of search to perform.",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -106002,9 +107066,14 @@
      "defaultExpr": "VectorIndex.HNSW",
      "name": "vector_index",
      "type": {
-      "kind": "class",
-      "name": "VectorIndex",
-      "raw": "VectorIndex"
+      "enumClass": "agno.vectordb.weaviate.VectorIndex",
+      "kind": "enum",
+      "raw": "VectorIndex",
+      "values": [
+       "hnsw",
+       "flat",
+       "dynamic"
+      ]
      }
     },
     {
@@ -106030,9 +107099,14 @@
      "defaultExpr": "SearchType.vector",
      "name": "search_type",
      "type": {
-      "kind": "class",
-      "name": "SearchType",
-      "raw": "SearchType"
+      "enumClass": "agno.vectordb.search.SearchType",
+      "kind": "enum",
+      "raw": "SearchType",
+      "values": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ]
      }
     },
     {
@@ -106286,16 +107360,133 @@
       "items": {
        "anyOf": [
         {
-         "kind": "class",
-         "name": "WorkflowRunEvent"
+         "enumClass": "agno.run.workflow.WorkflowRunEvent",
+         "kind": "enum",
+         "values": [
+          "WorkflowStarted",
+          "WorkflowCompleted",
+          "WorkflowPaused",
+          "WorkflowCancelled",
+          "WorkflowError",
+          "WorkflowAgentStarted",
+          "WorkflowAgentCompleted",
+          "StepStarted",
+          "StepCompleted",
+          "StepProgress",
+          "StepPaused",
+          "StepContinued",
+          "StepExecutorPaused",
+          "StepExecutorContinued",
+          "StepOutputReview",
+          "StepError",
+          "LoopExecutionStarted",
+          "LoopIterationStarted",
+          "LoopIterationCompleted",
+          "LoopExecutionCompleted",
+          "ParallelExecutionStarted",
+          "ParallelExecutionCompleted",
+          "ConditionExecutionStarted",
+          "ConditionExecutionCompleted",
+          "ConditionPaused",
+          "RouterExecutionStarted",
+          "RouterExecutionCompleted",
+          "RouterPaused",
+          "StepsExecutionStarted",
+          "StepsExecutionCompleted",
+          "StepOutput",
+          "CustomEvent"
+         ]
         },
         {
-         "kind": "class",
-         "name": "RunEvent"
+         "enumClass": "agno.run.agent.RunEvent",
+         "kind": "enum",
+         "values": [
+          "RunStarted",
+          "RunContent",
+          "RunContentCompleted",
+          "RunIntermediateContent",
+          "RunCompleted",
+          "RunError",
+          "RunCancelled",
+          "RunPaused",
+          "RunContinued",
+          "PreHookStarted",
+          "PreHookCompleted",
+          "PostHookStarted",
+          "PostHookCompleted",
+          "ToolCallStarted",
+          "ToolCallCompleted",
+          "ToolCallError",
+          "ReasoningStarted",
+          "ReasoningStep",
+          "ReasoningContentDelta",
+          "ReasoningCompleted",
+          "MemoryUpdateStarted",
+          "MemoryUpdateCompleted",
+          "SessionSummaryStarted",
+          "SessionSummaryCompleted",
+          "ParserModelResponseStarted",
+          "ParserModelResponseCompleted",
+          "OutputModelResponseStarted",
+          "OutputModelResponseCompleted",
+          "ModelRequestStarted",
+          "ModelRequestCompleted",
+          "CompressionStarted",
+          "CompressionCompleted",
+          "CompactionStarted",
+          "CompactionCompleted",
+          "FollowupsStarted",
+          "FollowupsCompleted",
+          "CustomEvent"
+         ]
         },
         {
-         "kind": "class",
-         "name": "TeamRunEvent"
+         "enumClass": "agno.run.team.TeamRunEvent",
+         "kind": "enum",
+         "values": [
+          "TeamRunStarted",
+          "TeamRunContent",
+          "TeamRunIntermediateContent",
+          "TeamRunContentCompleted",
+          "TeamRunCompleted",
+          "TeamRunError",
+          "TeamRunCancelled",
+          "TeamPreHookStarted",
+          "TeamPreHookCompleted",
+          "TeamPostHookStarted",
+          "TeamPostHookCompleted",
+          "TeamToolCallStarted",
+          "TeamToolCallCompleted",
+          "TeamToolCallError",
+          "TeamReasoningStarted",
+          "TeamReasoningStep",
+          "TeamReasoningContentDelta",
+          "TeamReasoningCompleted",
+          "TeamMemoryUpdateStarted",
+          "TeamMemoryUpdateCompleted",
+          "TeamSessionSummaryStarted",
+          "TeamSessionSummaryCompleted",
+          "TeamParserModelResponseStarted",
+          "TeamParserModelResponseCompleted",
+          "TeamOutputModelResponseStarted",
+          "TeamOutputModelResponseCompleted",
+          "TeamModelRequestStarted",
+          "TeamModelRequestCompleted",
+          "TeamCompressionStarted",
+          "TeamCompressionCompleted",
+          "TeamCompactionStarted",
+          "TeamCompactionCompleted",
+          "TeamFollowupsStarted",
+          "TeamFollowupsCompleted",
+          "TeamRunPaused",
+          "TeamRunContinued",
+          "TeamTaskIterationStarted",
+          "TeamTaskIterationCompleted",
+          "TeamTaskStateUpdated",
+          "TeamTaskCreated",
+          "TeamTaskUpdated",
+          "CustomEvent"
+         ]
         }
        ],
        "kind": "union"

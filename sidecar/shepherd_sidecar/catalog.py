@@ -169,6 +169,10 @@ def type_ref(annotation: str | None) -> dict[str, Any]:
 
 _SCALARS = {"str": "string", "int": "integer", "float": "number", "bool": "boolean"}
 
+# Short class name -> {"values": [...], "enumClass": public import path}. Filled by build_catalog
+# with Agno's string/int enums (e.g. TeamMode) so annotations become real choices.
+ENUMS: dict[str, dict[str, Any]] = {}
+
 
 def _type_node(node: ast.expr) -> dict[str, Any]:
     name = _dotted(node)
@@ -185,7 +189,10 @@ def _type_node(node: ast.expr) -> dict[str, Any]:
             return {"kind": "any"}
         if name.split(".")[-1] in ("Callable",):
             return {"kind": "callable"}
-        return {"kind": "class", "name": name.split(".")[-1]}
+        short = name.split(".")[-1]
+        if short in ENUMS:
+            return {"kind": "enum", **ENUMS[short]}
+        return {"kind": "class", "name": short}
     if isinstance(node, ast.Constant) and node.value is None:
         return {"kind": "null"}
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
@@ -702,21 +709,53 @@ def env_vars(source: str) -> list[str]:
 
 
 def public_path(qualname: str, exports: dict[str, dict[str, str]], classes: dict[str, ClassInfo]) -> str:
-    """Shortest public import path that resolves to `qualname` (prefers package re-exports)."""
+    """The import path an Agno developer would write, following Agno's own docs.
+
+    Agno classes live in private-ish modules (`agno.db.postgres.postgres`) and are re-exported
+    by the package that owns them (`agno.db.postgres`). We use that immediate parent package
+    when it re-exports the class, and the defining module otherwise
+    (`agno.tools.duckduckgo.DuckDuckGoTools`). We deliberately do not climb further: shortcuts
+    such as `agno.db.PostgresDb` (a lazy `__getattr__`) work but are not idiomatic.
+    """
     module, _, name = qualname.rpartition(".")
-    candidates = [qualname]
-    parts = module.split(".")
-    for i in range(len(parts) - 1, 1, -1):
-        pkg = ".".join(parts[:i])
-        target = exports.get(pkg, {}).get(name)
+    parent = module.rpartition(".")[0]
+    if module not in exports and parent:
+        target = exports.get(parent, {}).get(name)
         if target and canonical(target, classes, exports) == qualname:
-            candidates.append(f"{pkg}.{name}")
-    return min(candidates, key=lambda c: (c.count("."), len(c)))
+            return f"{parent}.{name}"
+    return qualname
 
 
 # --------------------------------------------------------------------------------------
 # Build
 # --------------------------------------------------------------------------------------
+
+
+def collect_enums(classes: dict[str, ClassInfo], exports: dict[str, dict[str, str]]) -> None:
+    """Register Agno enums whose members are literal values, keyed by unique short name."""
+    ENUMS.clear()
+    seen: dict[str, int] = {}
+    found: dict[str, dict[str, Any]] = {}
+    for qualname, info in classes.items():
+        if qualname.startswith(SKIP_MODULE_PREFIXES) or not any(
+            b.split(".")[-1] in ("Enum", "StrEnum", "IntEnum") for b in info.bases
+        ):
+            continue
+        values = []
+        for stmt in info.node.body:
+            if (
+                isinstance(stmt, ast.Assign)
+                and len(stmt.targets) == 1
+                and isinstance(stmt.targets[0], ast.Name)
+                and isinstance(stmt.value, ast.Constant)
+                and isinstance(stmt.value.value, (str, int))
+            ):
+                values.append(stmt.value.value)
+        if values:
+            seen[info.name] = seen.get(info.name, 0) + 1
+            found[info.name] = {"values": values, "enumClass": public_path(qualname, exports, classes)}
+    # Ambiguous short names (two enums called the same) are left as plain classes.
+    ENUMS.update({k: v for k, v in found.items() if seen[k] == 1})
 
 
 def import_probe(module: str, class_name: str) -> tuple[bool, str | None]:
@@ -762,6 +801,7 @@ def find_agno_root() -> Path:
 
 def build_catalog(root: Path, agno_version: str) -> dict[str, Any]:
     classes, exports, sources = scan(root)
+    collect_enums(classes, exports)
     base_deps = agno_base_dependencies()
     dists = importlib.metadata.packages_distributions()
     pip_cache: dict[str, set[str]] = {}

@@ -173,3 +173,27 @@ def test_model_metadata(by_type: dict) -> None:
 def test_build_is_deterministic(built: dict) -> None:
     again = cat.build_catalog(cat.find_agno_root(), importlib.metadata.version("agno"))
     assert again == built
+
+
+@pytest.mark.parametrize(
+    "component_type",
+    [
+        "agno.db.postgres.PostgresDb",
+        "agno.db.sqlite.SqliteDb",
+        "agno.models.openai.OpenAIChat",
+        "agno.workflow.Step",
+        "agno.knowledge.Knowledge",
+        "agno.tools.duckduckgo.DuckDuckGoTools",
+        "agno.guardrails.PIIDetectionGuardrail",
+    ],
+)
+def test_import_paths_follow_agno_docs(by_type: dict, component_type: str) -> None:
+    """Generated imports must read like the Agno docs (`from agno.db.postgres import PostgresDb`)."""
+    assert component_type in by_type
+
+
+def test_enums_become_choices_with_import_path(by_type: dict) -> None:
+    mode = next(p for p in by_type["agno.team.Team"]["params"] if p["name"] == "mode")
+    assert mode["type"]["kind"] == "enum"
+    assert mode["type"]["values"] == ["coordinate", "route", "broadcast", "tasks"]
+    assert mode["type"]["enumClass"] == "agno.team.TeamMode"
