@@ -302,11 +302,12 @@ tool, which is also what makes it credible to the Agno team. A design-token syst
 
 ---
 
-## Owner decisions (Proposed)
+## Owner decisions
 
-- **P1. Name.** "AgnoBird" contains Agno's name. If we want the Agno team's endorsement
-  (or to avoid trademark trouble), either get their OK or pick a name without "Agno"
-  in it and describe it as "for Agno". Options: ask Agno / rename / keep.
-- **P2. License.** Open source (Apache-2.0 matches Agno; best for adoption and for
-  Agno noticing) vs. proprietary.
-- **P3. Telemetry.** Recommend none by default (opt-in only, local-first trust).
+- **P1. Name — Open.** The working name "AgnoBird" contains Agno's name. Internal ids (app id,
+  package scope, bundle id, config dirs) stay neutral and are defined in one place so the
+  final name is a one-line change.
+- **P2. License — Accepted: Apache-2.0** (same as Agno). Generated code carries no license
+  header: users own their output outright.
+- **P3. Telemetry — Accepted: none.** Local-first. No data leaves the machine except calls to
+  model and tool APIs the user configures. No analytics SDKs as dependencies.
