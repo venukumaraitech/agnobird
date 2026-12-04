@@ -280,7 +280,7 @@ when it stabilizes.
 | Styling | Tailwind v4 + CSS variables as design tokens | theming without rewrites |
 | Components | Radix primitives, our own components (shadcn approach: copied, owned) | no UI-kit lock-in |
 | Editor | Monaco, bundled locally | no CDN, works offline |
-| Fonts/icons | Inter + JetBrains Mono (bundled, OFL), lucide icons | |
+| Fonts/icons | Geist + Geist Mono (bundled, OFL), Shepherd's own icon set (D16) | |
 | Validation | zod (document schema, IPC payloads) | |
 | Lint/format | Biome | single fast tool |
 | Tests | Vitest (core), Playwright for Electron (e2e), pytest (sidecar + generated code) | |
@@ -292,16 +292,24 @@ injected as environment variables at run time, never written to flow files.
 
 ---
 
-## D16. Visual identity — Accepted (revised)
+## D16. Visual identity — Accepted (revised twice)
 
-Shepherd speaks **Agno's visual language**, because it lives inside the Agno ecosystem and its
-users should feel at home: zinc neutrals, a dark product surface (`#111113`), one signal-orange
-accent (`#FF4017`), Inter for text, Geist Mono for uppercase button labels, hairline borders,
-and the three primitives (agent, team, workflow) as orange gradient tiles with white icons.
+Shepherd has **its own look**, light only. It does not copy agno.com or any other product.
 
-What we do **not** take: Agno's name, logo, wordmark or screens. Shepherd keeps its own name
-and its own mark (a crook on an orange tile), and says in the landing page and README that it
-is an independent project, not affiliated with Agno. All tokens live in `styles/app.css`.
+- **Palette**: warm stone neutrals (canvas `#f7f6f4`, ink `#1c1917`) and one ember accent
+  (`#e8590c`). Each component kind has its own color (agent ember, team violet, workflow teal,
+  model indigo, tool blue, knowledge green, storage stone, safety amber), so a flow reads at a
+  glance. The three primitives (agent, team, workflow) are solid tiles; the rest are tinted.
+- **Type**: Geist for text, Geist Mono for code (both OFL, bundled). Buttons are sentence case.
+- **Icons**: an original family drawn for Shepherd (`lib/icons.tsx` for component kinds,
+  `lib/ui-icons.tsx` for interface glyphs): 24px grid, round caps and joins, 1.75 stroke, and one
+  small solid dot as the family signature. No third-party icon set.
+- **Light only**: no dark theme. One well-made theme beats two half-made ones.
+
+Shepherd uses Agno's name only to say what it builds on, never Agno's logo, wordmark or
+screens, and the landing page and README say it is an independent project, not affiliated with
+Agno. All tokens live in `styles/app.css`; the landing page (`apps/site`) uses the same palette,
+fonts and icons.
 
 ---
 
