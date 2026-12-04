@@ -53,6 +53,9 @@ jobs:
 
   publish:
     needs: build
+    # Publish whatever built: an OS whose runner was unavailable can be re-run later, and
+    # re-running adds its files to the same release.
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -67,6 +70,7 @@ jobs:
           generate_release_notes: true
           make_latest: "true"
           files: installers/*
+          fail_on_unmatched_files: true
           body: |
             ## Download
 
