@@ -211,6 +211,7 @@ describe('generateFlowModule', () => {
     )
     expect(out.requirements).toEqual(['openai'])
     expect(out.env).toEqual(['OPENAI_API_KEY'])
+    expect(out.keys).toEqual(['OPENAI_API_KEY'])
   })
 
   it('turns flow descriptions and notes into docstring and comments', () => {

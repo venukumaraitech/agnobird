@@ -2,6 +2,7 @@ import type { Catalog } from '@shepherd/core'
 import { beforeAll, describe, expect, it } from 'vitest'
 import {
   componentsForPicker,
+  DEFAULT_MODEL,
   FEATURED,
   initialParams,
   KINDS,
@@ -84,7 +85,7 @@ describe('inspector sections', () => {
 describe('pickers and search', () => {
   it('lists featured models first', () => {
     const models = componentsForPicker(catalog, 'model')
-    expect(models[0]?.type).toBe('agno.models.openai.OpenAIResponses')
+    expect(models[0]?.type).toBe(DEFAULT_MODEL.type)
     expect(models).toHaveLength(catalog.ofKind('model').length)
   })
 

@@ -38,8 +38,16 @@ export interface GeneratedModule {
   requirements: string[]
   /** Environment variables the components read. */
   env: string[]
+  /**
+   * The key each component cannot work without (its first `*_API_KEY`/`*_TOKEN`-like variable),
+   * which Shepherd asks for before running. Other `env` names are optional settings.
+   */
+  keys: string[]
   problems: CodegenProblem[]
 }
+
+/** Variable names that hold a credential (as opposed to a region, URL or flag). */
+const SECRET_ENV = /(API_KEY|_TOKEN|_KEY|SECRET)$/
 
 const EXPORT_KINDS: Partial<Record<ComponentKind, keyof GeneratedModule['exports']>> = {
   agent: 'agents',
@@ -124,11 +132,14 @@ export function generateFlowModule(
   const imports = new ImportSet(options.firstParty, [...names.values(), ...exportNames])
   const requirements = new Set<string>()
   const env = new Set<string>()
+  const keys = new Set<string>()
 
   const noteUse = (type: string) => {
     const entry = catalog.get(type)
     for (const r of entry?.pip ?? []) requirements.add(r)
     for (const e of entry?.env ?? []) env.add(e)
+    const key = entry?.env?.find((e) => SECRET_ENV.test(e))
+    if (key) keys.add(key)
     return entry
   }
 
@@ -263,6 +274,7 @@ export function generateFlowModule(
     exports,
     requirements: mergeRequirements(requirements),
     env: [...env].sort(),
+    keys: [...keys].sort(),
     problems,
   }
 }

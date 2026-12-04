@@ -10,8 +10,6 @@ dependencies = [
     "agno[os]>=3.3.0,<4",
     "ddgs",
     "openai",
-    "tiktoken",
-    "tokenizers",
     "yfinance",
 ]
 

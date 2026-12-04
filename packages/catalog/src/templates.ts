@@ -13,6 +13,7 @@ import {
   V,
 } from '@shepherd/core'
 import { initialParams } from './index'
+import { DEFAULT_MODEL } from './overlays'
 
 export interface Template {
   id: string
@@ -23,7 +24,7 @@ export interface Template {
   build(catalog: Catalog): DocumentState
 }
 
-const MODEL = 'agno.models.openai.OpenAIResponses'
+const MODEL = DEFAULT_MODEL.type
 
 function builder(catalog: Catalog) {
   let state: DocumentState = { flow: emptyFlow('Main'), layout: emptyLayout() }

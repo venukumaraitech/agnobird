@@ -207,8 +207,8 @@ function envExample(modules: GeneratedModule[]): string {
   const optional = vars.filter((v) => v.startsWith('AGNO_'))
   const lines = [
     `# ${GENERATED}`,
-    '# Environment variables your components read. Copy this file to .env and fill it in;',
-    '# .env is git-ignored and never written by Shepherd.',
+    '# Environment variables your components read. Copy this file to .env and fill it in,',
+    "# or add them in Shepherd's API keys dialog. .env is git-ignored.",
   ]
   if (required.length) lines.push('', ...required.map((v) => `${v}=`))
   if (optional.length) lines.push('', '# Optional', ...optional.map((v) => `# ${v}=`))

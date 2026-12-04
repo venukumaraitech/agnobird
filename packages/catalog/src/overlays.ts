@@ -209,8 +209,20 @@ export const PALETTE_KINDS: ComponentKind[] = [
 ]
 
 /** Components surfaced first in pickers; everything else is a search away. */
+/**
+ * The model new agents and teams start with (owner decision P4): NVIDIA NIM, which serves
+ * open models such as Llama behind an OpenAI-compatible API. Reads NVIDIA_API_KEY.
+ */
+export const DEFAULT_MODEL = {
+  type: 'agno.models.nvidia.Nvidia',
+  id: 'meta/llama-3.3-70b-instruct',
+} as const
+
+const defaultModel = { $component: { type: DEFAULT_MODEL.type, params: { id: DEFAULT_MODEL.id } } }
+
 export const FEATURED: Partial<Record<ComponentKind, string[]>> = {
   model: [
+    DEFAULT_MODEL.type,
     'agno.models.openai.OpenAIResponses',
     'agno.models.anthropic.Claude',
     'agno.models.google.Gemini',
@@ -259,8 +271,11 @@ export interface ComponentOverlay {
 }
 
 export const OVERLAYS: Record<string, ComponentOverlay> = {
-  'agno.agent.Agent': { initialParams: { name: 'New Agent', markdown: true } },
-  'agno.team.Team': { initialParams: { name: 'New Team', mode: 'coordinate', members: [] } },
+  'agno.agent.Agent': { initialParams: { name: 'New Agent', model: defaultModel, markdown: true } },
+  'agno.team.Team': {
+    initialParams: { name: 'New Team', mode: 'coordinate', model: defaultModel, members: [] },
+  },
+  [DEFAULT_MODEL.type]: { label: 'NVIDIA NIM' },
   'agno.workflow.Workflow': { initialParams: { name: 'New Workflow', steps: [] } },
   'agno.models.openai.OpenAIResponses': { label: 'OpenAI' },
   'agno.models.openai.OpenAIChat': { label: 'OpenAI Chat Completions' },

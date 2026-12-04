@@ -2,20 +2,20 @@
 # Source: flows/main.flow.json. Your own code goes in content_workflow.custom.
 
 from agno.agent import Agent
-from agno.models.openai import OpenAIResponses
+from agno.models.nvidia import Nvidia
 from agno.tools.hackernews import HackerNewsTools
 from agno.workflow import Step, Workflow
 
 researcher = Agent(
     name="Researcher",
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     tools=[HackerNewsTools()],
     markdown=True,
 )
 
 writer = Agent(
     name="Writer",
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     instructions=["Write a clear, engaging article from the research."],
     markdown=True,
 )

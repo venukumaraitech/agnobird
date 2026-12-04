@@ -2,7 +2,7 @@
 # Source: flows/main.flow.json. Your own code goes in investment_research_team.custom.
 
 from agno.agent import Agent
-from agno.models.openai import OpenAIResponses
+from agno.models.nvidia import Nvidia
 from agno.team import Team, TeamMode
 from agno.tools.websearch import WebSearchTools
 from agno.tools.yfinance import YFinanceTools
@@ -10,7 +10,7 @@ from agno.tools.yfinance import YFinanceTools
 web_researcher = Agent(
     name="Web Researcher",
     role="Finds recent news and context on the web",
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     tools=[WebSearchTools()],
     markdown=True,
 )
@@ -18,7 +18,7 @@ web_researcher = Agent(
 finance_analyst = Agent(
     name="Finance Analyst",
     role="Pulls prices, fundamentals and analyst ratings",
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     tools=[YFinanceTools()],
     markdown=True,
 )
@@ -26,7 +26,7 @@ finance_analyst = Agent(
 investment_research_team = Team(
     name="Investment Research Team",
     mode=TeamMode.coordinate,
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     members=[web_researcher, finance_analyst],
     instructions=["Combine news and financial data into a concise investment brief."],
 )

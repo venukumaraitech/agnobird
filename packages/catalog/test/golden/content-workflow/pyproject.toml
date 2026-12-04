@@ -9,8 +9,6 @@ requires-python = ">=3.10"
 dependencies = [
     "agno[os]>=3.3.0,<4",
     "openai",
-    "tiktoken",
-    "tokenizers",
 ]
 
 [build-system]

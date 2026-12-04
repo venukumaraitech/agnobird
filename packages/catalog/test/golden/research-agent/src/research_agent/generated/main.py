@@ -3,14 +3,14 @@
 
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
-from agno.models.openai import OpenAIResponses
+from agno.models.nvidia import Nvidia
 from agno.tools.websearch import WebSearchTools
 
 agent_storage = SqliteDb(db_file="tmp/agents.db")
 
 research_agent = Agent(
     name="Research Agent",
-    model=OpenAIResponses(id="gpt-5.4-mini"),
+    model=Nvidia(id="meta/llama-3.3-70b-instruct"),
     tools=[WebSearchTools()],
     db=agent_storage,
     instructions=["Search the web before answering.", "Always cite your sources."],

@@ -11,8 +11,6 @@ dependencies = [
     "ddgs",
     "openai",
     "sqlalchemy",
-    "tiktoken",
-    "tokenizers",
 ]
 
 [build-system]
