@@ -12,6 +12,7 @@ import {
 import { FEATURED, HIDDEN_PARAMS, KINDS, OVERLAYS } from './overlays'
 
 export * from './overlays'
+export * from './templates'
 
 /** Agno versions with a bundled catalog, newest first. */
 export const BUNDLED_AGNO_VERSIONS = ['3.3.0'] as const
@@ -156,4 +157,30 @@ export function searchCatalog(catalog: Catalog, query: string, limit = 50): Cata
     .sort((a, b) => b[0] - a[0] || labelFor(a[1]).localeCompare(labelFor(b[1])))
     .slice(0, limit)
     .map(([, c]) => c)
+}
+
+/**
+ * Codegen options matching how Agno's own docs write constructors: identity first
+ * (name, role), then the model and its capabilities, then instructions; the rest in
+ * Agno's declaration order.
+ */
+const CODE_ORDER = [
+  'name',
+  'id',
+  'role',
+  'description',
+  'mode',
+  'model',
+  'members',
+  'steps',
+  'agent',
+  'team',
+  'tools',
+  'knowledge',
+  'db',
+  'instructions',
+]
+export const codegenOptions = {
+  paramOrder: (entry: CatalogComponent): readonly string[] =>
+    CODE_ORDER.filter((k) => entry.params.some((p) => p.name === k)),
 }

@@ -2,7 +2,6 @@
  * Starter templates. Built with the same core commands as everything else, so templates are
  * always valid documents and never drift from the schema.
  */
-import { initialParams } from '@shepherd/catalog'
 import {
   addComponent,
   applyOperations,
@@ -13,6 +12,7 @@ import {
   type ParamValue,
   V,
 } from '@shepherd/core'
+import { initialParams } from './index'
 
 export interface Template {
   id: string

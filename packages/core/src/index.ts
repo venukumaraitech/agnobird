@@ -3,6 +3,9 @@
  * No Electron, React, Node or DOM APIs may be imported here.
  */
 export * from './catalog'
+export * from './codegen/generate'
+export * from './codegen/project'
+export * from './codegen/python'
 export * from './identifiers'
 export * from './ids'
 export * from './migrations'

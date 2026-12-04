@@ -112,9 +112,11 @@ class ParamInfo:
     description: str | None = None
     source: str = "own"  # "own" | "inherited"
     group: str | None = None
+    # Imports of the module declaring the parameter, to resolve annotation names correctly.
+    imports: dict[str, str] = field(default_factory=dict, repr=False)
 
     def to_json(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"name": self.name, "type": type_ref(self.annotation)}
+        out: dict[str, Any] = {"name": self.name, "type": type_ref(self.annotation, self.imports)}
         if self.has_default:
             if self.default_expr is None:
                 out["default"] = self.default
@@ -150,11 +152,15 @@ class ClassInfo:
 # --------------------------------------------------------------------------------------
 
 
-def type_ref(annotation: str | None) -> dict[str, Any]:
+def type_ref(annotation: str | None, imports: dict[str, str] | None = None) -> dict[str, Any]:
     """Normalize a Python annotation string into a compact structure the UI can render.
 
     The raw annotation is always kept so nothing is lost; `kind` is a best-effort hint.
+    `imports` (name -> dotted source) lets names imported from other libraries (e.g.
+    SQLAlchemy's `Engine`) not be mistaken for an Agno enum with the same short name.
     """
+    global _IMPORTS
+    _IMPORTS = imports or {}
     if not annotation:
         return {"kind": "any"}
     raw = annotation.strip().strip("\"'")
@@ -172,6 +178,7 @@ _SCALARS = {"str": "string", "int": "integer", "float": "number", "bool": "boole
 # Short class name -> {"values": [...], "enumClass": public import path}. Filled by build_catalog
 # with Agno's string/int enums (e.g. TeamMode) so annotations become real choices.
 ENUMS: dict[str, dict[str, Any]] = {}
+_IMPORTS: dict[str, str] = {}
 
 
 def _type_node(node: ast.expr) -> dict[str, Any]:
@@ -190,7 +197,8 @@ def _type_node(node: ast.expr) -> dict[str, Any]:
         if name.split(".")[-1] in ("Callable",):
             return {"kind": "callable"}
         short = name.split(".")[-1]
-        if short in ENUMS:
+        source = _IMPORTS.get(name.split(".")[0])
+        if short in ENUMS and (source is None or source.startswith("agno.")):
             return {"kind": "enum", **ENUMS[short]}
         return {"kind": "class", "name": short}
     if isinstance(node, ast.Constant) and node.value is None:
@@ -532,12 +540,14 @@ def collect_params(info: ClassInfo, ancestors: list[ClassInfo]) -> list[ParamInf
             for p in params:
                 if p.name not in result:
                     p.source = "own" if depth == 0 else "inherited"
+                    p.imports = anc.imports
                     result[p.name] = p
             forwarding = forwards
             continue
         for name, p in class_fields(anc).items():
             if name not in result:
                 p.source = "own" if depth == 0 else "inherited"
+                p.imports = anc.imports
                 result[name] = p
 
     for p in result.values():
@@ -742,6 +752,7 @@ def collect_enums(classes: dict[str, ClassInfo], exports: dict[str, dict[str, st
         ):
             continue
         values = []
+        names = []
         for stmt in info.node.body:
             if (
                 isinstance(stmt, ast.Assign)
@@ -751,9 +762,15 @@ def collect_enums(classes: dict[str, ClassInfo], exports: dict[str, dict[str, st
                 and isinstance(stmt.value.value, (str, int))
             ):
                 values.append(stmt.value.value)
+                names.append(stmt.targets[0].id)
         if values:
             seen[info.name] = seen.get(info.name, 0) + 1
-            found[info.name] = {"values": values, "enumClass": public_path(qualname, exports, classes)}
+            found[info.name] = {
+                "values": values,
+                # Member names, parallel to values, so codegen can emit `TeamMode.route`.
+                "names": names,
+                "enumClass": public_path(qualname, exports, classes),
+            }
     # Ambiguous short names (two enums called the same) are left as plain classes.
     ENUMS.update({k: v for k, v in found.items() if seen[k] == 1})
 

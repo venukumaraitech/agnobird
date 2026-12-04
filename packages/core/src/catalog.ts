@@ -35,6 +35,8 @@ export type TypeRef =
   | {
       kind: 'enum'
       values: Array<string | number | boolean>
+      /** Python member names, parallel to `values` (e.g. `route` for "route"). */
+      names?: string[]
       /** Python enum class to emit members of, e.g. `agno.team.TeamMode` -> `TeamMode.route`. */
       enumClass?: string
       optional?: boolean

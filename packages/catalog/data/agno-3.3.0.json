@@ -1372,6 +1372,45 @@
       "items": {
        "enumClass": "agno.run.agent.RunEvent",
        "kind": "enum",
+       "names": [
+        "run_started",
+        "run_content",
+        "run_content_completed",
+        "run_intermediate_content",
+        "run_completed",
+        "run_error",
+        "run_cancelled",
+        "run_paused",
+        "run_continued",
+        "pre_hook_started",
+        "pre_hook_completed",
+        "post_hook_started",
+        "post_hook_completed",
+        "tool_call_started",
+        "tool_call_completed",
+        "tool_call_error",
+        "reasoning_started",
+        "reasoning_step",
+        "reasoning_content_delta",
+        "reasoning_completed",
+        "memory_update_started",
+        "memory_update_completed",
+        "session_summary_started",
+        "session_summary_completed",
+        "parser_model_response_started",
+        "parser_model_response_completed",
+        "output_model_response_started",
+        "output_model_response_completed",
+        "model_request_started",
+        "model_request_completed",
+        "compression_started",
+        "compression_completed",
+        "compaction_started",
+        "compaction_completed",
+        "followups_started",
+        "followups_completed",
+        "custom_event"
+       ],
        "values": [
         "RunStarted",
         "RunContent",
@@ -2958,15 +2997,10 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -3145,15 +3179,10 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -3719,15 +3748,10 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -3904,15 +3928,10 @@
      "description": "The SQLAlchemy database engine to use.",
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -8110,6 +8129,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -8598,6 +8629,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -8967,6 +9010,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -9545,6 +9600,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -9953,6 +10020,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -10619,6 +10698,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -11283,6 +11374,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -11834,6 +11937,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -12281,6 +12396,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -12892,6 +13019,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -13523,6 +13662,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -13885,6 +14036,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -14508,6 +14671,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -15156,6 +15331,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -15757,6 +15944,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -16378,6 +16577,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -16990,6 +17201,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -17604,6 +17827,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -18200,6 +18435,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -18708,6 +18955,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -19163,6 +19422,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -19785,6 +20056,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -20203,6 +20486,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -20548,6 +20843,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -21169,6 +21476,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -21782,6 +22101,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -22422,6 +22753,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -22758,6 +23101,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -23363,6 +23718,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -23976,6 +24343,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -24597,6 +24976,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -25208,6 +25599,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -25615,6 +26018,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -26252,6 +26667,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -26856,6 +27283,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -27226,6 +27665,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -27848,6 +28299,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -28460,6 +28923,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -29072,6 +29547,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -29684,6 +30171,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -30297,6 +30796,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -30908,6 +31419,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -31224,6 +31747,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -31852,6 +32387,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -32440,6 +32987,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -33064,6 +33623,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -33643,6 +34214,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -34260,6 +34843,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -34885,6 +35480,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -35502,6 +36109,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -36131,6 +36750,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -36761,6 +37392,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -37406,6 +38049,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -38019,6 +38674,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -38630,6 +39297,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -39252,6 +39931,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -39864,6 +40555,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -40476,6 +41179,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -41088,6 +41803,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -41700,6 +42427,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -42312,6 +43051,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -42925,6 +43676,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -43537,6 +44300,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -44079,6 +44854,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -44718,6 +45505,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -45339,6 +46138,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -45989,6 +46800,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -46612,6 +47435,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -47224,6 +48059,18 @@
      "type": {
       "enumClass": "agno.metrics.ModelType",
       "kind": "enum",
+      "names": [
+       "MODEL",
+       "OUTPUT_MODEL",
+       "PARSER_MODEL",
+       "MEMORY_MODEL",
+       "REASONING_MODEL",
+       "SESSION_SUMMARY_MODEL",
+       "LEARNING_MODEL",
+       "COMPRESSION_MODEL",
+       "COMPACTION_MODEL",
+       "FOLLOWUP_MODEL"
+      ],
       "raw": "ModelType",
       "values": [
        "model",
@@ -51037,6 +51884,12 @@
      "type": {
       "enumClass": "agno.team.TeamMode",
       "kind": "enum",
+      "names": [
+       "coordinate",
+       "route",
+       "broadcast",
+       "tasks"
+      ],
       "optional": true,
       "raw": "Optional[TeamMode]",
       "values": [
@@ -52321,6 +53174,45 @@
         {
          "enumClass": "agno.run.agent.RunEvent",
          "kind": "enum",
+         "names": [
+          "run_started",
+          "run_content",
+          "run_content_completed",
+          "run_intermediate_content",
+          "run_completed",
+          "run_error",
+          "run_cancelled",
+          "run_paused",
+          "run_continued",
+          "pre_hook_started",
+          "pre_hook_completed",
+          "post_hook_started",
+          "post_hook_completed",
+          "tool_call_started",
+          "tool_call_completed",
+          "tool_call_error",
+          "reasoning_started",
+          "reasoning_step",
+          "reasoning_content_delta",
+          "reasoning_completed",
+          "memory_update_started",
+          "memory_update_completed",
+          "session_summary_started",
+          "session_summary_completed",
+          "parser_model_response_started",
+          "parser_model_response_completed",
+          "output_model_response_started",
+          "output_model_response_completed",
+          "model_request_started",
+          "model_request_completed",
+          "compression_started",
+          "compression_completed",
+          "compaction_started",
+          "compaction_completed",
+          "followups_started",
+          "followups_completed",
+          "custom_event"
+         ],
          "values": [
           "RunStarted",
           "RunContent",
@@ -52364,6 +53256,50 @@
         {
          "enumClass": "agno.run.team.TeamRunEvent",
          "kind": "enum",
+         "names": [
+          "run_started",
+          "run_content",
+          "run_intermediate_content",
+          "run_content_completed",
+          "run_completed",
+          "run_error",
+          "run_cancelled",
+          "pre_hook_started",
+          "pre_hook_completed",
+          "post_hook_started",
+          "post_hook_completed",
+          "tool_call_started",
+          "tool_call_completed",
+          "tool_call_error",
+          "reasoning_started",
+          "reasoning_step",
+          "reasoning_content_delta",
+          "reasoning_completed",
+          "memory_update_started",
+          "memory_update_completed",
+          "session_summary_started",
+          "session_summary_completed",
+          "parser_model_response_started",
+          "parser_model_response_completed",
+          "output_model_response_started",
+          "output_model_response_completed",
+          "model_request_started",
+          "model_request_completed",
+          "compression_started",
+          "compression_completed",
+          "compaction_started",
+          "compaction_completed",
+          "followups_started",
+          "followups_completed",
+          "run_paused",
+          "run_continued",
+          "task_iteration_started",
+          "task_iteration_completed",
+          "task_state_updated",
+          "task_created",
+          "task_updated",
+          "custom_event"
+         ],
          "values": [
           "TeamRunStarted",
           "TeamRunContent",
@@ -76011,7 +76947,7 @@
    "pip": [
     "fastmcp>=4.0.0,<5",
     "mcp>=2.1.0,<3.0.0",
-    "toolbox_core"
+    "toolbox-core"
    ],
    "type": "agno.tools.mcp_toolbox.MCPToolbox"
   },
@@ -77354,7 +78290,7 @@
     "files",
     "for",
     "MLX",
-    "mlx_whisper",
+    "mlx-whisper",
     "model",
     "module",
     "provides",
@@ -79183,6 +80119,14 @@
      "type": {
       "enumClass": "agno.models.response.FileType",
       "kind": "enum",
+      "names": [
+       "MP4",
+       "GIF",
+       "MP3",
+       "WAV",
+       "PNG",
+       "JPG"
+      ],
       "raw": "FileType",
       "values": [
        "mp4",
@@ -86354,7 +87298,7 @@
     }
    ],
    "pip": [
-    "redshift_connector"
+    "redshift-connector"
    ],
    "type": "agno.tools.redshift.RedshiftTools"
   },
@@ -92707,15 +93651,10 @@
      "default": null,
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -103961,6 +104900,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -104401,6 +105345,12 @@
      "type": {
       "enumClass": "agno.vectordb.elasticsearch.Similarity",
       "kind": "enum",
+      "names": [
+       "cosine",
+       "l2_norm",
+       "dot_product",
+       "max_inner_product"
+      ],
       "optional": true,
       "raw": "Optional[Similarity]",
       "values": [
@@ -104418,6 +105368,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -104433,6 +105388,10 @@
      "type": {
       "enumClass": "agno.vectordb.elasticsearch.HybridStrategy",
       "kind": "enum",
+      "names": [
+       "boost",
+       "rrf"
+      ],
       "raw": "HybridStrategy",
       "values": [
        "boost",
@@ -104726,6 +105685,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -105077,6 +106041,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -105290,6 +106259,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -105407,6 +106381,11 @@
      "type": {
       "enumClass": "agno.vectordb.opensearch.Engine",
       "kind": "enum",
+      "names": [
+       "nmslib",
+       "faiss",
+       "lucene"
+      ],
       "raw": "Engine",
       "values": [
        "nmslib",
@@ -105432,6 +106411,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -105634,15 +106618,10 @@
      "description": "SQLAlchemy database engine.",
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -105663,6 +106642,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -106206,6 +107190,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -106325,6 +107314,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -106450,15 +107444,10 @@
      "default": null,
      "name": "db_engine",
      "type": {
-      "enumClass": "agno.vectordb.opensearch.Engine",
-      "kind": "enum",
+      "kind": "class",
+      "name": "Engine",
       "optional": true,
-      "raw": "Optional[Engine]",
-      "values": [
-       "nmslib",
-       "faiss",
-       "lucene"
-      ]
+      "raw": "Optional[Engine]"
      }
     },
     {
@@ -106905,6 +107894,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -107068,6 +108062,11 @@
      "type": {
       "enumClass": "agno.vectordb.weaviate.VectorIndex",
       "kind": "enum",
+      "names": [
+       "HNSW",
+       "FLAT",
+       "DYNAMIC"
+      ],
       "raw": "VectorIndex",
       "values": [
        "hnsw",
@@ -107101,6 +108100,11 @@
      "type": {
       "enumClass": "agno.vectordb.search.SearchType",
       "kind": "enum",
+      "names": [
+       "vector",
+       "keyword",
+       "hybrid"
+      ],
       "raw": "SearchType",
       "values": [
        "vector",
@@ -107362,6 +108366,40 @@
         {
          "enumClass": "agno.run.workflow.WorkflowRunEvent",
          "kind": "enum",
+         "names": [
+          "workflow_started",
+          "workflow_completed",
+          "workflow_paused",
+          "workflow_cancelled",
+          "workflow_error",
+          "workflow_agent_started",
+          "workflow_agent_completed",
+          "step_started",
+          "step_completed",
+          "step_progress",
+          "step_paused",
+          "step_continued",
+          "step_executor_paused",
+          "step_executor_continued",
+          "step_output_review",
+          "step_error",
+          "loop_execution_started",
+          "loop_iteration_started",
+          "loop_iteration_completed",
+          "loop_execution_completed",
+          "parallel_execution_started",
+          "parallel_execution_completed",
+          "condition_execution_started",
+          "condition_execution_completed",
+          "condition_paused",
+          "router_execution_started",
+          "router_execution_completed",
+          "router_paused",
+          "steps_execution_started",
+          "steps_execution_completed",
+          "step_output",
+          "custom_event"
+         ],
          "values": [
           "WorkflowStarted",
           "WorkflowCompleted",
@@ -107400,6 +108438,45 @@
         {
          "enumClass": "agno.run.agent.RunEvent",
          "kind": "enum",
+         "names": [
+          "run_started",
+          "run_content",
+          "run_content_completed",
+          "run_intermediate_content",
+          "run_completed",
+          "run_error",
+          "run_cancelled",
+          "run_paused",
+          "run_continued",
+          "pre_hook_started",
+          "pre_hook_completed",
+          "post_hook_started",
+          "post_hook_completed",
+          "tool_call_started",
+          "tool_call_completed",
+          "tool_call_error",
+          "reasoning_started",
+          "reasoning_step",
+          "reasoning_content_delta",
+          "reasoning_completed",
+          "memory_update_started",
+          "memory_update_completed",
+          "session_summary_started",
+          "session_summary_completed",
+          "parser_model_response_started",
+          "parser_model_response_completed",
+          "output_model_response_started",
+          "output_model_response_completed",
+          "model_request_started",
+          "model_request_completed",
+          "compression_started",
+          "compression_completed",
+          "compaction_started",
+          "compaction_completed",
+          "followups_started",
+          "followups_completed",
+          "custom_event"
+         ],
          "values": [
           "RunStarted",
           "RunContent",
@@ -107443,6 +108520,50 @@
         {
          "enumClass": "agno.run.team.TeamRunEvent",
          "kind": "enum",
+         "names": [
+          "run_started",
+          "run_content",
+          "run_intermediate_content",
+          "run_content_completed",
+          "run_completed",
+          "run_error",
+          "run_cancelled",
+          "pre_hook_started",
+          "pre_hook_completed",
+          "post_hook_started",
+          "post_hook_completed",
+          "tool_call_started",
+          "tool_call_completed",
+          "tool_call_error",
+          "reasoning_started",
+          "reasoning_step",
+          "reasoning_content_delta",
+          "reasoning_completed",
+          "memory_update_started",
+          "memory_update_completed",
+          "session_summary_started",
+          "session_summary_completed",
+          "parser_model_response_started",
+          "parser_model_response_completed",
+          "output_model_response_started",
+          "output_model_response_completed",
+          "model_request_started",
+          "model_request_completed",
+          "compression_started",
+          "compression_completed",
+          "compaction_started",
+          "compaction_completed",
+          "followups_started",
+          "followups_completed",
+          "run_paused",
+          "run_continued",
+          "task_iteration_started",
+          "task_iteration_completed",
+          "task_state_updated",
+          "task_created",
+          "task_updated",
+          "custom_event"
+         ],
          "values": [
           "TeamRunStarted",
           "TeamRunContent",

@@ -1,9 +1,9 @@
 /** Project-level actions shared by the welcome screen, menus and the command palette. */
+import { TEMPLATES } from '@shepherd/catalog'
 import { host } from '@/host'
 import { useDoc } from '@/store/document'
 import { toast } from '@/store/toasts'
 import { useUi } from '@/store/ui'
-import { TEMPLATES } from '../templates/templates'
 
 export async function openProject(path?: string): Promise<void> {
   try {

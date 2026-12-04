@@ -1,9 +1,9 @@
+import { TEMPLATES } from '@shepherd/catalog'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useUi } from '@/store/ui'
-import { TEMPLATES } from '../templates/templates'
 import { createFromTemplate } from './actions'
 
 export function NewProjectDialog() {

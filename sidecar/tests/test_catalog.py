@@ -197,3 +197,10 @@ def test_enums_become_choices_with_import_path(by_type: dict) -> None:
     assert mode["type"]["kind"] == "enum"
     assert mode["type"]["values"] == ["coordinate", "route", "broadcast", "tasks"]
     assert mode["type"]["enumClass"] == "agno.team.TeamMode"
+    assert mode["type"]["names"] == ["coordinate", "route", "broadcast", "tasks"]
+
+
+def test_names_imported_from_other_libraries_are_not_agno_enums(by_type: dict) -> None:
+    # SqliteDb's `db_engine: Engine` is SQLAlchemy's Engine, not agno.vectordb.opensearch.Engine.
+    engine = next(p for p in by_type["agno.db.sqlite.SqliteDb"]["params"] if p["name"] == "db_engine")
+    assert engine["type"]["kind"] != "enum"

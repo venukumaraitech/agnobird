@@ -1,7 +1,9 @@
 /**
  * First screen: start from a template, open a folder, or jump back into a recent project.
  */
+
 import type { RecentProject } from '@shared/host'
+import { TEMPLATES } from '@shepherd/catalog'
 import { ArrowRight, FolderOpen, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { LogoMark } from '@/components/Logo'
@@ -9,7 +11,6 @@ import { Kbd } from '@/components/ui/kbd'
 import { host } from '@/host'
 import { KindTile } from '@/lib/kinds'
 import { useDoc } from '@/store/document'
-import { TEMPLATES } from '../templates/templates'
 import { newProject, openProject } from './actions'
 
 function timeAgo(ms: number): string {
