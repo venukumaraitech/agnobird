@@ -3,7 +3,7 @@
  * flock works on the slopes, each sheep an agent cycling through a real run (thinking, calling a
  * tool, done). Hills drift apart as the page scrolls; clouds float by.
  */
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { Bleep, type Mood } from './Bleep'
 import { useTimeline } from './motion'
@@ -31,7 +31,7 @@ const FLOCK: Sheep[] = [
     color: '#e8590c',
     x: 47,
     y: 72,
-    size: 118,
+    size: 150,
     script: [W('Thinking…'), W('search_web'), D('Done · 1.8s'), D('Done · 1.8s'), I, I],
   },
   {
@@ -39,7 +39,7 @@ const FLOCK: Sheep[] = [
     color: '#4f46e5',
     x: 66,
     y: 60,
-    size: 96,
+    size: 124,
     script: [I, W('Thinking…'), W('get_prices'), D('Done · 2.4s'), D('Done · 2.4s'), I],
   },
   {
@@ -47,7 +47,7 @@ const FLOCK: Sheep[] = [
     color: '#0f8a7e',
     x: 83,
     y: 76,
-    size: 128,
+    size: 162,
     script: [I, I, W('Thinking…'), W('outline'), D('Done · 1.2s'), D('Done · 1.2s')],
   },
   {
@@ -55,7 +55,7 @@ const FLOCK: Sheep[] = [
     color: '#7c3aed',
     x: 93,
     y: 52,
-    size: 72,
+    size: 96,
     script: [I, I, I, W('Reviewing…'), D('Approved'), I],
     hideOnPhone: true,
   },
@@ -69,7 +69,8 @@ export function Meadow() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const back = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [-30, 40])
   const mid = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [-10, 20])
-  const step = useTimeline(STEPS, 1600, true, 4)
+  const inView = useInView(ref)
+  const step = useTimeline(STEPS, 1600, inView, 4)
 
   return (
     <div
@@ -78,13 +79,11 @@ export function Meadow() {
       aria-hidden="true"
     >
       {/* Sun with slowly turning rays */}
-      <div className="absolute top-[6%] left-[62%] size-[clamp(120px,14vw,200px)]">
-        <motion.svg
+      <div className="absolute top-[4%] left-[7%] size-[clamp(110px,13vw,190px)] max-md:left-[60%]">
+        <svg
           aria-hidden="true"
           viewBox="0 0 200 200"
-          className="size-full"
-          animate={still ? undefined : { rotate: 360 }}
-          transition={{ duration: 80, repeat: Number.POSITIVE_INFINITY, ease: 'linear' }}
+          className="size-full animate-[spin_80s_linear_infinite]"
         >
           {Array.from({ length: 12 }, (_, i) => (
             <rect
@@ -102,26 +101,23 @@ export function Meadow() {
           ))}
           <circle cx="100" cy="100" r="54" fill="#ffc58a" />
           <circle cx="100" cy="100" r="44" fill="#ffd3a3" />
-        </motion.svg>
+        </svg>
       </div>
 
-      {/* Clouds */}
+      {/* Clouds drift across on the compositor (CSS), at no cost to the main thread */}
       {[
         { top: '10%', w: 150, dur: 70, delay: -10 },
-        { top: '24%', w: 100, dur: 90, delay: -50 },
-        { top: '4%', w: 120, dur: 110, delay: -80 },
+        { top: '26%', w: 100, dur: 90, delay: -50 },
+        { top: '3%', w: 120, dur: 110, delay: -80 },
       ].map((c) => (
-        <motion.div
+        <div
           key={c.top}
-          className="absolute"
-          style={{ top: c.top, width: c.w }}
-          initial={{ left: '30%' }}
-          animate={still ? undefined : { left: ['-15%', '110%'] }}
-          transition={{
-            duration: c.dur,
-            delay: c.delay,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: 'linear',
+          className="absolute left-0 animate-[drift_linear_infinite]"
+          style={{
+            top: c.top,
+            width: c.w,
+            animationDuration: `${c.dur}s`,
+            animationDelay: `${c.delay}s`,
           }}
         >
           <svg aria-hidden="true" viewBox="0 0 120 50" className="w-full">
@@ -131,7 +127,7 @@ export function Meadow() {
               opacity="0.92"
             />
           </svg>
-        </motion.div>
+        </div>
       ))}
 
       {/* Hills, back to front */}

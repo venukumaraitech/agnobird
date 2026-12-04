@@ -84,6 +84,14 @@
     stroke-dashoffset: -12;
   }
 }
+@keyframes drift {
+  from {
+    transform: translateX(-20vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
 @keyframes marquee {
   to {
     transform: translateX(-50%);

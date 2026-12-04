@@ -30,6 +30,8 @@ const MESS = [
   { x: 40, y: 10, text: 'agent_final_v3.py', mono: true, r: 4 },
   { x: 34, y: 86, text: 'TODO: give the writer tools', mono: false, r: 3 },
   { x: 46, y: 50, text: 'which prompt is live?', mono: false, r: -3 },
+  { x: 4, y: 74, text: 'prompt_v2 (final).txt', mono: true, r: 5 },
+  { x: 58, y: 66, text: 'pip install agno==??', mono: true, r: -5 },
 ] as const
 
 /** Team node's right edge, and each member's left edge, in % of the stage. */
@@ -90,8 +92,9 @@ export function Roundup() {
                     }
                   >
                     On Shepherd's canvas every agent, team and workflow is something you can see.
-                    Connect models, tools, knowledge and memory by dragging. All 342 Agno components
-                    are in the palette, read straight from Agno's source.
+                    Connect models, tools, knowledge and memory by dragging, from all 342 Agno
+                    components. Start blank, or from a research agent, a research team or a content
+                    workflow.
                   </Chapter>
                 )}
               </motion.div>
@@ -138,7 +141,7 @@ export function Roundup() {
             {/* Team node */}
             <motion.div
               style={{ opacity: canvas, scale: teamScale }}
-              className="absolute top-[54%] left-[6%] w-[34%] -translate-y-1/2"
+              className="absolute top-[54%] left-[6%] w-[34%] -translate-y-1/2 max-sm:w-[42%]"
             >
               <div className="rounded-2xl border border-brand bg-surface p-3 shadow-card">
                 <div className="flex items-center gap-2.5">
@@ -160,7 +163,23 @@ export function Roundup() {
               </div>
             </motion.div>
 
-            {/* The mess */}
+            {/* The mess: a tangle of loose ends, and the stray files and questions */}
+            <motion.svg
+              style={{ opacity: mess }}
+              className="absolute inset-0 size-full"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 40C30 10 50 70 30 60S60 20 70 50 40 90 60 80 90 30 80 20"
+                fill="none"
+                stroke="rgb(28 25 23 / 0.22)"
+                strokeWidth="1.5"
+                strokeDasharray="4 5"
+                vectorEffect="non-scaling-stroke"
+              />
+            </motion.svg>
             {MESS.map((m, i) => (
               <motion.div
                 key={m.text}
@@ -218,11 +237,19 @@ function Sheep({
   const top = useTransform(gather, [0, 1], [`${fy}%`, `${ty}%`])
   const rotate = useTransform(gather, [0, 1], [fr, 0])
   const label = useTransform(gather, [0.7, 1], [0, 1])
+  const lost = useTransform(gather, [0, 0.35], [1, 0])
   return (
     <motion.div
       style={{ left, top, rotate }}
       className="absolute flex -translate-y-1/2 items-center gap-2"
+      data-sheep={sheep.name}
     >
+      <motion.span
+        style={{ opacity: lost }}
+        className="absolute -top-7 left-[38%] grid size-8 place-items-center rounded-full rounded-bl-sm border border-line-strong bg-surface font-display text-[20px] text-brand shadow-card"
+      >
+        ?
+      </motion.span>
       <Bleep
         size={104}
         color={sheep.color}

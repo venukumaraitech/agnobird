@@ -5,8 +5,9 @@
  * Moods: `idle` (blinks, breathes), `working` (eyes scan, antenna pulses fast) and `done` (happy
  * eyes). `hop` adds a little bounce.
  */
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useId } from 'react'
+import { settle, useLive } from './motion'
 
 const OUT = '#2a211c'
 const WOOL = '#fffdf9'
@@ -40,10 +41,14 @@ const TUFT: Array<[number, number, number]> = [
 
 export type Mood = 'idle' | 'working' | 'done'
 
+/** What a sheep wears to show its job: one per building block on the site. */
+export type Gear = 'headset' | 'cap' | 'hardhat' | 'goggles' | 'grad' | 'shield'
+
 export function Bleep({
   size = 120,
   color = '#e8590c',
   mood = 'idle',
+  gear,
   hop = false,
   delay = 0,
   className,
@@ -58,18 +63,21 @@ export function Bleep({
   className?: string
   /** Accessible name; decorative when left out. */
   label?: string
+  gear?: Gear
 }) {
-  const still = useReducedMotion() ?? false
+  const [ref, live] = useLive<SVGSVGElement>()
+  const still = !live
   const clip = useId()
   const forever = (duration: number, extra: object = {}) =>
     still
       ? { duration: 0 }
       : { duration, delay, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' as const, ...extra }
-  const anim = <T,>(v: T) => (still ? undefined : v)
+  const anim = <T extends object>(v: T) => (still ? settle(v) : v)
   const working = mood === 'working'
 
   return (
     <motion.svg
+      ref={ref}
       viewBox="0 0 184 170"
       width={size}
       height={(size * 170) / 184}
@@ -220,6 +228,8 @@ export function Bleep({
         <circle key={`tf${x}`} cx={x} cy={y} r={r} fill={WOOL} />
       ))}
 
+      {gear && gear !== 'shield' && <HeadGear gear={gear} color={color} />}
+
       {/* Antenna */}
       <path d="M92 54c0-8 4-14 10-18" stroke={OUT} strokeWidth="3.5" fill="none" />
       <motion.circle
@@ -243,6 +253,127 @@ export function Bleep({
         <path d="M85 146c0-6 3-9 7-9s7 3 7 9Z" fill={color} stroke={OUT} strokeWidth="3" />
         <circle cx="92" cy="147" r="2" fill={OUT} />
       </motion.g>
+      {gear === 'shield' && <Shield color={color} />}
     </motion.svg>
+  )
+}
+
+const NAVY = '#1f2a44'
+
+/** Hats and headgear, drawn over the tuft; the antenna pokes through. */
+function HeadGear({ gear, color }: { gear: Exclude<Gear, 'shield'>; color: string }) {
+  switch (gear) {
+    case 'headset':
+      return (
+        <g>
+          <path d="M60 100C58 42 126 42 124 100" stroke={OUT} strokeWidth="8" fill="none" />
+          <path d="M60 100C58 42 126 42 124 100" stroke="#4b423d" strokeWidth="4" fill="none" />
+          <rect
+            x="52"
+            y="90"
+            width="14"
+            height="22"
+            rx="7"
+            fill={color}
+            stroke={OUT}
+            strokeWidth="3.5"
+          />
+          <rect
+            x="118"
+            y="90"
+            width="14"
+            height="22"
+            rx="7"
+            fill={color}
+            stroke={OUT}
+            strokeWidth="3.5"
+          />
+          <path d="M60 110c2 14 10 18 20 17" stroke={OUT} strokeWidth="3.5" fill="none" />
+          <circle cx="82" cy="127" r="4.5" fill={color} stroke={OUT} strokeWidth="3" />
+        </g>
+      )
+    case 'cap':
+      return (
+        <g>
+          <path d="M68 64c0-22 48-22 48 0Z" fill={NAVY} stroke={OUT} strokeWidth="3.5" />
+          <rect x="68" y="55" width="48" height="8" fill={color} stroke={OUT} strokeWidth="3" />
+          <path
+            d="M62 64h60c0 6-10 9-30 9s-30-3-30-9Z"
+            fill="#141c30"
+            stroke={OUT}
+            strokeWidth="3.5"
+          />
+          <path d="M92 44l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4Z" fill="#ffd166" />
+        </g>
+      )
+    case 'hardhat':
+      return (
+        <g>
+          <path d="M66 66c0-28 52-28 52 0Z" fill="#fbbf24" stroke={OUT} strokeWidth="3.5" />
+          <path d="M92 42v22" stroke="#d99a0b" strokeWidth="5" />
+          <rect x="70" y="56" width="44" height="5" fill={color} />
+          <rect
+            x="58"
+            y="63"
+            width="68"
+            height="8"
+            rx="4"
+            fill="#fbbf24"
+            stroke={OUT}
+            strokeWidth="3.5"
+          />
+          <path d="M76 50c3-5 7-8 12-9" stroke="#fff" strokeWidth="3" fill="none" opacity="0.6" />
+        </g>
+      )
+    case 'goggles':
+      return (
+        <g>
+          <path d="M62 76h60" stroke={OUT} strokeWidth="8" />
+          <path d="M62 76h60" stroke={color} strokeWidth="4" />
+          <circle cx="80" cy="74" r="10" fill="#dbeafe" stroke={OUT} strokeWidth="3.5" />
+          <circle cx="104" cy="74" r="10" fill="#dbeafe" stroke={OUT} strokeWidth="3.5" />
+          <path
+            d="M75 70c1-2 3-3 5-3M99 70c1-2 3-3 5-3"
+            stroke="#fff"
+            strokeWidth="2.5"
+            fill="none"
+          />
+        </g>
+      )
+    case 'grad':
+      return (
+        <g>
+          <path d="M74 58v10c12 7 24 7 36 0V58Z" fill={NAVY} stroke={OUT} strokeWidth="3.5" />
+          <path d="M54 56l38-15 38 15-38 15Z" fill="#26324f" stroke={OUT} strokeWidth="3.5" />
+          <path d="M92 56l26 5 2 16" stroke={color} strokeWidth="3" fill="none" />
+          <rect
+            x="116"
+            y="74"
+            width="8"
+            height="9"
+            rx="2"
+            fill={color}
+            stroke={OUT}
+            strokeWidth="2"
+          />
+          <circle cx="92" cy="56" r="3.5" fill={color} stroke={OUT} strokeWidth="2" />
+        </g>
+      )
+  }
+}
+
+/** A shield held up in front: the guardrail sheep. */
+function Shield({ color }: { color: string }) {
+  return (
+    <g>
+      <path
+        d="M140 100l18 7v12c0 13-9 19-18 23-9-4-18-10-18-23v-12Z"
+        fill={color}
+        stroke={OUT}
+        strokeWidth="3.5"
+      />
+      <path d="M140 104l13 5v10c0 9-6 14-13 17Z" fill="#fff" opacity="0.18" />
+      <path d="m132 120 6 6 10-11" stroke="#fff" strokeWidth="4" fill="none" />
+    </g>
   )
 }

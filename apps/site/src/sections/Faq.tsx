@@ -5,12 +5,27 @@ import { Chapter, Code, Wrap } from '../ui'
 
 const QUESTIONS: Array<[string, ReactNode]> = [
   [
+    'Is it really free?',
+    'Yes. Shepherd is open source under Apache 2.0, with no account and no paid tier. You only pay your model provider, if you pick a paid one.',
+  ],
+  [
+    'What do I need to install?',
+    <>
+      Shepherd itself, and <Code>uv</Code>, which sets up Python and the packages your project
+      needs. You don't need to install Python or Agno yourself.
+    </>,
+  ],
+  [
     'Do I need to know Python?',
     'No. You can build and run everything from the canvas. Knowing Python helps when you want to add your own code: Shepherd leaves a folder for it next to the generated files and never touches it.',
   ],
   [
     'Which models can I use?',
     'Any model provider Agno supports, including OpenAI, Anthropic, Google, Groq, Ollama and NVIDIA NIM. New projects start on NVIDIA NIM because it has a free tier.',
+  ],
+  [
+    'Can I use local models?',
+    'Yes. Choose Ollama as the model and your agents run against the models on your own computer, with no key needed.',
   ],
   [
     'Where do my API keys go?',
@@ -26,6 +41,10 @@ const QUESTIONS: Array<[string, ReactNode]> = [
       Yes. It is a normal Python project. Run <Code>uv run uvicorn app:app</Code> in its folder,
       deploy it like any AgentOS app, or keep editing the code by hand.
     </>,
+  ],
+  [
+    'How mature is it?',
+    'Early: this is version 0.1. Agents, teams and workflows build and run end to end on Windows and Linux. A macOS build and more features are on the way; please report anything that breaks on GitHub.',
   ],
   [
     'Is Shepherd made by Agno?',

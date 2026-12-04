@@ -9,6 +9,9 @@ import { SHEP, ShepHead } from './shep'
 /** The head's bounds in the mascot's coordinates, as a square. */
 const VIEW = '28 4 184 184'
 
+/** At or below this size the mark switches to its bolder, simpler cut. */
+const SMALL = 40
+
 export function LogoMark({
   size = 24,
   tile = false,
@@ -18,6 +21,8 @@ export function LogoMark({
   tile?: boolean
   className?: string
 }) {
+  const small = size <= SMALL
+  const head = <ShepHead k={small ? 2.2 : 1} lite={small} />
   return (
     <svg
       viewBox={tile ? '0 0 256 256' : VIEW}
@@ -38,11 +43,11 @@ export function LogoMark({
             overflow="visible"
             aria-hidden="true"
           >
-            <ShepHead />
+            {head}
           </svg>
         </>
       ) : (
-        <ShepHead />
+        head
       )}
     </svg>
   )

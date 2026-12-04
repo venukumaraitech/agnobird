@@ -1,6 +1,6 @@
 import { Code2, KeyRound, LockIcon, ScrollText } from '@shepherd/icons'
 import { useState } from 'react'
-import { Bleep } from '../brand/Bleep'
+import { Bleep, type Gear } from '../brand/Bleep'
 import { Marquee } from '../brand/Marquee'
 import { Reveal } from '../brand/motion'
 import { Shep } from '../brand/Shep'
@@ -9,35 +9,41 @@ import { Chapter, cx, Wrap } from '../ui'
 const MEMBERS = [
   {
     name: 'Agents',
+    gear: 'headset',
     color: '#e8590c',
     body: 'Pick a model and give it tools, instructions, knowledge, memory and guardrails, all from a form.',
   },
   {
     name: 'Teams',
+    gear: 'cap',
     color: '#7c3aed',
     body: 'A leader that coordinates, routes, broadcasts or plans tasks across its members. Teams can hold teams.',
   },
   {
     name: 'Workflows',
+    gear: 'hardhat',
     color: '#0f8a7e',
     body: 'Step-by-step pipelines where each step is run by an agent or a team, in the order you draw.',
   },
   {
     name: 'Tools and MCP',
+    gear: 'goggles',
     color: '#2563eb',
-    body: 'More than 120 toolkits that ship with Agno, and any MCP server, plugged in the same way.',
+    body: 'More than 160 toolkits that ship with Agno, and any MCP server, plugged in the same way.',
   },
   {
     name: 'Knowledge',
+    gear: 'grad',
     color: '#15803d',
     body: 'Vector databases, embedders, readers, chunking and rerankers, so agents can search your documents.',
   },
   {
     name: 'Guardrails',
+    gear: 'shield',
     color: '#b45309',
     body: 'Checks on what goes in and what comes out, plus evals to measure how well the flock does.',
   },
-] as const
+] as const satisfies ReadonlyArray<{ name: string; color: string; body: string; gear: Gear }>
 
 export function Flock() {
   return (
@@ -71,7 +77,17 @@ export function Flock() {
   )
 }
 
-function Member({ name, color, body }: { name: string; color: string; body: string }) {
+function Member({
+  name,
+  color,
+  body,
+  gear,
+}: {
+  name: string
+  color: string
+  body: string
+  gear: Gear
+}) {
   const [hover, setHover] = useState(false)
   return (
     <article
@@ -84,7 +100,7 @@ function Member({ name, color, body }: { name: string; color: string; body: stri
         style={{ background: `radial-gradient(120% 100% at 50% 0%, ${color}22, transparent 70%)` }}
       />
       <div className="relative flex justify-center">
-        <Bleep size={120} color={color} mood={hover ? 'working' : 'idle'} hop={hover} />
+        <Bleep size={132} color={color} gear={gear} mood={hover ? 'working' : 'idle'} hop={hover} />
       </div>
       <h3 className="relative mt-5 font-display text-[30px] leading-none tracking-[-0.01em]">
         {name}

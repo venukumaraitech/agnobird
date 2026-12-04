@@ -6,6 +6,7 @@ import { Flock, Promises } from './sections/Flock'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
 import { Nav } from './sections/Nav'
+import { Takeaways } from './sections/Takeaways'
 
 /**
  * The page tells Shepherd's story in chapters: a scattered flock (I), rounded up on the canvas
@@ -18,6 +19,7 @@ export function App() {
       <Nav />
       <main id="top">
         <Hero />
+        <Takeaways />
         <Roundup />
         <CodeChapter />
         <RunChapter />

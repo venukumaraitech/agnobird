@@ -99,3 +99,21 @@ export function Pill({ state, className }: { state: PillState; className?: strin
     </AnimatePresence>
   )
 }
+
+/**
+ * For a looping character: a ref for its root and whether it should move. It only moves while on
+ * screen (so a page full of mascots costs nothing off screen) and never under reduced motion.
+ */
+export function useLive<T extends Element>() {
+  const ref = useRef<T>(null)
+  const reduced = useReducedMotion() ?? false
+  const inView = useInView(ref, { margin: '120px' })
+  return [ref, inView && !reduced] as const
+}
+
+/** A loop's keyframes settled on their first frame, to stop it cleanly. */
+export function settle<T extends object>(keyframes: T): T {
+  return Object.fromEntries(
+    Object.entries(keyframes).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]),
+  ) as T
+}

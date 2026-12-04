@@ -23,15 +23,16 @@ try {
       .replace(/ width="\d+" height="\d+"/, '')
       .replace(/^(<svg[^>]*>)/, '$1<title>Shepherd</title>')
 
-  writeFileSync(resolve(here, '../public/assets/logo.svg'), svg({ tile: true }))
-  writeFileSync(resolve(here, '../public/assets/mark.svg'), svg({}))
+  // The favicon is shown tiny, so it gets the mark's bold small cut; the rest get full detail.
+  writeFileSync(resolve(here, '../public/assets/logo.svg'), svg({ tile: true, size: 32 }))
+  writeFileSync(resolve(here, '../public/assets/mark.svg'), svg({ size: 256 }))
 
   // Playwright is a dev tool here, not a dependency: use the copy on the machine.
   const { chromium } = createRequire(import.meta.url)('playwright')
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1024, height: 1024 } })
   await page.setContent(
-    `<body style="margin:0;background:transparent"><div style="width:1024px;height:1024px;padding:40px;box-sizing:border-box">${svg({ tile: true })}</div></body>`,
+    `<body style="margin:0;background:transparent"><div style="width:1024px;height:1024px;padding:40px;box-sizing:border-box">${svg({ tile: true, size: 1024 })}</div></body>`,
   )
   await page.locator('div').screenshot({
     path: resolve(here, '../../desktop/build/icon.png'),

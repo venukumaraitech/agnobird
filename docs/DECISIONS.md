@@ -309,6 +309,10 @@ Shepherd has **its own look**, light only. It does not copy agno.com or any othe
   screen for eyes in their kind's color. Shepherd's logo *is* Shep's head: both are drawn from
   the same parts in `packages/icons/src/shep.tsx`, so they can never drift apart. The favicon and
   the desktop app icon are rendered from that component by `apps/site/scripts/logo.mjs`.
+  Below 40px the logo uses a bolder cut (thicker outlines, no fine details) so it stays crisp.
+  Each kind's Bleep wears its own gear (headset, cap, hard hat, goggles, grad cap, shield).
+- **Motion budget**: mascots animate only while on screen and never under reduced motion; sun
+  and clouds are CSS animations. Numbers on the page are checked against the bundled catalog.
 - **Website**: tells Shepherd's story in chapters (a scattered flock, rounded up on the canvas,
   turned into code, out on a run, brought home), with Instrument Serif headlines (OFL) over
   Geist, scroll-driven scenes and a fallback still frame for reduced motion.

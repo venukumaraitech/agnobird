@@ -2,7 +2,8 @@
  * Chapter V's motion graphic: at sunset the flock hops the fence home one by one while Shep
  * waves them in. Drawn to sit on the ember download panel.
  */
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
 import { Bleep } from './Bleep'
 import { Shep } from './Shep'
 
@@ -10,9 +11,15 @@ const FLOCK = ['#e8590c', '#7c3aed', '#0f8a7e', '#2563eb', '#15803d']
 const LAP = 9 // seconds for one sheep to cross
 
 export function FenceScene() {
-  const still = useReducedMotion() ?? false
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { margin: '100px' })
+  const still = (useReducedMotion() ?? false) || !inView
   return (
-    <div className="relative h-[clamp(190px,22vw,260px)] w-full overflow-hidden" aria-hidden="true">
+    <div
+      ref={ref}
+      className="relative h-[clamp(170px,18vw,220px)] w-full overflow-hidden"
+      aria-hidden="true"
+    >
       {/* Hills */}
       <svg
         viewBox="0 0 1200 260"
@@ -64,12 +71,12 @@ export function FenceScene() {
       {FLOCK.map((color, i) =>
         still ? (
           <div key={color} className="absolute bottom-[26px]" style={{ left: `${6 + i * 8}%` }}>
-            <Bleep size={70} color={color} />
+            <Bleep size={84} color={color} />
           </div>
         ) : (
           <motion.div
             key={color}
-            className="absolute bottom-[26px] left-0 w-[70px]"
+            className="absolute bottom-[26px] left-0 w-[84px]"
             animate={{
               left: ['-10%', '34%', '43%', '50%', '57%', '66%', '110%'],
               y: [0, 0, -60, -86, -60, 0, 0],
@@ -83,7 +90,7 @@ export function FenceScene() {
               ease: 'linear',
             }}
           >
-            <Bleep size={70} color={color} mood="working" className="h-auto w-full" />
+            <Bleep size={84} color={color} mood="working" className="h-auto w-full" />
           </motion.div>
         ),
       )}

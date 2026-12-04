@@ -4,7 +4,8 @@
  * `sleep` (curled, breathing, with floating z's).
  */
 import { SHEP, ShepEarLeft, ShepEarRight, ShepEyes, ShepFace, ShepMuzzle } from '@shepherd/icons'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { settle, useLive } from './motion'
 
 const { out: OUT, coat: COAT, coatDeep: COAT_DEEP, coatLight: COAT_LIGHT, cream: CREAM } = SHEP
 const { creamShade: CREAM_SHADE, ear: EAR, eye: EYE, bandana: BANDANA } = SHEP
@@ -20,7 +21,8 @@ export function Shep({
   pose?: Pose
   className?: string
 }) {
-  const still = useReducedMotion() ?? false
+  const [ref, live] = useLive<SVGSVGElement>()
+  const still = !live
   const loop = (duration: number, delay = 0, times?: number[]) =>
     still
       ? { duration: 0 }
@@ -31,12 +33,13 @@ export function Shep({
           repeat: Number.POSITIVE_INFINITY,
           ease: 'easeInOut' as const,
         }
-  const anim = <T,>(v: T) => (still ? undefined : v)
+  const anim = <T extends object>(v: T) => (still ? settle(v) : v)
 
-  if (pose === 'sleep') return <Sleeping size={size} className={className} still={still} />
+  if (pose === 'sleep') return <Sleeping size={size} className={className} />
 
   return (
     <svg
+      ref={ref}
       viewBox="0 0 240 260"
       width={size}
       height={(size * 260) / 240}
@@ -198,17 +201,12 @@ function Leg({ x }: { x: number }) {
 }
 
 /** Shep asleep: curled up nose to tail, breathing slowly while z's float up. */
-function Sleeping({
-  size,
-  className,
-  still,
-}: {
-  size: number
-  className?: string
-  still: boolean
-}) {
+function Sleeping({ size, className }: { size: number; className?: string }) {
+  const [ref, live] = useLive<SVGSVGElement>()
+  const still = !live
   return (
     <svg
+      ref={ref}
       viewBox="0 0 260 160"
       width={size}
       height={(size * 160) / 260}
@@ -221,7 +219,7 @@ function Sleeping({
       <ellipse cx="130" cy="150" rx="104" ry="8" fill={OUT} opacity="0.12" />
       <motion.g
         style={{ originX: 0.5, originY: 1 }}
-        animate={still ? undefined : { scaleY: [1, 1.035, 1] }}
+        animate={still ? { scaleY: 1 } : { scaleY: [1, 1.035, 1] }}
         transition={
           still
             ? { duration: 0 }

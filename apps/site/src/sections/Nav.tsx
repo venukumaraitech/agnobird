@@ -4,10 +4,10 @@ import { useState } from 'react'
 import { Button, cx, REPO } from '../ui'
 
 const LINKS = [
-  ['#story', 'The story'],
-  ['#flock', 'The flock'],
+  ['#story', 'How it works'],
+  ['#flock', 'Features'],
   ['#download', 'Download'],
-  ['#faq', 'Questions'],
+  ['#faq', 'FAQ'],
 ] as const
 
 /** A floating bar that tightens into a pill once the page scrolls. */

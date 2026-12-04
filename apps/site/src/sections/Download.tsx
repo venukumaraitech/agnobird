@@ -1,5 +1,5 @@
 import { ArrowDown } from '@shepherd/icons'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { FenceScene } from '../brand/Fence'
 import { Reveal } from '../brand/motion'
 import { Button, cx, DOWNLOAD, RELEASES, Wrap } from '../ui'
@@ -41,6 +41,25 @@ const PLATFORMS: Platform[] = [
   },
 ]
 
+/** What it takes to get going, in order. */
+const SETUP: Array<[string, ReactNode]> = [
+  ['Download Shepherd', 'Pick your system below. It is free, with no account to make.'],
+  [
+    'Install uv',
+    <>
+      Shepherd uses{' '}
+      <a className="text-white underline underline-offset-2" href="https://docs.astral.sh/uv/">
+        uv
+      </a>{' '}
+      to set up Python and run your agents.
+    </>,
+  ],
+  [
+    'Add a model key',
+    'NVIDIA NIM is the default, with a free key at build.nvidia.com. Or use OpenAI, Anthropic, Ollama and 50+ more.',
+  ],
+]
+
 /** Chapter V: bring them home. A sunset panel with the flock hopping the fence. */
 export function Download() {
   const [mine, setMine] = useState<Os | null>(null)
@@ -63,20 +82,27 @@ export function Download() {
             <h2 className="mt-5 font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] tracking-[-0.02em]">
               Your flock is <em className="italic">waiting.</em>
             </h2>
-            <p className="mx-auto mt-6 max-w-150 text-[18px] leading-[1.6] text-white/85">
-              Shepherd is free. It runs your agents with{' '}
-              <a
-                className="text-white underline underline-offset-3"
-                href="https://docs.astral.sh/uv/"
-              >
-                uv
-              </a>
-              , so install that too, then bring a model key. NVIDIA NIM is the default, with a free
-              key at build.nvidia.com.
-            </p>
+            <ol className="mx-auto mt-9 grid max-w-200 grid-cols-3 gap-3 text-left max-md:grid-cols-1">
+              {SETUP.map(([title, body], i) => (
+                <li
+                  key={title}
+                  className="flex gap-3.5 rounded-2xl border border-white/25 bg-white/10 p-4 backdrop-blur-sm"
+                >
+                  <span className="grid size-7 flex-none place-items-center rounded-full bg-white font-mono text-[13px] font-semibold text-brand-strong">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold">{title}</span>
+                    <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-white/80">
+                      {body}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="relative mx-auto mt-12 grid max-w-260 grid-cols-3 gap-4 px-8 max-md:grid-cols-1 max-md:px-5">
+          <div className="relative mx-auto mt-10 grid max-w-260 grid-cols-3 gap-4 px-8 max-md:grid-cols-1 max-md:px-5">
             {PLATFORMS.map((p) => {
               const available = p.os !== 'mac'
               return (

@@ -60,12 +60,18 @@ export function Hero() {
           <span className="rounded-full bg-navy px-2 py-0.5 text-[11.5px] font-medium text-white">
             New
           </span>
-          Version 0.1.1 · Teams that work on the canvas, live
+          Version 0.1.1 · Free and open source
           <ArrowUpRight size={14} />
         </motion.a>
+        <motion.p
+          {...rise(0.05)}
+          className="mt-8 text-[13px] font-medium tracking-[0.18em] text-brand uppercase"
+        >
+          The visual builder for Agno agents
+        </motion.p>
         <motion.h1
           {...rise(0.1)}
-          className="mt-6 font-display text-[clamp(54px,8.2vw,112px)] leading-[0.9] tracking-[-0.025em] text-balance"
+          className="mt-3 font-display text-[clamp(54px,8.2vw,112px)] leading-[0.9] tracking-[-0.025em] text-balance"
         >
           Every flock needs
           <br />a <em className="text-brand italic">shepherd.</em>
