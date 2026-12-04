@@ -3,6 +3,10 @@
 **The visual IDE for [Agno](https://docs.agno.com).** Design agents, teams and workflows on a
 canvas and get real, idiomatic Agno Python.
 
+**[Website](https://venukumaraitech.github.io/agnobird/) · [Download](https://github.com/venukumaraitech/agnobird/releases/latest)**
+
+![Shepherd: a team on the canvas and a chat with it running](apps/site/assets/img/team.webp)
+
 > Status: **M2 (run and chat)**. Design flows, get real Agno Python live, and run them with one
 > click to chat with your agents, teams and workflows. See [PLAN.md](PLAN.md) for the roadmap and
 > [docs/DECISIONS.md](docs/DECISIONS.md) for why things are the way they are.
@@ -32,6 +36,14 @@ canvas and get real, idiomatic Agno Python.
   --check` and `ruff check`, installs from its own `pyproject.toml`, and constructs with Agno.
 - **Projects are plain folders** (`shepherd.json` + `flows/*.flow.json`), easy to diff and commit.
 
+## Install
+
+Download the installer for your system from the
+[latest release](https://github.com/venukumaraitech/agnobird/releases/latest), and install
+[uv](https://docs.astral.sh/uv/), which Shepherd uses to run your agents. The builds are not
+signed yet: on macOS right-click the app and choose **Open** the first time; on Windows choose
+**More info → Run anyway** if SmartScreen warns.
+
 ## Develop
 
 Requirements: Node 22+, pnpm 10, and [uv](https://docs.astral.sh/uv/) for the Python sidecar.
@@ -56,11 +68,18 @@ pnpm test && pnpm typecheck && pnpm lint
 pnpm catalog      # regenerate packages/catalog/data from the installed Agno
 ```
 
+```bash
+pnpm --filter @shepherd/desktop dist   # installers for this OS, in apps/desktop/dist
+```
+
+Releases: push a tag like `v0.1.0` and GitHub Actions builds every OS and publishes the release.
+
 ## Layout
 
 | Path               | What                                                            |
 | ------------------ | --------------------------------------------------------------- |
 | `apps/desktop`     | Electron app (main, preload, React renderer)                    |
+| `apps/site`        | The landing page, static files published to GitHub Pages       |
 | `packages/core`    | Host-agnostic document model: schema, operations, history, validation |
 | `packages/catalog` | Generated Agno catalog plus hand-written overlays (labels, featured) |
 | `sidecar`          | Python: catalog generator now; codegen verification and runtime later |

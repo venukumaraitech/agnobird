@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shepherd: the visual IDE for Agno</title>
+  <meta name="description" content="Design Agno agents, teams and workflows on a canvas. Shepherd writes idiomatic Agno Python as you go and runs it on AgentOS so you can chat with it. Free and open source." />
+  <meta property="og:title" content="Shepherd: the visual IDE for Agno" />
+  <meta property="og:description" content="Design agents on a canvas. Ship real Agno Python." />
+  <meta property="og:image" content="assets/img/team.webp" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Shepherd home"><img src="assets/logo.svg" alt="" width="26" height="26" /><span>Shepherd</span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#code">The code</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="https://github.com/venukumaraitech/agnobird">GitHub</a>
+        <a class="btn btn-soft" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-shape" aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Open source · Built for Agno 3.3</p>
+          <h1>Design agents.<br /><span>Ship real Python.</span></h1>
+          <p class="lede">Shepherd is a desktop IDE for Agno. Drag agents, teams and workflows onto a canvas, and Shepherd writes clean, idiomatic Agno code as you go. Press Run to serve it on AgentOS and chat with it.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="dl-primary" href="#download">Download</a>
+            <a class="btn btn-ghost" href="https://github.com/venukumaraitech/agnobird">View source</a>
+          </div>
+          <p class="fine" id="dl-note">Free for macOS, Windows and Linux.</p>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/img/team.webp" width="2880" height="1800" alt="Shepherd showing a research team on the canvas and a chat with the running team" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="At a glance">
+      <div class="wrap facts-in">
+        <div><b>342</b><span>Agno components, read from Agno's own source</span></div>
+        <div><b>0</b><span>lines of glue: the output is plain Agno you own</span></div>
+        <div><b>1 click</b><span>to install, serve on AgentOS and chat</span></div>
+        <div><b>BYOK</b><span>NVIDIA NIM by default, keys stay on your machine</span></div>
+      </div>
+    </section>
+
+    <section class="dark" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>From a sketch to a running agent <span>in minutes.</span></h2>
+        <div class="rows">
+          <article class="row">
+            <div class="row-copy">
+              <p class="step">01</p>
+              <h3>Design <span>on the canvas</span></h3>
+              <p>Start from a template or a blank canvas. Drop in agents, teams and workflows, then wire members, steps, tools, knowledge and storage by dragging. Every Agno parameter is in the inspector, grouped the way Agno groups them, with the essentials first.</p>
+              <ul class="ticks"><li>Undo and redo for everything</li><li>Live validation as you edit</li><li>⌘K to add any component by name</li></ul>
+            </div>
+            <figure class="row-shot"><img src="assets/img/welcome-crop.webp" width="2132" height="1253" loading="lazy" alt="Shepherd's start screen with templates" /></figure>
+          </article>
+          <article class="row">
+            <div class="row-copy">
+              <p class="step">02</p>
+              <h3>Read <span>the code it writes</span></h3>
+              <p>The Python panel updates as you edit. Select a node to jump to its code, or click code to select its node. Saving writes a runnable project: an AgentOS <code>app.py</code>, a <code>pyproject.toml</code> with exactly the packages you use, and a <code>.env.example</code> listing the keys they read.</p>
+              <ul class="ticks"><li>Formatted like Ruff would format it</li><li>No Shepherd runtime or wrapper</li><li>Plain folders, easy to diff and commit</li></ul>
+            </div>
+            <figure class="row-shot"><img src="assets/img/code-crop.webp" width="1483" height="1421" loading="lazy" alt="Generated Agno Python next to the canvas" /></figure>
+          </article>
+          <article class="row">
+            <div class="row-copy">
+              <p class="step">03</p>
+              <h3>Run <span>and chat with it</span></h3>
+              <p>Press Run. Shepherd installs dependencies with uv, starts your AgentOS app on this computer and opens a chat that streams answers, tool calls, team members at work and workflow steps. Save again and it restarts with your changes.</p>
+              <ul class="ticks"><li>Agents, teams and workflows</li><li>Server logs one click away</li><li>Keys kept in a git-ignored .env</li></ul>
+            </div>
+            <figure class="row-shot"><img src="assets/img/chat-crop.webp" width="1043" height="1021" loading="lazy" alt="A streamed answer from the running team in Shepherd's chat" /></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <p class="kicker">Features</p>
+        <h2>Everything Agno can do, <span>without the boilerplate.</span></h2>
+        <div class="grid">
+          <article class="card">
+            <div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+            <h3>Agents</h3><p>Models, tools, instructions, knowledge, memory and guardrails, set from a form instead of a docs tab.</p>
+          </article>
+          <article class="card">
+            <div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Teams</h3><p>Coordinate, route, broadcast or task modes. Members can be agents or whole teams.</p>
+          </article>
+          <article class="card">
+            <div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v5H5zM14 16h5v5h-5zM7.5 8v4a4 4 0 0 0 4 4H14"/></svg></div>
+            <h3>Workflows</h3><p>Deterministic pipelines of steps, each run by an agent or a team, in the order you draw.</p>
+          </article>
+          <article class="card">
+            <div class="tile tile-quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
+            <h3>342 components</h3><p>Every model provider, toolkit, vector DB, embedder and reader in Agno, extracted from its source.</p>
+          </article>
+          <article class="card">
+            <div class="tile tile-quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 7h3a5 5 0 0 1 0 10h-3M9 17H6A5 5 0 0 1 6 7h3M8 12h8"/></svg></div>
+            <h3>MCP ready</h3><p>Plug MCP servers in as tools, and lean on Agno's docs MCP while you build.</p>
+          </article>
+          <article class="card">
+            <div class="tile tile-quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Private by design</h3><p>No telemetry and no account. Keys live in your project's .env and never in flows or code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark code-sec" id="code">
+      <div class="wrap code-in">
+        <div>
+          <p class="kicker">The code</p>
+          <h2>Real Agno. <span>Not a wrapper.</span></h2>
+          <p class="sub">What you draw is what you get: the same code you would write by hand, verified against real Agno with <code>ruff format --check</code>, <code>ruff check</code> and a clean install. Stop using Shepherd any time and keep every line.</p>
+          <a class="btn btn-ghost-dark" href="https://docs.agno.com">Read the Agno docs</a>
+        </div>
+        <div class="editor" role="img" aria-label="Generated Python for a research team">
+          <div class="editor-bar"><i></i><i></i><i></i><span>generated/main.py</span></div>
+<pre><code><span class="c"># Generated by Shepherd. Your own code goes in investment_research_team/.</span>
+<span class="k">from</span> agno.agent <span class="k">import</span> <span class="t">Agent</span>
+<span class="k">from</span> agno.models.nvidia <span class="k">import</span> <span class="t">Nvidia</span>
+<span class="k">from</span> agno.team <span class="k">import</span> <span class="t">Team</span>, <span class="t">TeamMode</span>
+<span class="k">from</span> agno.tools.websearch <span class="k">import</span> <span class="t">WebSearchTools</span>
+
+web_researcher = <span class="t">Agent</span>(
+    <span class="p">name</span>=<span class="s">"Web Researcher"</span>,
+    <span class="p">role</span>=<span class="s">"Finds recent news and context on the web"</span>,
+    <span class="p">model</span>=<span class="t">Nvidia</span>(<span class="p">id</span>=<span class="s">"meta/llama-3.3-70b-instruct"</span>),
+    <span class="p">tools</span>=[<span class="t">WebSearchTools</span>()],
+)
+
+<span class="c"># finance_analyst is built the same way, with YFinanceTools</span>
+
+investment_research_team = <span class="t">Team</span>(
+    <span class="p">name</span>=<span class="s">"Investment Research Team"</span>,
+    <span class="p">mode</span>=<span class="t">TeamMode</span>.coordinate,
+    <span class="p">members</span>=[web_researcher, finance_analyst],
+)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="wrap">
+        <p class="kicker">Download</p>
+        <h2>Get Shepherd. <span>It's free.</span></h2>
+        <p class="sub">Shepherd runs your agents with <a href="https://docs.astral.sh/uv/">uv</a>, so install that too. Then bring a key: NVIDIA NIM is the default and it's free to start at build.nvidia.com.</p>
+        <div class="dl-grid">
+          <article class="dl" data-os="mac">
+            <h3>macOS</h3>
+            <a class="btn btn-primary" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-mac-arm64.dmg">Apple silicon</a>
+            <a class="btn btn-ghost" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-mac-x64.dmg">Intel</a>
+            <p class="fine">Not signed yet: the first time, right-click the app and choose Open.</p>
+          </article>
+          <article class="dl" data-os="win">
+            <h3>Windows</h3>
+            <a class="btn btn-primary" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-win-x64.exe">Installer (x64)</a>
+            <p class="fine">If SmartScreen warns, choose More info, then Run anyway.</p>
+          </article>
+          <article class="dl" data-os="linux">
+            <h3>Linux</h3>
+            <a class="btn btn-primary" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-linux-x86_64.AppImage">AppImage</a>
+            <a class="btn btn-ghost" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-linux-amd64.deb">.deb</a>
+            <p class="fine">x86_64. Make the AppImage executable, then run it.</p>
+          </article>
+        </div>
+        <p class="fine center">All builds and release notes are on <a href="https://github.com/venukumaraitech/agnobird/releases">GitHub Releases</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="26" height="26" /><span>Shepherd</span></a>
+        <p>The visual IDE for Agno. Apache-2.0.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/venukumaraitech/agnobird">Source</a>
+        <a href="https://github.com/venukumaraitech/agnobird/releases">Releases</a>
+        <a href="https://github.com/venukumaraitech/agnobird/issues">Issues</a>
+        <a href="https://docs.agno.com">Agno docs</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <p class="legal">Shepherd is an independent open-source project. It is not affiliated with, endorsed by or sponsored by Agno. Agno and AgentOS are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Point the main download button at this visitor's system.
+    ;(() => {
+      const ua = navigator.userAgent
+      const base = 'https://github.com/venukumaraitech/agnobird/releases/latest/download/'
+      const pick = /Mac/.test(ua)
+        ? ['Shepherd-mac-arm64.dmg', 'Download for macOS', 'Apple silicon. Intel, Windows and Linux builds below.']
+        : /Win/.test(ua)
+          ? ['Shepherd-win-x64.exe', 'Download for Windows', 'Windows x64. macOS and Linux builds below.']
+          : /Linux/.test(ua) && !/Android/.test(ua)
+            ? ['Shepherd-linux-x86_64.AppImage', 'Download for Linux', 'AppImage. A .deb and other systems below.']
+            : null
+      if (!pick) return
+      const a = document.getElementById('dl-primary')
+      a.href = base + pick[0]
+      a.textContent = pick[1]
+      document.getElementById('dl-note').textContent = pick[2]
+      const os = pick[0].split('-')[1]
+      document.querySelector(`.dl[data-os="${os}"]`)?.classList.add('mine')
+    })()
+  </script>
+</body>
+</html>

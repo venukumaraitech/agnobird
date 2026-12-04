@@ -1,0 +1,46 @@
+# Installers for macOS, Windows and Linux (docs/DECISIONS.md, D21).
+# All runtime code is bundled by electron-vite into out/, so no node_modules ship.
+appId: dev.shepherd.app
+productName: Shepherd
+executableName: Shepherd
+copyright: Copyright © 2026 Shepherd contributors
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+npmRebuild: false
+asar: true
+artifactName: ${productName}-${os}-${arch}.${ext}
+publish:
+  provider: github
+  owner: venukumaraitech
+  repo: agnobird
+  releaseType: release
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  # Unsigned until a Developer ID is set up: first launch needs right-click > Open.
+  identity: null
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+linux:
+  executableName: shepherd
+  syncDesktopName: true
+  category: Development
+  maintainer: Shepherd contributors
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]

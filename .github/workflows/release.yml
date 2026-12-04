@@ -1,0 +1,81 @@
+# Builds the installers on each OS and publishes them as one GitHub Release.
+# Run it by pushing a tag like v0.1.0, or by hand from the Actions tab.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release (created if missing), e.g. v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            flags: --mac
+          - os: windows-latest
+            flags: --win
+          - os: ubuntu-latest
+            flags: --linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build installers
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pnpm exec electron-vite build && pnpm exec electron-builder ${{ matrix.flags }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            apps/desktop/dist/*.dmg
+            apps/desktop/dist/*.zip
+            apps/desktop/dist/*.exe
+            apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.deb
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Shepherd ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          make_latest: "true"
+          files: installers/*
+          body: |
+            ## Download
+
+            | System | File |
+            | --- | --- |
+            | macOS (Apple silicon) | `Shepherd-mac-arm64.dmg` |
+            | macOS (Intel) | `Shepherd-mac-x64.dmg` |
+            | Windows | `Shepherd-win-x64.exe` |
+            | Linux | `Shepherd-linux-x86_64.AppImage` or `Shepherd-linux-amd64.deb` |
+
+            Shepherd runs your agents with [uv](https://docs.astral.sh/uv/), so install that too.
+            The macOS build is not signed yet: the first time, right-click the app and choose **Open**.
+            Windows SmartScreen may warn for the same reason: choose **More info → Run anyway**.

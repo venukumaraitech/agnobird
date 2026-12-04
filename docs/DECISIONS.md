@@ -292,13 +292,16 @@ injected as environment variables at run time, never written to flow files.
 
 ---
 
-## D16. Visual identity — Accepted
+## D16. Visual identity — Accepted (revised)
 
-A professional dark-first developer tool, at the quality level of Linear, Vercel,
-Raycast or AgentOS Studio, but with **its own identity**. We don't copy Agno's logo,
-branding or screens. That protects us legally and keeps us clearly an independent
-tool, which is also what makes it credible to the Agno team. A design-token system
-(color, spacing, radius, type scale, motion) is defined before any screen is built.
+Shepherd speaks **Agno's visual language**, because it lives inside the Agno ecosystem and its
+users should feel at home: zinc neutrals, a dark product surface (`#111113`), one signal-orange
+accent (`#FF4017`), Inter for text, Geist Mono for uppercase button labels, hairline borders,
+and the three primitives (agent, team, workflow) as orange gradient tiles with white icons.
+
+What we do **not** take: Agno's name, logo, wordmark or screens. Shepherd keeps its own name
+and its own mark (a crook on an orange tile), and says in the landing page and README that it
+is an independent project, not affiliated with Agno. All tokens live in `styles/app.css`.
 
 ---
 
@@ -360,6 +363,27 @@ people edit their own code in `custom/` (M7).
 - uv is found on `PATH` and the usual install locations (`SHEPHERD_UV` overrides). Bundling it
   (D11) happens when the app is packaged (M8); the lookup is the seam for that.
 - The browser build (`pnpm web`) cannot run Python, and says so.
+
+---
+
+## D21. Installers, releases and the landing page — Accepted
+
+- **Installers** are built by electron-builder from `apps/desktop/electron-builder.yml`:
+  macOS dmg + zip (arm64, x64), Windows NSIS (x64), Linux AppImage + deb (x64). Everything the
+  app runs is bundled by electron-vite into `out/`, so all npm packages are dev dependencies
+  and no `node_modules` ship.
+- File names carry no version (`Shepherd-mac-arm64.dmg`), so
+  `releases/latest/download/<file>` always points at the newest build and the website needs no
+  update per release.
+- **Releases** come from `.github/workflows/release.yml`: push a `v*` tag (or run it by hand).
+  Each OS builds on its own runner with `--publish never`; one final job creates the GitHub
+  Release with every file, so parallel uploads can't race.
+- Builds are **unsigned** for now (no Apple Developer ID or Windows certificate). The release
+  notes and the site explain the one-time Open / Run anyway step. Signing slots into the same
+  workflow later through electron-builder's `CSC_*` secrets.
+- **Landing page**: `apps/site`, plain static HTML and CSS with self-hosted fonts and real
+  screenshots, no build step and no third-party requests or trackers. Deployed by
+  `.github/workflows/pages.yml` to GitHub Pages (Source: GitHub Actions).
 
 ---
 
