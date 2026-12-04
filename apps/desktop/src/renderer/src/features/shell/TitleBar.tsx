@@ -1,11 +1,11 @@
 import { canRedo, canUndo } from '@shepherd/core'
-import { Code2, MessageSquare, Redo2, Save, Search, Undo2 } from 'lucide-react'
 import { LogoMark } from '@/components/Logo'
 import { IconButton } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/cn'
 import { isMac } from '@/lib/platform'
+import { Code2, MessageSquare, Redo2, Save, Search, Undo2 } from '@/lib/ui-icons'
 import { useDoc, useIsDirty } from '@/store/document'
 import { type PanelView, useUi } from '@/store/ui'
 import { RunControl } from '../chat/ChatPanel'
@@ -49,7 +49,7 @@ export function TitleBar({ electron }: { electron: boolean }) {
         <button
           type="button"
           onClick={openCommands}
-          className="no-drag flex h-7 w-[340px] items-center gap-2 rounded-[8px] bg-white/[0.04] px-2.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-white/[0.06] hover:text-fg-muted"
+          className="no-drag flex h-7 w-[340px] items-center gap-2 rounded-[8px] bg-ink/[0.04] px-2.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.06] hover:text-fg-muted"
         >
           <Search size={13} />
           <span className="flex-1 text-left">Search components and commands…</span>
@@ -117,7 +117,7 @@ function PanelToggle({
         className={cn(
           'flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-xs font-medium transition-colors',
           active
-            ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_rgb(255_64_23/0.3)]'
+            ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_var(--color-brand-line)]'
             : 'text-fg-muted hover:bg-hover hover:text-fg',
         )}
       >

@@ -20,10 +20,10 @@ import {
   useNodesInitialized,
   useReactFlow,
 } from '@xyflow/react'
-import { Maximize2, Minus, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { IconButton } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
+import { Maximize2, Minus, Plus } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { canvasBridge } from './bridge'
 import { ComponentNode } from './ComponentNode'
@@ -296,22 +296,22 @@ function CanvasInner() {
         proOptions={{ hideAttribution: true }}
         fitView
         fitViewOptions={fitOptions(0)}
-        forceColorMode="dark"
+        forceColorMode="light"
       >
         <Background
           variant={BackgroundVariant.Dots}
           gap={20}
           size={1.2}
-          color="oklch(1 0 0 / 0.09)"
+          color="rgb(28 25 23 / 0.16)"
         />
         <MiniMap
           position="bottom-right"
           pannable
           zoomable
-          nodeColor={(n) => (n.selected ? 'var(--color-brand)' : '#3f3f46')}
+          nodeColor={(n) => (n.selected ? 'var(--color-brand)' : '#d6d3d1')}
           nodeStrokeWidth={0}
           nodeBorderRadius={6}
-          maskColor="rgb(17 17 19 / 0.72)"
+          maskColor="rgb(247 246 244 / 0.7)"
           className="minimap"
           style={{ width: 168, height: 108 }}
         />

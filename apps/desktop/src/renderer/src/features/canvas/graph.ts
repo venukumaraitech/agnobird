@@ -41,6 +41,8 @@ export interface ComponentNodeData extends Record<string, unknown> {
   component: Component
   entry: CatalogComponent | undefined
   title: string
+  /** The Agno `name` (what run events report), falling back to the title. */
+  name: string
   subtitle: string
   model: Chip | null
   tools: Chip[]
@@ -49,7 +51,7 @@ export interface ComponentNodeData extends Record<string, unknown> {
 }
 
 export type ComponentNode = Node<ComponentNodeData, 'component'>
-export type RefEdge = Edge<{ label: string }, 'ref'>
+export type RefEdge = Edge<{ label: string; targetName: string }, 'ref'>
 
 const slotCache = new WeakMap<CatalogComponent, Slot[]>()
 
@@ -96,6 +98,12 @@ export function titleOf(component: Component, entry: CatalogComponent | undefine
   const name = component.params.name
   if (typeof name === 'string' && name.trim()) return name
   return entry ? labelFor(entry) : (component.type.split('.').pop() ?? component.type)
+}
+
+/** The name AgentOS reports in run events: Agno's `name` param, else the title. */
+export function nameOf(component: Component, entry: CatalogComponent | undefined): string {
+  const name = component.params.name
+  return typeof name === 'string' && name.trim() ? name : titleOf(component, entry)
 }
 
 function chipFor(catalog: Catalog, value: ParamValue): Chip | null {
@@ -168,6 +176,7 @@ export function buildGraph(
         component,
         entry,
         title: titleOf(component, entry),
+        name: nameOf(component, entry),
         subtitle: entry
           ? kind === 'model' || kind === 'toolkit'
             ? entry.className
@@ -197,7 +206,13 @@ export function buildGraph(
       target: ref.to,
       sourceHandle: `slot:${ref.param}`,
       targetHandle: 'in',
-      data: { label: slot.label },
+      data: {
+        label: slot.label,
+        targetName: nameOf(
+          doc.flow.components[ref.to] as Component,
+          catalog.get(doc.flow.components[ref.to]?.type ?? ''),
+        ),
+      },
     })
   }
   return { nodes, edges }

@@ -15,7 +15,7 @@ export function Segmented<T extends string | number | boolean>({
     <div
       role="radiogroup"
       className={cn(
-        'flex h-8 w-full items-center gap-0.5 rounded-[8px] bg-white/[0.035] p-0.5 shadow-[inset_0_0_0_1px_var(--color-line)]',
+        'flex h-8 w-full items-center gap-0.5 rounded-[8px] bg-ink/[0.035] p-0.5 shadow-[inset_0_0_0_1px_var(--color-line)]',
         className,
       )}
     >

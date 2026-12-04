@@ -6,10 +6,11 @@
  * One input handle on the left: "something can point at me".
  */
 import { Handle, type NodeProps, Position } from '@xyflow/react'
-import { AlertCircle, AlertTriangle, Info } from 'lucide-react'
 import { memo } from 'react'
 import { cn } from '@/lib/cn'
 import { KindIcon, KindTile, kindColor } from '@/lib/kinds'
+import { AlertCircle, AlertTriangle, Check, Info, X } from '@/lib/ui-icons'
+import { type LiveNode, useLiveNode } from '../run/live'
 import type { ComponentNode as ComponentNodeType } from './graph'
 
 const MAX_TOOL_CHIPS = 4
@@ -35,9 +36,47 @@ function DiagnosticBadge({ data }: { data: ComponentNodeType['data'] }) {
   return null
 }
 
+/** What a node is doing during a run, pinned above its top-right corner. */
+function LivePill({ live }: { live: LiveNode }) {
+  const seconds = live.endedAt ? ((live.endedAt - live.startedAt) / 1000).toFixed(1) : null
+  return (
+    <div
+      role="status"
+      className={cn(
+        'live-pill absolute -top-3 right-3 z-10 flex h-6 max-w-[220px] items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium shadow-[var(--shadow-popover)]',
+        live.state === 'working' && 'bg-brand text-brand-fg',
+        live.state === 'done' &&
+          'bg-raised text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line-strong)]',
+        live.state === 'error' && 'bg-danger text-white',
+      )}
+    >
+      {live.state === 'working' ? (
+        <span className="live-spinner" aria-hidden="true" />
+      ) : live.state === 'done' ? (
+        <Check size={12} className="text-success" />
+      ) : (
+        <X size={12} />
+      )}
+      <span className="truncate">
+        {live.state === 'working'
+          ? live.tool
+            ? live.tool
+            : live.delegating
+              ? 'Delegating…'
+              : 'Thinking…'
+          : live.state === 'done'
+            ? `Done${seconds ? ` · ${seconds}s` : ''}`
+            : 'Failed'}
+      </span>
+    </div>
+  )
+}
+
 function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
   const kind = data.entry?.kind
   const color = kindColor(kind)
+  const live = useLiveNode(data.name)
+  const working = live?.state === 'working'
   const tools = data.tools.slice(0, MAX_TOOL_CHIPS)
   const extraTools = data.tools.length - tools.length
   const hasBody = data.model || data.tools.length > 0
@@ -46,13 +85,19 @@ function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
     <div
       className={cn(
         'group relative w-[288px] rounded-[14px] bg-surface shadow-[var(--shadow-node)] transition-[box-shadow] duration-150',
+        working && 'node-working',
       )}
       style={{
-        boxShadow: selected
-          ? `0 0 0 1.5px ${color}, 0 0 0 6px color-mix(in oklch, ${color} 14%, transparent), var(--shadow-node)`
-          : `inset 0 0 0 1px var(--color-line-strong), var(--shadow-node)`,
+        boxShadow: working
+          ? `0 0 0 1.5px var(--color-brand), 0 0 0 6px var(--color-brand-soft), 0 10px 30px -8px rgb(232 89 12 / 0.4), var(--shadow-node)`
+          : live?.state === 'error'
+            ? `0 0 0 1.5px var(--color-danger), var(--shadow-node)`
+            : selected
+              ? `0 0 0 1.5px ${color}, 0 0 0 6px color-mix(in oklch, ${color} 14%, transparent), var(--shadow-node)`
+              : `inset 0 0 0 1px var(--color-line-strong), var(--shadow-node)`,
       }}
     >
+      {live && <LivePill live={live} />}
       {/* Kind accent along the top edge. */}
       <div
         className="pointer-events-none absolute inset-x-4 top-0 h-px"
@@ -87,7 +132,7 @@ function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
       {hasBody && (
         <div className="flex flex-wrap gap-1.5 border-t border-line px-3 py-2.5">
           {data.model && (
-            <span className="inline-flex h-6 max-w-full items-center gap-1.5 rounded-[6px] bg-white/[0.04] px-2 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <span className="inline-flex h-6 max-w-full items-center gap-1.5 rounded-[6px] bg-ink/[0.04] px-2 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]">
               <KindIcon kind="model" size={12} />
               <span className="truncate">{data.model.label}</span>
             </span>
@@ -96,7 +141,7 @@ function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
             <span
               // biome-ignore lint/suspicious/noArrayIndexKey: chips have no identity besides position
               key={i}
-              className="inline-flex h-6 max-w-[160px] items-center gap-1.5 rounded-[6px] bg-white/[0.04] px-2 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
+              className="inline-flex h-6 max-w-[160px] items-center gap-1.5 rounded-[6px] bg-ink/[0.04] px-2 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
             >
               <KindIcon kind="toolkit" size={12} />
               <span className="truncate">{t.label}</span>

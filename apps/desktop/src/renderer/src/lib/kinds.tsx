@@ -4,50 +4,10 @@
  */
 import { KINDS } from '@shepherd/catalog'
 import type { ComponentKind } from '@shepherd/core'
-import {
-  Binary,
-  BookOpen,
-  Bot,
-  Boxes,
-  Brain,
-  Database,
-  FileText,
-  Gauge,
-  GitCommitHorizontal,
-  ListOrdered,
-  type LucideIcon,
-  Puzzle,
-  ScanFace,
-  Scissors,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  Workflow,
-  Wrench,
-} from 'lucide-react'
+import { ComponentIcon, type Icon, KIND_ICONS } from './icons'
 
-const ICONS: Record<string, LucideIcon> = {
-  bot: Bot,
-  'scan-face': ScanFace,
-  users: Users,
-  workflow: Workflow,
-  'git-commit-horizontal': GitCommitHorizontal,
-  sparkles: Sparkles,
-  wrench: Wrench,
-  'book-open': BookOpen,
-  boxes: Boxes,
-  binary: Binary,
-  'file-text': FileText,
-  scissors: Scissors,
-  'list-ordered': ListOrdered,
-  database: Database,
-  brain: Brain,
-  'shield-check': ShieldCheck,
-  gauge: Gauge,
-}
-
-export function kindIcon(kind: ComponentKind | undefined): LucideIcon {
-  return kind ? (ICONS[KINDS[kind].icon] ?? Puzzle) : Puzzle
+export function kindIcon(kind: ComponentKind | undefined): Icon {
+  return kind ? (KIND_ICONS[KINDS[kind].icon] ?? ComponentIcon) : ComponentIcon
 }
 
 /** CSS color for a kind, e.g. `var(--color-kind-agent)`. */
@@ -70,15 +30,15 @@ export function KindIcon({
   )
 }
 
-/** Kinds drawn as solid brand tiles, like Agno's primitives. */
+/** The three primitives are solid tiles in their own color; supporting kinds are tinted. */
 const PRIMITIVES = new Set<string>(['agent', 'team', 'workflow'])
 
 /**
  * Rounded tile for a kind, used in node headers and lists. Agents, teams and workflows are solid
- * orange tiles with a white glyph (Agno's primitives); everything else is a quiet tinted tile.
+ * tiles with a white glyph; everything else is a quiet tinted tile.
  */
 export function KindTile({ kind, size = 28 }: { kind: ComponentKind | undefined; size?: number }) {
-  const primitive = kind !== undefined && PRIMITIVES.has(KINDS[kind].accent)
+  const primitive = kind !== undefined && PRIMITIVES.has(kind)
   if (primitive) {
     const Icon = kindIcon(kind)
     return (
@@ -88,8 +48,8 @@ export function KindTile({ kind, size = 28 }: { kind: ComponentKind | undefined;
           width: size,
           height: size,
           borderRadius: Math.round(size * 0.27),
-          background: `linear-gradient(180deg, color-mix(in oklch, ${kindColor(kind)} 82%, white), ${kindColor(kind)})`,
-          boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(0 0 0 / 0.35)',
+          background: kindColor(kind),
+          boxShadow: 'inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 2px rgb(28 25 23 / 0.18)',
         }}
       >
         <Icon size={Math.round(size * 0.56)} strokeWidth={2} color="white" />
@@ -104,8 +64,8 @@ export function KindTile({ kind, size = 28 }: { kind: ComponentKind | undefined;
         width: size,
         height: size,
         borderRadius: Math.round(size * 0.27),
-        background: `color-mix(in oklch, ${color} 12%, transparent)`,
-        boxShadow: `inset 0 0 0 1px color-mix(in oklch, ${color} 24%, transparent)`,
+        background: `color-mix(in oklch, ${color} 9%, white)`,
+        boxShadow: `inset 0 0 0 1px color-mix(in oklch, ${color} 20%, transparent)`,
       }}
     >
       <KindIcon kind={kind} size={Math.round(size * 0.54)} />

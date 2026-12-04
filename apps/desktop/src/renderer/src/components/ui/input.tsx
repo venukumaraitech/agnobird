@@ -8,7 +8,7 @@ import {
 import { cn } from '@/lib/cn'
 
 const field =
-  'w-full rounded-[7px] bg-white/[0.035] px-2.5 text-sm text-fg placeholder:text-fg-faint shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow duration-100 hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)] focus:outline-none focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_var(--color-brand-soft)] disabled:opacity-50'
+  'w-full rounded-[7px] bg-ink/[0.035] px-2.5 text-sm text-fg placeholder:text-fg-faint shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow duration-100 hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)] focus:outline-none focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_var(--color-brand-soft)] disabled:opacity-50'
 
 export const Input = forwardRef<
   HTMLInputElement,

@@ -5,17 +5,16 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type Size = 'sm' | 'md'
 
 const variants: Record<Variant, string> = {
-  // Agno's call-to-action style: solid signal orange, uppercase mono label.
   primary:
-    'bg-brand text-brand-fg hover:bg-brand-strong shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] font-mono font-medium uppercase tracking-[0.04em]',
+    'bg-brand text-brand-fg hover:bg-brand-strong shadow-[0_1px_2px_rgb(28_25_23/0.12),inset_0_1px_0_rgb(255_255_255/0.2)] font-medium',
   secondary:
-    'bg-raised text-fg hover:bg-overlay shadow-[inset_0_0_0_1px_var(--color-line-strong)] font-mono uppercase tracking-[0.04em]',
+    'bg-surface text-fg hover:bg-raised shadow-[0_1px_2px_rgb(28_25_23/0.05),inset_0_0_0_1px_var(--color-line-strong)] font-medium',
   ghost: 'text-fg-muted hover:text-fg hover:bg-hover',
   danger: 'text-danger hover:bg-danger/10',
 }
 const sizes: Record<Size, string> = {
-  sm: 'h-7 px-2.5 gap-1.5 text-[11px] rounded-[7px]',
-  md: 'h-8 px-3.5 gap-2 text-[12px] rounded-[8px]',
+  sm: 'h-7 px-2.5 gap-1.5 text-[12px] rounded-[7px]',
+  md: 'h-8 px-3.5 gap-2 text-[13px] rounded-[8px]',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

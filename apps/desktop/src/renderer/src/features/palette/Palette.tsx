@@ -10,7 +10,6 @@ import {
   searchCatalog,
 } from '@shepherd/catalog'
 import type { CatalogComponent, ComponentKind } from '@shepherd/core'
-import { ChevronRight, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { IconButton } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -18,6 +17,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/cn'
 import { KindIcon, KindTile, kindColor } from '@/lib/kinds'
+import { ChevronRight, PanelLeftClose, PanelLeftOpen, Search, X } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { useUi } from '@/store/ui'
 import { canvasBridge } from '../canvas/bridge'
@@ -112,7 +112,7 @@ function PaletteFull() {
                       draggable
                       onDragStart={(e) => setDragPayload(e, entry.type)}
                       onClick={() => place(entry)}
-                      className="group flex cursor-grab flex-col items-center gap-2 rounded-[10px] bg-white/[0.025] px-1 pt-3 pb-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-all duration-150 hover:-translate-y-px hover:bg-white/[0.045] active:cursor-grabbing"
+                      className="group flex cursor-grab flex-col items-center gap-2 rounded-[10px] bg-ink/[0.025] px-1 pt-3 pb-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-all duration-150 hover:-translate-y-px hover:bg-ink/[0.045] active:cursor-grabbing"
                       style={{ ['--k' as string]: kindColor(kind) }}
                     >
                       <KindTile kind={kind} size={32} />

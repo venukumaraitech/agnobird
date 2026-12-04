@@ -7,7 +7,7 @@ export function Kbd({ shortcut, className }: { shortcut: string; className?: str
       {formatShortcut(shortcut).map((key) => (
         <kbd
           key={key}
-          className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] bg-white/[0.06] px-1 font-sans text-[10.5px] font-medium text-fg-subtle shadow-[inset_0_-1px_0_oklch(1_0_0/0.06)]"
+          className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] bg-ink/[0.06] px-1 font-sans text-[10.5px] font-medium text-fg-subtle shadow-[inset_0_-1px_0_var(--color-line)]"
         >
           {key}
         </kbd>

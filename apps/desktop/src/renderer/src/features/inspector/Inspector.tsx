@@ -12,6 +12,12 @@ import {
   type ParamValue,
   setParam,
 } from '@shepherd/core'
+import { useMemo, useState } from 'react'
+import { IconButton } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+import { cn } from '@/lib/cn'
+import { KindIcon, KindTile } from '@/lib/kinds'
 import {
   AlertCircle,
   AlertTriangle,
@@ -22,13 +28,7 @@ import {
   Search,
   Trash2,
   X,
-} from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { IconButton } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
-import { cn } from '@/lib/cn'
-import { KindIcon, KindTile } from '@/lib/kinds'
+} from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { toast } from '@/store/toasts'
 import { titleOf } from '../canvas/graph'
@@ -155,7 +155,7 @@ function ComponentInspector({ id }: { id: string }) {
             void navigator.clipboard.writeText(component.type)
             toast.quiet('Import path copied')
           }}
-          className="mt-2.5 block max-w-full truncate rounded-[5px] bg-white/[0.03] px-1.5 py-0.5 text-left font-mono text-[11px] text-fg-subtle hover:text-fg-muted"
+          className="mt-2.5 block max-w-full truncate rounded-[5px] bg-ink/[0.03] px-1.5 py-0.5 text-left font-mono text-[11px] text-fg-subtle hover:text-fg-muted"
         >
           {component.type}
         </button>
@@ -382,7 +382,7 @@ function FlowOverview() {
                 coalesceKey: 'flow.description',
               })
             }
-            className="w-full resize-none rounded-[7px] bg-white/[0.035] px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-faint shadow-[inset_0_0_0_1px_var(--color-line)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_var(--color-brand-soft)] focus:outline-none"
+            className="w-full resize-none rounded-[7px] bg-ink/[0.035] px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-faint shadow-[inset_0_0_0_1px_var(--color-line)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_var(--color-brand-soft)] focus:outline-none"
           />
         </div>
 
@@ -397,7 +397,7 @@ function FlowOverview() {
               {[...counts.entries()].map(([kind, n]) => (
                 <div
                   key={kind ?? 'unknown'}
-                  className="flex items-center gap-2 rounded-[8px] bg-white/[0.025] px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
+                  className="flex items-center gap-2 rounded-[8px] bg-ink/[0.025] px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
                 >
                   <KindIcon kind={kind} size={14} />
                   <span className="flex-1 truncate text-xs text-fg-muted">

@@ -3,13 +3,14 @@
  * NVIDIA NIM model), says where to get each one, and saves them to the project's .env, which is
  * git-ignored and never part of the flow or the generated code. Values are never read back.
  */
-import { Check, ExternalLink, Eye, EyeOff, KeyRound, Lock } from 'lucide-react'
+
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { host } from '@/host'
 import { cn } from '@/lib/cn'
+import { Check, ExternalLink, Eye, EyeOff, KeyRound, Lock } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { requiredKeys, useRuntime } from '@/store/runtime'
 import { toast } from '@/store/toasts'
@@ -96,7 +97,7 @@ export function KeysDialog() {
             onChange={(v) => setValues((s) => ({ ...s, [name]: v }))}
           />
         ))}
-        <div className="flex items-start gap-2 rounded-[9px] bg-white/[0.03] px-3 py-2.5 text-xs leading-[1.5] text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <div className="flex items-start gap-2 rounded-[9px] bg-ink/[0.03] px-3 py-2.5 text-xs leading-[1.5] text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)]">
           <Lock size={13} className="mt-0.5 shrink-0 text-fg-muted" />
           <span>
             Saved only on this computer, in <code className="font-mono text-fg-muted">.env</code>{' '}

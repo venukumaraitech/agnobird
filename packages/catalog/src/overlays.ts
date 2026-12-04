@@ -16,7 +16,7 @@ export type Placement = 'node' | 'inline'
 export interface KindMeta {
   label: string
   plural: string
-  /** lucide-react icon name. */
+  /** Shepherd icon id (apps/desktop lib/icons KIND_ICONS). */
   icon: string
   /** Design-token suffix: the UI uses `var(--kind-<accent>)`. */
   accent: string
@@ -31,7 +31,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   agent: {
     label: 'Agent',
     plural: 'Agents',
-    icon: 'scan-face',
+    icon: 'agent',
     accent: 'agent',
     placement: 'node',
     blurb: 'An LLM with instructions, tools, knowledge and memory.',
@@ -50,7 +50,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   team: {
     label: 'Team',
     plural: 'Teams',
-    icon: 'users',
+    icon: 'team',
     accent: 'team',
     placement: 'node',
     blurb: 'Agents (and teams) working together under a leader.',
@@ -68,7 +68,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   step: {
     label: 'Step',
     plural: 'Steps',
-    icon: 'git-commit-horizontal',
+    icon: 'step',
     accent: 'workflow',
     placement: 'node',
     blurb: 'One unit of a workflow: run, branch, loop, route or parallelize.',
@@ -87,7 +87,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   model: {
     label: 'Model',
     plural: 'Models',
-    icon: 'sparkles',
+    icon: 'model',
     accent: 'model',
     placement: 'inline',
     blurb: 'The LLM provider and model id.',
@@ -96,7 +96,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   toolkit: {
     label: 'Tool',
     plural: 'Tools',
-    icon: 'wrench',
+    icon: 'tool',
     accent: 'tool',
     placement: 'inline',
     blurb: 'Abilities an agent can call: search, code, APIs, MCP.',
@@ -105,7 +105,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   knowledge: {
     label: 'Knowledge',
     plural: 'Knowledge',
-    icon: 'book-open',
+    icon: 'knowledge',
     accent: 'knowledge',
     placement: 'node',
     blurb: 'Documents an agent can search (RAG).',
@@ -114,7 +114,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   vectordb: {
     label: 'Vector DB',
     plural: 'Vector DBs',
-    icon: 'boxes',
+    icon: 'vectordb',
     accent: 'knowledge',
     placement: 'inline',
     blurb: 'Stores embeddings for knowledge search.',
@@ -123,7 +123,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   embedder: {
     label: 'Embedder',
     plural: 'Embedders',
-    icon: 'binary',
+    icon: 'embedder',
     accent: 'knowledge',
     placement: 'inline',
     blurb: 'Turns text into vectors.',
@@ -132,7 +132,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   reader: {
     label: 'Reader',
     plural: 'Readers',
-    icon: 'file-text',
+    icon: 'reader',
     accent: 'knowledge',
     placement: 'inline',
     blurb: 'Loads a file type or source into documents.',
@@ -141,7 +141,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   chunking: {
     label: 'Chunking',
     plural: 'Chunking strategies',
-    icon: 'scissors',
+    icon: 'chunking',
     accent: 'knowledge',
     placement: 'inline',
     blurb: 'How documents are split before embedding.',
@@ -150,7 +150,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   reranker: {
     label: 'Reranker',
     plural: 'Rerankers',
-    icon: 'list-ordered',
+    icon: 'reranker',
     accent: 'knowledge',
     placement: 'inline',
     blurb: 'Re-orders search results by relevance.',
@@ -159,7 +159,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   db: {
     label: 'Database',
     plural: 'Databases',
-    icon: 'database',
+    icon: 'db',
     accent: 'storage',
     placement: 'node',
     blurb: 'Persists sessions, memories and runs.',
@@ -168,7 +168,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   memory: {
     label: 'Memory',
     plural: 'Memory managers',
-    icon: 'brain',
+    icon: 'memory',
     accent: 'storage',
     placement: 'node',
     blurb: 'Decides what the agent remembers about users.',
@@ -177,7 +177,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   guardrail: {
     label: 'Guardrail',
     plural: 'Guardrails',
-    icon: 'shield-check',
+    icon: 'guardrail',
     accent: 'safety',
     placement: 'inline',
     blurb: 'Checks input or output before it reaches the model or the user.',
@@ -186,7 +186,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   eval: {
     label: 'Eval',
     plural: 'Evals',
-    icon: 'gauge',
+    icon: 'eval',
     accent: 'safety',
     placement: 'inline',
     blurb: 'Scores runs for quality.',

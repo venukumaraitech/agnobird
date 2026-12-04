@@ -1,18 +1,16 @@
 /**
  * First screen: start from a template, open a folder, or jump back into a recent project.
- * Layout and type follow Agno's own product pages: a large, quiet headline, uppercase mono
- * actions, hairline cards.
  */
 
 import type { RecentProject } from '@shared/host'
 import { TEMPLATES } from '@shepherd/catalog'
-import { ArrowUpRight, FolderOpen, Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { LogoMark } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { host } from '@/host'
 import { KindTile } from '@/lib/kinds'
+import { ArrowUpRight, FolderOpen, Plus } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { newProject, openProject } from './actions'
 import { FlowPreview } from './FlowPreview'
@@ -46,21 +44,15 @@ export function Welcome() {
     <div className="relative flex h-full overflow-y-auto">
       <div className="welcome-glow pointer-events-none absolute inset-x-0 top-0 h-[480px]" />
       <div className="relative mx-auto flex w-full max-w-[1120px] flex-col px-12 pt-[8vh] pb-16">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.08em] text-fg-subtle uppercase">
-          <LogoMark size={18} />
-          Shepherd <span className="text-fg-faint">/</span> The visual IDE for Agno
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-end justify-between gap-8">
+        <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <h1 className="text-[52px] leading-[1.02] font-medium tracking-[-0.04em] text-fg">
-              Design agents.
-              <br />
-              <span className="text-fg-subtle">Ship real Python.</span>
+            <LogoMark size={40} />
+            <h1 className="mt-6 text-[34px] leading-[1.15] font-semibold tracking-[-0.03em] text-fg">
+              What will you build today?
             </h1>
-            <p className="mt-5 max-w-[520px] text-[15px] leading-[1.6] text-fg-muted">
-              Drag agents, teams and workflows onto a canvas. Shepherd writes idiomatic Agno code as
-              you go, and runs it on AgentOS so you can chat with it.
+            <p className="mt-3 max-w-[540px] text-[15px] leading-[1.6] text-fg-subtle">
+              Lay out agents, teams and workflows on a canvas. Shepherd writes the Agno code as you
+              go and runs it on your computer, so you can talk to it right away.
             </p>
           </div>
           <div className="flex gap-2">
@@ -76,12 +68,8 @@ export function Welcome() {
 
         <section className="mt-14">
           <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="text-[19px] font-medium tracking-[-0.02em] text-fg">
-              Start from a template
-            </h2>
-            <span className="font-mono text-[10.5px] tracking-[0.08em] text-fg-faint uppercase">
-              Runs on NVIDIA NIM · bring your own key
-            </span>
+            <h2 className="text-[15px] font-semibold text-fg">Start from a template</h2>
+            <span className="text-xs text-fg-faint">Runs on NVIDIA NIM with your own key</span>
           </div>
           {catalogError && (
             <p className="text-sm text-danger">Component catalog failed to load: {catalogError}</p>
@@ -96,7 +84,7 @@ export function Welcome() {
                   type="button"
                   disabled={!catalog}
                   onClick={() => newProject(t.id)}
-                  className="group flex flex-col overflow-hidden rounded-[12px] border border-line bg-surface text-left transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_12px_32px_-16px_rgb(255_64_23/0.4)] disabled:opacity-50"
+                  className="group flex flex-col overflow-hidden rounded-[14px] border border-line bg-surface text-left shadow-[0_1px_2px_rgb(28_25_23/0.04)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_14px_30px_-18px_rgb(232_89_12/0.45)] disabled:opacity-50"
                 >
                   <div className="welcome-preview relative flex h-[150px] items-center justify-center border-b border-line">
                     {blank || !catalog ? (
@@ -134,8 +122,8 @@ export function Welcome() {
 
         {recent.length > 0 && (
           <section className="mt-12">
-            <h2 className="mb-3 text-[19px] font-medium tracking-[-0.02em] text-fg">Recent</h2>
-            <ul className="overflow-hidden rounded-[12px] shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <h2 className="mb-3 text-[15px] font-semibold text-fg">Recent</h2>
+            <ul className="overflow-hidden rounded-[12px] bg-surface shadow-[inset_0_0_0_1px_var(--color-line)]">
               {recent.slice(0, 6).map((r) => (
                 <li key={r.path} className="border-line not-last:border-b">
                   <button
@@ -147,7 +135,7 @@ export function Welcome() {
                     <span className="truncate font-mono text-[11px] text-fg-subtle">
                       {shortPath(r.path)}
                     </span>
-                    <span className="ml-auto shrink-0 font-mono text-[10.5px] tracking-[0.06em] text-fg-faint uppercase">
+                    <span className="ml-auto shrink-0 text-xs text-fg-faint">
                       {timeAgo(r.openedAt)}
                     </span>
                   </button>

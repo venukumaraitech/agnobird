@@ -4,8 +4,8 @@ export function LogoMark({ size = 20 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <defs>
         <linearGradient id="shepherd-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff7a52" />
-          <stop offset="1" stopColor="#ff4017" />
+          <stop offset="0" stopColor="#f6893f" />
+          <stop offset="1" stopColor="#e8590c" />
         </linearGradient>
       </defs>
       <rect width="24" height="24" rx="6.5" fill="url(#shepherd-mark)" />

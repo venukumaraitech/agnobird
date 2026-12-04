@@ -4,10 +4,10 @@
 import { componentsForPicker, isFeatured, KINDS, labelFor } from '@shepherd/catalog'
 import type { CatalogComponent, ComponentKind } from '@shepherd/core'
 import { Command } from 'cmdk'
-import { Search } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { KindIcon } from '@/lib/kinds'
+import { Search } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 
 export function ComponentPicker({

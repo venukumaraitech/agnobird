@@ -18,7 +18,7 @@ export function Switch({
       checked={checked}
       onCheckedChange={onCheckedChange}
       className={cn(
-        'relative inline-flex h-[18px] w-[30px] shrink-0 items-center rounded-full bg-white/[0.1] transition-colors duration-150 data-[state=checked]:bg-brand',
+        'relative inline-flex h-[18px] w-[30px] shrink-0 items-center rounded-full bg-ink/[0.14] transition-colors duration-150 data-[state=checked]:bg-brand',
         className,
       )}
       {...props}

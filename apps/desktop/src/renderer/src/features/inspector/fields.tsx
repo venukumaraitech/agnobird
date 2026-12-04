@@ -20,6 +20,15 @@ import {
   typeAcceptsKind,
   V,
 } from '@shepherd/core'
+import { type ReactNode, useState } from 'react'
+import { IconButton } from '@/components/ui/button'
+import { AutoTextarea, Input } from '@/components/ui/input'
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { Segmented } from '@/components/ui/segmented'
+import { Switch } from '@/components/ui/switch'
+import { Tooltip } from '@/components/ui/tooltip'
+import { cn } from '@/lib/cn'
+import { KindIcon, KindTile } from '@/lib/kinds'
 import {
   ArrowDown,
   ArrowUp,
@@ -30,16 +39,7 @@ import {
   Plus,
   RotateCcw,
   X,
-} from 'lucide-react'
-import { type ReactNode, useState } from 'react'
-import { IconButton } from '@/components/ui/button'
-import { AutoTextarea, Input } from '@/components/ui/input'
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import { Segmented } from '@/components/ui/segmented'
-import { Switch } from '@/components/ui/switch'
-import { Tooltip } from '@/components/ui/tooltip'
-import { cn } from '@/lib/cn'
-import { KindIcon, KindTile } from '@/lib/kinds'
+} from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { titleOf } from '../canvas/graph'
 import { ComponentPicker } from './ComponentPicker'
@@ -356,7 +356,7 @@ function TextField({ param, value, onChange }: Omit<FieldProps, 'ownerId'>) {
 function SecretField({ param, value, onChange }: Omit<FieldProps, 'ownerId'>) {
   if (value === undefined) {
     return (
-      <div className="flex items-center gap-2 rounded-[7px] bg-white/[0.02] px-2.5 py-1.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)]">
+      <div className="flex items-center gap-2 rounded-[7px] bg-ink/[0.02] px-2.5 py-1.5 text-xs text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)]">
         <KeyRound size={13} className="shrink-0" />
         <span className="flex-1">Read from the environment by Agno</span>
         <button
@@ -417,7 +417,7 @@ function Select<T extends string | number>({
       <MenuTrigger asChild>
         <button
           type="button"
-          className="flex h-8 w-full items-center justify-between rounded-[7px] bg-white/[0.035] px-2.5 text-sm text-fg shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
+          className="flex h-8 w-full items-center justify-between rounded-[7px] bg-ink/[0.035] px-2.5 text-sm text-fg shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
         >
           <span className={cn('truncate', !current && 'text-fg-faint')}>
             {current?.label ?? 'Not set'}
@@ -494,7 +494,7 @@ function ExpressionField({
   if (value !== undefined && isEnvValue(value)) {
     return (
       <div className="flex items-center gap-2">
-        <span className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-white/[0.035] px-2.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <span className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-ink/[0.035] px-2.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]">
           <KeyRound size={12} /> env
         </span>
         <Input
@@ -606,7 +606,7 @@ function InlineListField({
             <div
               // biome-ignore lint/suspicious/noArrayIndexKey: list items have no identity beyond their position
               key={i}
-              className="flex h-9 items-center gap-2 rounded-[8px] bg-white/[0.03] px-2.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
+              className="flex h-9 items-center gap-2 rounded-[8px] bg-ink/[0.03] px-2.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
             >
               <Link2 size={13} />{' '}
               <span className="flex-1 truncate font-mono">
@@ -679,7 +679,7 @@ function NestedComponentCard({
   const essentials = entry ? (paramSections(entry)[0]?.params ?? []).slice(0, 6) : []
   const setCount = Object.keys(params).length
   return (
-    <div className="overflow-hidden rounded-[10px] bg-white/[0.025] shadow-[inset_0_0_0_1px_var(--color-line)]">
+    <div className="overflow-hidden rounded-[10px] bg-ink/[0.025] shadow-[inset_0_0_0_1px_var(--color-line)]">
       <div className="flex h-10 items-center gap-2 pr-1.5 pl-2">
         <KindTile kind={entry?.kind} size={22} />
         {switcher ?? (
@@ -776,7 +776,7 @@ function RefField({
         return (
           <div
             key={id}
-            className="group/ref flex h-9 items-center gap-2 rounded-[8px] bg-white/[0.03] pr-1 pl-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
+            className="group/ref flex h-9 items-center gap-2 rounded-[8px] bg-ink/[0.03] pr-1 pl-2 shadow-[inset_0_0_0_1px_var(--color-line)]"
           >
             <KindIcon kind={entry?.kind} size={14} />
             <button

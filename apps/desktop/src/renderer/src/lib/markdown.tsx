@@ -4,8 +4,9 @@
  * never injects HTML, so model output cannot run script in the app. Unclosed code fences
  * (mid-stream) render as code as they arrive.
  */
-import { Check, Copy } from 'lucide-react'
+
 import { Fragment, memo, type ReactNode, useState } from 'react'
+import { Check, Copy } from '@/lib/ui-icons'
 import { highlight, type Language } from './highlight'
 
 type Block =

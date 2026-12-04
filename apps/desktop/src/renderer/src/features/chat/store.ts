@@ -5,6 +5,7 @@
 import { create } from 'zustand'
 import { host } from '@/host'
 import { useRuntime } from '@/store/runtime'
+import { useLive } from '../run/live'
 import { applyRunEvent, type ChatMessage, endRun, type TargetKind } from './runEvents'
 
 export interface ChatTarget {
@@ -60,12 +61,14 @@ export const useChat = create<ChatStore>((set, get) => {
     const route = streams.get(msg.streamId)
     if (!route) return
     if (msg.type === 'event') {
+      useLive.getState().apply(msg.event, msg.data)
       patchMessage(route.key, route.messageId, (m) =>
         applyRunEvent(m, route.kind, msg.event, msg.data),
       )
       return
     }
     streams.delete(msg.streamId)
+    useLive.getState().end(msg.type === 'error')
     patchMessage(route.key, route.messageId, (m) =>
       endRun(m, msg.type === 'error' ? msg.message : undefined),
     )
@@ -148,6 +151,7 @@ export const useChat = create<ChatStore>((set, get) => {
           [key]: { ...convo, messages: [...convo.messages, user, reply] },
         },
       }))
+      useLive.getState().begin()
       try {
         const streamId = await host.runtime.run({
           kind: target.kind,
@@ -161,6 +165,7 @@ export const useChat = create<ChatStore>((set, get) => {
           return c ? { conversations: { ...s.conversations, [key]: { ...c, streamId } } } : s
         })
       } catch (e) {
+        useLive.getState().end(true)
         patchMessage(key, reply.id, (m) => endRun(m, (e as Error).message))
       }
     },
@@ -170,6 +175,7 @@ export const useChat = create<ChatStore>((set, get) => {
       const streamId = key ? get().conversations[key]?.streamId : undefined
       if (!streamId) return
       host.runtime.cancel(streamId)
+      useLive.getState().end(false)
       const route = streams.get(streamId)
       if (route)
         patchMessage(route.key, route.messageId, (m) => ({ ...endRun(m), state: 'cancelled' }))

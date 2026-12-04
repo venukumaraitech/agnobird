@@ -5,10 +5,10 @@
 import * as D from '@radix-ui/react-dialog'
 import { KINDS, labelFor, searchCatalog } from '@shepherd/catalog'
 import { Command } from 'cmdk'
-import { Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Kbd } from '@/components/ui/kbd'
 import { KindIcon } from '@/lib/kinds'
+import { Search } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { useUi } from '@/store/ui'
 import { canvasBridge } from '../canvas/bridge'
@@ -44,7 +44,7 @@ export function CommandPalette() {
       }}
     >
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-50 bg-black/40" />
+        <D.Overlay className="fixed inset-0 z-50 bg-ink/20" />
         <D.Content
           aria-describedby={undefined}
           className="fixed top-[14vh] left-1/2 z-50 w-[600px] -translate-x-1/2 animate-pop overflow-hidden rounded-[14px] bg-overlay shadow-[var(--shadow-popover)] outline-none"

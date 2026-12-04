@@ -4,6 +4,14 @@
  * on the canvas and its behaviour can be understood side by side.
  */
 import type { ComponentKind } from '@shepherd/core'
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Button, IconButton } from '@/components/ui/button'
+import { Kbd } from '@/components/ui/kbd'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+import { Tooltip } from '@/components/ui/tooltip'
+import { cn } from '@/lib/cn'
+import { KindTile } from '@/lib/kinds'
+import { Markdown } from '@/lib/markdown'
 import {
   AlertCircle,
   ArrowUp,
@@ -20,18 +28,11 @@ import {
   Terminal,
   Wrench,
   X,
-} from 'lucide-react'
-import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, IconButton } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/kbd'
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
-import { Tooltip } from '@/components/ui/tooltip'
-import { cn } from '@/lib/cn'
-import { KindTile } from '@/lib/kinds'
-import { Markdown } from '@/lib/markdown'
+} from '@/lib/ui-icons'
 import { useDoc, useIsDirty } from '@/store/document'
 import { isBusy, useRuntime } from '@/store/runtime'
 import { useUi } from '@/store/ui'
+import { componentIdByName, locateByName } from '../run/locate'
 import type { Activity, ChatMessage, TargetKind } from './runEvents'
 import { type ChatTarget, targetKey, useChat } from './store'
 
@@ -281,7 +282,7 @@ function NotRunning() {
   } else {
     body = (
       <>
-        <span className="relative flex size-12 items-center justify-center rounded-[14px] bg-brand/[0.1] shadow-[inset_0_0_0_1px_rgb(255_64_23/0.25)]">
+        <span className="relative flex size-12 items-center justify-center rounded-[14px] bg-brand/[0.1] shadow-[inset_0_0_0_1px_var(--color-brand-line)]">
           <Play size={18} className="ml-0.5 text-brand" fill="currentColor" />
         </span>
         <h3 className="mt-4 text-[15px] font-semibold text-fg">Talk to your agents</h3>
@@ -324,7 +325,7 @@ function Step({ n, at, label, hint }: { n: number; at: number; label: string; hi
       <span
         className={cn(
           'flex size-[18px] items-center justify-center rounded-full text-[10px] font-semibold',
-          done ? 'bg-brand/15 text-brand' : active ? 'bg-white/[0.08] text-fg' : 'bg-white/[0.04]',
+          done ? 'bg-brand/15 text-brand' : active ? 'bg-ink/[0.08] text-fg' : 'bg-ink/[0.04]',
         )}
       >
         {done ? (
@@ -401,7 +402,7 @@ function Intro({ target }: { target: ChatTarget }) {
             key={s}
             type="button"
             onClick={() => void useChat.getState().send(s)}
-            className="rounded-full bg-white/[0.04] px-3 py-1.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-white/[0.07] hover:text-fg"
+            className="rounded-full bg-ink/[0.04] px-3 py-1.5 text-xs text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.07] hover:text-fg"
           >
             {s}
           </button>
@@ -544,6 +545,9 @@ function argSummary(args: Record<string, unknown> | undefined): string {
 function ActivityRow({ activity: a }: { activity: Activity }) {
   const [open, setOpen] = useState(false)
   const expandable = a.kind === 'tool' && (a.args || a.result)
+  // Members and steps are nodes on the canvas: clicking one shows it there.
+  const node = a.kind === 'member' || a.kind === 'step' ? a.label : undefined
+  const locatable = node !== undefined && componentIdByName(node) !== undefined
   const Icon = a.kind === 'tool' ? Wrench : a.kind === 'step' ? ChevronRight : null
   const verb =
     a.kind === 'member'
@@ -557,9 +561,10 @@ function ActivityRow({ activity: a }: { activity: Activity }) {
     <div className="min-w-0">
       <button
         type="button"
-        disabled={!expandable}
-        onClick={() => setOpen((o) => !o)}
-        className="group flex h-6 max-w-full items-center gap-1.5 rounded-[6px] bg-white/[0.035] pr-2 pl-1.5 text-[11.5px] text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors enabled:hover:bg-white/[0.06] disabled:cursor-default"
+        disabled={!expandable && !locatable}
+        title={locatable ? 'Show on canvas' : undefined}
+        onClick={() => (expandable ? setOpen((o) => !o) : node && locateByName(node))}
+        className="group flex h-6 max-w-full items-center gap-1.5 rounded-[6px] bg-ink/[0.035] pr-2 pl-1.5 text-[11.5px] text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors enabled:hover:bg-ink/[0.06] disabled:cursor-default"
       >
         {a.state === 'running' ? (
           <Loader2 size={11} className="shrink-0 animate-spin text-brand" />
@@ -593,7 +598,7 @@ function ActivityRow({ activity: a }: { activity: Activity }) {
           ))}
       </button>
       {open && expandable && (
-        <div className="mt-1 mb-1 ml-1 flex flex-col gap-1.5 rounded-[8px] bg-black/20 p-2.5 font-mono text-[11px] leading-[1.5] shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <div className="mt-1 mb-1 ml-1 flex flex-col gap-1.5 rounded-[8px] bg-ink/[0.03] p-2.5 font-mono text-[11px] leading-[1.5] shadow-[inset_0_0_0_1px_var(--color-line)]">
           {a.args && Object.keys(a.args).length > 0 && (
             <div>
               <div className="mb-0.5 font-sans text-[10.5px] font-medium tracking-[0.04em] text-fg-faint uppercase">
@@ -688,7 +693,7 @@ function Composer() {
               onClick={submit}
               disabled={!text.trim()}
               aria-label="Send"
-              className="flex size-7 items-center justify-center rounded-[8px] bg-brand text-brand-fg transition-all hover:bg-brand-strong disabled:bg-white/[0.06] disabled:text-fg-faint"
+              className="flex size-7 items-center justify-center rounded-[8px] bg-brand text-brand-fg transition-all hover:bg-brand-strong disabled:bg-ink/[0.06] disabled:text-fg-faint"
             >
               <ArrowUp size={15} strokeWidth={2.25} />
             </button>
@@ -768,7 +773,7 @@ export function RunControl() {
             type="button"
             onClick={toggle}
             aria-label="Stop"
-            className="ml-1 flex size-6 items-center justify-center rounded-[5px] text-fg-muted transition-colors hover:bg-white/[0.08] hover:text-fg"
+            className="ml-1 flex size-6 items-center justify-center rounded-[5px] text-fg-muted transition-colors hover:bg-ink/[0.08] hover:text-fg"
           >
             <Square size={10} fill="currentColor" />
           </button>
@@ -781,7 +786,7 @@ export function RunControl() {
         <button
           type="button"
           onClick={toggle}
-          className="flex h-7 items-center gap-1.5 rounded-[7px] bg-white/[0.05] px-2.5 text-xs font-medium text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
+          className="flex h-7 items-center gap-1.5 rounded-[7px] bg-ink/[0.05] px-2.5 text-xs font-medium text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
         >
           <Loader2 size={13} className="animate-spin text-brand" />
           {status.state === 'stopping' ? 'Stopping…' : 'Starting…'}
@@ -793,7 +798,7 @@ export function RunControl() {
       <button
         type="button"
         onClick={toggle}
-        className="flex h-7 items-center gap-1.5 rounded-[7px] bg-brand px-3 font-mono text-[11px] font-medium tracking-[0.04em] text-brand-fg uppercase shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] transition-colors hover:bg-brand-strong"
+        className="flex h-7 items-center gap-1.5 rounded-[7px] bg-brand px-3 text-[12px] font-medium text-brand-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] transition-colors hover:bg-brand-strong"
       >
         <Play size={11} fill="currentColor" />
         Run

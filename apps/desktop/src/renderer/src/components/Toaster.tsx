@@ -1,5 +1,5 @@
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { AlertTriangle, CheckCircle2, Info, X, XCircle } from '@/lib/ui-icons'
 import { type ToastTone, useToasts } from '@/store/toasts'
 
 const ICON: Record<Exclude<ToastTone, 'quiet'>, { Icon: typeof Info; color: string }> = {

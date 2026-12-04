@@ -66,7 +66,7 @@ export const FlowPreview = memo(function FlowPreview({
             key={id}
             d={`M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`}
             fill="none"
-            stroke="rgb(250 250 250 / 0.22)"
+            stroke="rgb(28 25 23 / 0.22)"
             strokeWidth={3}
           />
         )
@@ -80,8 +80,8 @@ export const FlowPreview = memo(function FlowPreview({
               width={W}
               height={H}
               rx={18}
-              fill="#1c1c20"
-              stroke="rgb(250 250 250 / 0.12)"
+              fill="#ffffff"
+              stroke="rgb(28 25 23 / 0.12)"
               strokeWidth={2}
             />
             <rect
@@ -90,13 +90,13 @@ export const FlowPreview = memo(function FlowPreview({
               width={36}
               height={36}
               rx={10}
-              fill={primitive ? color : 'rgb(250 250 250 / 0.08)'}
+              fill={primitive ? color : 'rgb(28 25 23 / 0.08)'}
             />
-            <rect x={66} y={20} width={128} height={12} rx={6} fill="rgb(250 250 250 / 0.7)" />
-            <rect x={66} y={40} width={84} height={9} rx={4.5} fill="rgb(250 250 250 / 0.22)" />
-            <line x1={0} x2={W} y1={70} y2={70} stroke="rgb(250 250 250 / 0.08)" strokeWidth={2} />
-            <rect x={16} y={86} width={70} height={24} rx={7} fill="rgb(250 250 250 / 0.06)" />
-            <rect x={94} y={86} width={92} height={24} rx={7} fill="rgb(250 250 250 / 0.06)" />
+            <rect x={66} y={20} width={128} height={12} rx={6} fill="rgb(28 25 23 / 0.62)" />
+            <rect x={66} y={40} width={84} height={9} rx={4.5} fill="rgb(28 25 23 / 0.2)" />
+            <line x1={0} x2={W} y1={70} y2={70} stroke="rgb(28 25 23 / 0.08)" strokeWidth={2} />
+            <rect x={16} y={86} width={70} height={24} rx={7} fill="rgb(28 25 23 / 0.05)" />
+            <rect x={94} y={86} width={92} height={24} rx={7} fill="rgb(28 25 23 / 0.05)" />
           </g>
         )
       })}

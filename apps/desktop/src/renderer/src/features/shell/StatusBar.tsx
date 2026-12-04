@@ -1,4 +1,4 @@
-import { AlertCircle, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { AlertCircle, AlertTriangle, CheckCircle2 } from '@/lib/ui-icons'
 import { useDoc, useIsDirty } from '@/store/document'
 
 export function StatusBar() {
@@ -41,7 +41,7 @@ export function StatusBar() {
       <span className="flex-1" />
       {project && <span>{dirty ? 'Unsaved changes' : 'Saved'}</span>}
       {catalog && (
-        <span className="rounded-[4px] bg-white/[0.05] px-1.5 py-px font-mono text-[10.5px] text-fg-muted">
+        <span className="rounded-[4px] bg-ink/[0.05] px-1.5 py-px font-mono text-[10.5px] text-fg-muted">
           agno {catalog.agnoVersion}
         </span>
       )}

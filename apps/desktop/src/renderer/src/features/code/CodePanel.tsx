@@ -6,12 +6,12 @@
  * - Lines that just changed flash briefly, so you can see what an edit did to the code.
  */
 import type { ProjectFile } from '@shepherd/core'
-import { AlertTriangle, Check, Copy, FileCode2, X } from 'lucide-react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { IconButton } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/cn'
 import { highlight, languageOf, type Token } from '@/lib/highlight'
+import { AlertTriangle, Check, Copy, FileCode2, X } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { toast } from '@/store/toasts'
 import { useUi } from '@/store/ui'
