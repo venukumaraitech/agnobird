@@ -19,3 +19,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/investment_research_team"]
+
+[tool.uv]
+# Known-bad combinations in the AgentOS stack, avoided until upstream fixes them.
+constraint-dependencies = [
+    "opentelemetry-api<1.46",
+]

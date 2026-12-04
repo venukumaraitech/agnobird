@@ -173,6 +173,17 @@ function tomlString(s: string): string {
     : pyString(s)
 }
 
+/**
+ * Version constraints uv applies without adding dependencies. FastAPI 0.165 calls
+ * opentelemetry-api's get_logger positionally, which 1.46 made keyword-only: every AgentOS request
+ * then fails with a 500.
+ */
+const UV_CONSTRAINTS = ['opentelemetry-api<1.46']
+
+function uvConstraints(): string[] {
+  return ['constraint-dependencies = [', ...UV_CONSTRAINTS.map((c) => `    ${tomlString(c)},`), ']']
+}
+
 function pyprojectToml(input: ProjectInput, pkg: string, requirements: string[]): string {
   const deps = mergeRequirements([
     `agno[os]${input.agno}`,
@@ -197,6 +208,10 @@ function pyprojectToml(input: ProjectInput, pkg: string, requirements: string[])
     '',
     '[tool.hatch.build.targets.wheel]',
     `packages = ["src/${pkg}"]`,
+    '',
+    '[tool.uv]',
+    '# Known-bad combinations in the AgentOS stack, avoided until upstream fixes them.',
+    ...uvConstraints(),
     '',
   ].join('\n')
 }
