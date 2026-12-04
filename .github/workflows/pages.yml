@@ -1,11 +1,12 @@
-# Publishes the landing page (apps/site, plain static files) to GitHub Pages.
-# One-time setup: Settings > Pages > Source: GitHub Actions.
+# Builds the website (apps/site: a React page, prerendered by Vite) and publishes it to
+# GitHub Pages. Needs Pages switched on once: Settings > Pages > Source: GitHub Actions.
+# The workflow token cannot do that itself (GitHub answers "Resource not accessible by integration").
 name: Pages
 
 on:
   push:
     branches: [claude/clever-wright-v9disj, main]
-    paths: ["apps/site/**", ".github/workflows/pages.yml"]
+    paths: ["apps/site/**", "packages/icons/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,18 +19,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @shepherd/site...
+      - run: pnpm --filter @shepherd/site build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/site/dist
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: apps/site
       - id: deployment
         uses: actions/deploy-pages@v4

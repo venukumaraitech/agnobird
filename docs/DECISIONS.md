@@ -301,15 +301,16 @@ Shepherd has **its own look**, light only. It does not copy agno.com or any othe
   model indigo, tool blue, knowledge green, storage stone, safety amber), so a flow reads at a
   glance. The three primitives (agent, team, workflow) are solid tiles; the rest are tinted.
 - **Type**: Geist for text, Geist Mono for code (both OFL, bundled). Buttons are sentence case.
-- **Icons**: an original family drawn for Shepherd (`lib/icons.tsx` for component kinds,
-  `lib/ui-icons.tsx` for interface glyphs): 24px grid, round caps and joins, 1.75 stroke, and one
-  small solid dot as the family signature. No third-party icon set.
+- **Icons**: an original set drawn for Shepherd, in the `@shepherd/icons` package shared by the
+  app and the website: 24px grid, round caps and joins, 1.75 stroke. Each icon uses the plainest
+  picture of its idea (robot head for an agent, people for a team, chip for a model, wrench for a
+  tool, open book for knowledge, shield for a guardrail) so it reads at 14px. No third-party icon set.
 - **Light only**: no dark theme. One well-made theme beats two half-made ones.
 
 Shepherd uses Agno's name only to say what it builds on, never Agno's logo, wordmark or
 screens, and the landing page and README say it is an independent project, not affiliated with
-Agno. All tokens live in `styles/app.css`; the landing page (`apps/site`) uses the same palette,
-fonts and icons.
+Agno. All tokens live in `styles/app.css`; the website (`apps/site`, a React page built with Vite
+and prerendered) uses the same tokens, fonts and icon package.
 
 ---
 
@@ -389,9 +390,11 @@ people edit their own code in `custom/` (M7).
 - Builds are **unsigned** for now (no Apple Developer ID or Windows certificate). The release
   notes and the site explain the one-time Open / Run anyway step. Signing slots into the same
   workflow later through electron-builder's `CSC_*` secrets.
-- **Landing page**: `apps/site`, plain static HTML and CSS with self-hosted fonts and real
-  screenshots, no build step and no third-party requests or trackers. Deployed by
-  `.github/workflows/pages.yml` to GitHub Pages (Source: GitHub Actions).
+- **Website**: `apps/site`, a React page (Vite, Tailwind, the shared `@shepherd/icons`) that the
+  build prerenders to static HTML, so it loads with its full content and then hydrates. Self-hosted
+  fonts, real screenshots, no third-party requests or trackers. Built and deployed by
+  `.github/workflows/pages.yml` to GitHub Pages (Source: GitHub Actions, switched on once by a
+  repo admin: the workflow token is not allowed to create the Pages site).
 
 ---
 

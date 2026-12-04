@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* The same tokens as the app (apps/desktop/src/renderer/src/styles/app.css, D16). Light only. */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #1c1917;
+  --color-canvas: #f7f6f4;
+  --color-surface: #ffffff;
+  --color-raised: #fbfaf9;
+  --color-sunken: #f1efec;
+  --color-line: rgb(28 25 23 / 0.09);
+  --color-line-strong: rgb(28 25 23 / 0.16);
+  --color-fg: #1c1917;
+  --color-fg-muted: #44403c;
+  --color-fg-subtle: #78716c;
+  --color-fg-faint: #a8a29e;
+
+  --color-brand: #e8590c;
+  --color-brand-strong: #c2470a;
+  --color-brand-soft: #fff1e8;
+  --color-brand-line: rgb(232 89 12 / 0.3);
+
+  --color-kind-agent: #e8590c;
+  --color-kind-team: #7c3aed;
+  --color-kind-workflow: #0f8a7e;
+  --color-kind-model: #4f46e5;
+  --color-kind-tool: #2563eb;
+  --color-kind-knowledge: #15803d;
+  --color-kind-storage: #57534e;
+  --color-kind-safety: #b45309;
+
+  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.05), 0 8px 24px -8px rgb(28 25 23 / 0.12);
+  --shadow-float: 0 2px 4px rgb(28 25 23 / 0.04), 0 30px 80px -24px rgb(28 25 23 / 0.28);
+
+  --animate-spin-slow: spin 0.9s linear infinite;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-brand;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* The dotted backdrop the app's canvas uses. */
+@utility bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgb(28 25 23 / 0.13) 1px, transparent 0);
+  background-size: 22px 22px;
+}

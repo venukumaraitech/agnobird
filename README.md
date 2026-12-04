@@ -5,7 +5,7 @@ canvas and get real, idiomatic Agno Python.
 
 **[Website](https://venukumaraitech.github.io/agnobird/) · [Download](https://github.com/venukumaraitech/agnobird/releases/latest)**
 
-![Shepherd running a team: the canvas shows who is working while the chat streams the answer](apps/site/assets/img/hero-live.webp)
+![Shepherd running a team: the canvas shows who is working while the chat streams the answer](apps/site/public/assets/img/hero-live.webp)
 
 > Status: **M3 (teams)**. Design flows, get real Agno Python live, run them with one click to
 > chat with your agents, teams and workflows, and watch the canvas show who is working. See [PLAN.md](PLAN.md) for the roadmap and
@@ -85,7 +85,8 @@ Releases: push a tag like `v0.1.0` and GitHub Actions builds every OS and publis
 | Path               | What                                                            |
 | ------------------ | --------------------------------------------------------------- |
 | `apps/desktop`     | Electron app (main, preload, React renderer)                    |
-| `apps/site`        | The landing page, static files published to GitHub Pages       |
+| `apps/site`        | The website: a React page (Vite), prerendered and published to GitHub Pages |
+| `packages/icons`   | Shepherd's own icon set, shared by the app and the website      |
 | `packages/core`    | Host-agnostic document model: schema, operations, history, validation |
 | `packages/catalog` | Generated Agno catalog plus hand-written overlays (labels, featured) |
 | `sidecar`          | Python: catalog generator now; codegen verification and runtime later |
