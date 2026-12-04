@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { FenceScene } from '../brand/Fence'
+import { Reveal } from '../brand/motion'
 import { Button, cx, DOWNLOAD, RELEASES, SectionHead, Wrap } from '../ui'
 
 type Os = 'mac' | 'win' | 'linux'
@@ -46,7 +48,10 @@ export function Download() {
   }, [])
 
   return (
-    <section id="download" className="py-24 max-md:py-18">
+    <section
+      id="download"
+      className="bg-[linear-gradient(180deg,transparent,var(--color-brand-soft)_60%,transparent)] py-24 max-md:py-18"
+    >
       <Wrap>
         <SectionHead center tag="Download" title="Get Shepherd. It's free.">
           Shepherd runs your agents with{' '}
@@ -59,7 +64,10 @@ export function Download() {
           , so install that too. Then bring a model key: NVIDIA NIM is the default, and you can get
           a free key at build.nvidia.com.
         </SectionHead>
-        <div className="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+        <div className="-mt-8">
+          <FenceScene />
+        </div>
+        <Reveal className="mt-2 grid grid-cols-3 gap-4 max-md:grid-cols-1">
           {PLATFORMS.map((p) => {
             const available = p.os !== 'mac'
             return (
@@ -89,7 +97,7 @@ export function Download() {
               </article>
             )
           })}
-        </div>
+        </Reveal>
         <p className="mt-7 text-center text-[13px] text-fg-subtle">
           Every build and its release notes are on{' '}
           <a className="text-brand-strong underline underline-offset-3" href={RELEASES}>

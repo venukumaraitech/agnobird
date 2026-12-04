@@ -1,3 +1,4 @@
+import { Marquee } from './brand/Marquee'
 import { BuildingBlocks } from './sections/BuildingBlocks'
 import { CodeSample } from './sections/CodeSample'
 import { Download } from './sections/Download'
@@ -13,6 +14,9 @@ export function App() {
       <Nav />
       <main id="top">
         <Hero />
+        <div className="py-6">
+          <Marquee />
+        </div>
         <HowItWorks />
         <BuildingBlocks />
         <CodeSample />

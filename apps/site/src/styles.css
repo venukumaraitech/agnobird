@@ -70,3 +70,15 @@
   background-image: radial-gradient(circle at 1px 1px, rgb(28 25 23 / 0.13) 1px, transparent 0);
   background-size: 22px 22px;
 }
+
+/* Motion-graphic keyframes: an edge's flowing dashes and the building-block marquee. */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
