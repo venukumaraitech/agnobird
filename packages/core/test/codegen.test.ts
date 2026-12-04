@@ -112,6 +112,26 @@ describe('generateFlowModule', () => {
     expect(out.problems).toEqual([])
   })
 
+  it('nests teams: the inner team is defined first and only the outer one is served', () => {
+    const team = (name: string, members: string[], mode?: string): Component => ({
+      type: 'agno.team.Team',
+      params: { name, ...(mode ? { mode } : {}), members: members.map((m) => V.ref(m)) },
+    })
+    const flow = flowOf({
+      c_team000001: team('Company', ['c_team000002', 'c_agent00002'], 'route'),
+      c_team000002: team('Research', ['c_agent00001']),
+      c_agent00001: agent('Scout'),
+      c_agent00002: agent('Writer'),
+    })
+    const out = generateFlowModule(flow, catalog)
+    const order = ['scout =', 'research = Team(', 'company = Team('].map((s) => out.code.indexOf(s))
+    expect(order.every((i) => i >= 0)).toBe(true)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(out.code).toMatch(/members=\[research, writer\]/)
+    expect(out.exports).toEqual({ agents: [], teams: ['company'], workflows: [] })
+    expect(out.problems).toEqual([])
+  })
+
   it('maps every value kind', () => {
     const out = code(
       flowOf({

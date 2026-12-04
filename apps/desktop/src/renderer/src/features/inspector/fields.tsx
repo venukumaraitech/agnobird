@@ -29,6 +29,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/cn'
 import { KindIcon, KindTile } from '@/lib/kinds'
+import { DEFAULT_TEAM_MODE, isTeamModeEnum, TEAM_MODES } from '@/lib/teamModes'
 import {
   ArrowDown,
   ArrowUp,
@@ -265,6 +266,14 @@ export function ParamField(props: FieldProps) {
           <Switch checked={checked} onCheckedChange={(v) => onChange(v)} aria-label={param.name} />
         }
       />
+    )
+  }
+
+  if (t.kind === 'enum' && isTeamModeEnum(t.enumClass)) {
+    return (
+      <FieldShell param={param} value={value} onReset={reset}>
+        <TeamModeField value={value} onChange={onChange} />
+      </FieldShell>
     )
   }
 
@@ -850,6 +859,57 @@ function RefField({
           </MenuContent>
         </Menu>
       )}
+    </div>
+  )
+}
+
+/** Team modes as a radio list, each with what it means, so nobody has to look it up. */
+function TeamModeField({
+  value,
+  onChange,
+}: {
+  value: ParamValue | undefined
+  onChange: (v: ParamValue | undefined) => void
+}) {
+  const current = typeof value === 'string' ? value : DEFAULT_TEAM_MODE
+  return (
+    <div role="radiogroup" aria-label="Team mode" className="flex flex-col gap-1">
+      {Object.entries(TEAM_MODES).map(([key, mode]) => {
+        const on = key === current
+        return (
+          // biome-ignore lint/a11y/useSemanticElements: a styled radio card, keyboard-operable as a button
+          <button
+            key={key}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(key)}
+            className={cn(
+              'flex items-start gap-2.5 rounded-[8px] px-2.5 py-2 text-left transition-colors',
+              on
+                ? 'bg-brand/[0.07] shadow-[inset_0_0_0_1px_var(--color-brand-line)]'
+                : 'hover:bg-ink/[0.04]',
+            )}
+          >
+            <span
+              className={cn(
+                'mt-[3px] grid size-3.5 flex-none place-items-center rounded-full border',
+                on ? 'border-brand' : 'border-line-strong',
+              )}
+            >
+              {on && <span className="size-1.5 rounded-full bg-brand" />}
+            </span>
+            <span className="min-w-0">
+              <span
+                className={cn('block text-[13px] font-medium', on ? 'text-fg' : 'text-fg-muted')}
+              >
+                {mode.label}
+              </span>
+              <span className="block text-xs leading-[16px] text-fg-subtle">{mode.summary}</span>
+            </span>
+          </button>
+        )
+      })}
     </div>
   )
 }

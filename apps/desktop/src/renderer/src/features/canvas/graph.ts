@@ -4,6 +4,7 @@
  * Every top-level component is a node. Edges are *derived* from `$ref` values and never
  * stored, so the picture can never disagree with the document.
  */
+
 import { KINDS, labelFor } from '@shepherd/catalog'
 import {
   type Catalog,
@@ -19,6 +20,7 @@ import {
   typeAcceptsKind,
 } from '@shepherd/core'
 import type { Edge, Node } from '@xyflow/react'
+import { teamModeLabel } from '@/lib/teamModes'
 
 /** Kinds that live as nodes and can therefore be the target of a slot (D2.4). */
 const LINKABLE: ComponentKind[] = ['agent', 'team', 'workflow', 'step', 'knowledge', 'db', 'memory']
@@ -180,7 +182,9 @@ export function buildGraph(
         subtitle: entry
           ? kind === 'model' || kind === 'toolkit'
             ? entry.className
-            : KINDS[entry.kind].label
+            : entry.kind === 'team'
+              ? `${KINDS.team.label} · ${teamModeLabel(component.params.mode)}`
+              : KINDS[entry.kind].label
           : 'Unknown component',
         model,
         tools,
