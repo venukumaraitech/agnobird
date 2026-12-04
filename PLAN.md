@@ -1,4 +1,4 @@
-# AgnoBird — Visual Flow Builder for Agno
+# Shepherd — the visual IDE for Agno
 
 A local-first **Electron desktop app** to visually build complete Agno systems
 (Agents, Teams, Workflows, Knowledge, Memory, Tools, AgentOS) on a canvas, and
@@ -15,7 +15,7 @@ API: the `agno` package itself + the Agno docs MCP (`https://docs.agno.com/mcp`)
 Agno ships **AgentOS Studio**, a web canvas in their control plane. It is
 excellent, but it is a different product:
 
-| | AgentOS Studio | AgnoBird |
+| | AgentOS Studio | Shepherd |
 |---|---|---|
 | Where | Web (os.agno.com), needs a running AgentOS + DB | Desktop app, offline, local files |
 | Output | Components stored in a database | **Plain Python project you own** (git-friendly) |
@@ -24,7 +24,7 @@ excellent, but it is a different product:
 | AI | StudioTools | **Built-in copilot (Agno docs MCP) + our own MCP server** for Claude Code / Cursor / Claude Desktop |
 | Lifecycle | Build → publish to an OS | Build → code → run locally on AgentOS → deploy anywhere |
 
-AgnoBird is **"Agno's IDE"**: code-first, everything visual, nothing locked in.
+Shepherd is **"Agno's IDE"**: code-first, everything visual, nothing locked in.
 Generated projects stay compatible with AgentOS / Studio / the control plane.
 
 ---
@@ -74,7 +74,7 @@ Generated projects stay compatible with AgentOS / Studio / the control plane.
 - Optional: "Open in AgentOS control plane" to connect the local runtime.
 
 ### 2.4 AI + MCP layer (the context brain)
-1. **AgnoBird MCP server** (built into the app) — so Claude Code, Claude Desktop,
+1. **Shepherd MCP server** (built into the app) — so Claude Code, Claude Desktop,
    Cursor, Codex can see and edit the canvas:
    - read: `get_flow`, `get_node`, `list_node_types`, `describe_node_type`
      (params, defaults, docs), `get_generated_code`, `validate_flow`
@@ -83,14 +83,14 @@ Generated projects stay compatible with AgentOS / Studio / the control plane.
 2. **Agno docs MCP** (`https://docs.agno.com/mcp`) — powers node docs and the copilot
    with current, accurate Agno documentation (`search_docs`, docs filesystem).
 3. **In-app Copilot** — itself an **Agno agent** running in the Python sidecar,
-   with tools = Agno docs MCP + AgnoBird builder tools. "Build me a research team
+   with tools = Agno docs MCP + Shepherd builder tools. "Build me a research team
    with a web searcher and a writer" → nodes appear on the canvas. Explains any
    node, fixes validation errors, suggests configs.
 4. **MCPTools node** — agents in your flow can use any MCP server.
 5. **AgentOS `mcp=True` toggle** — the generated app is itself an MCP server.
 
 ### 2.5 Project & UX
-- Project files: `*.agnobird.json` (graph) next to generated code; git-friendly.
+- Project files: `*.shepherd.json` (graph) next to generated code; git-friendly.
 - Templates gallery (research agent, RAG agent, support team, content workflow, …).
 - Validation panel (missing model, missing API key, invalid connections, cycles).
 - Undo/redo, copy/paste, groups, auto-layout, mini-map, search palette (⌘K).
@@ -107,7 +107,7 @@ Generated projects stay compatible with AgentOS / Studio / the control plane.
 │   canvas · inspector · code panel · chat · trace · copilot │
 │                 ▲  typed IPC (preload)                      │
 │ Main process (Node/TS)                                     │
-│   project files · codegen · MCP server (AgnoBird)          │
+│   project files · codegen · MCP server (Shepherd)          │
 │   Python sidecar manager (uv) · AgentOS process manager    │
 └───────────────┬──────────────────────────────┬────────────┘
                 │ JSON-RPC (stdio)              │ HTTP/SSE
@@ -134,7 +134,7 @@ Generated projects stay compatible with AgentOS / Studio / the control plane.
 4. **Codegen is a pure TS module** (`graph → files`), with snapshot tests, plus a
    Python check that imports every generated file.
 5. **Runtime = AgentOS.** We do not build our own runner; we serve the generated app
-   and use its API. What runs in AgnoBird is exactly what you deploy.
+   and use its API. What runs in Shepherd is exactly what you deploy.
 
 ### Tech stack
 Electron + electron-vite · React 19 + TypeScript · `@xyflow/react` · Zustand + immer ·
@@ -167,7 +167,7 @@ docs/DECISIONS.md  # architecture decisions (read before changing foundations)
 | **M3** | Teams | Team node, 4 modes, nested teams, team chat with member activity on the canvas |
 | **M4** | Workflows | Step / Steps / Parallel / Condition / Loop / Router, CEL editor, function executors, step-progress overlay |
 | **M5** | Knowledge, Memory, Storage | Vector DBs, embedders, readers, chunking, content loading UI, memory and session inspectors |
-| **M6** | MCP + Copilot | AgnoBird MCP server + "connect to Claude Code/Cursor" button; MCPTools node; in-app copilot using the Agno docs MCP |
+| **M6** | MCP + Copilot | Shepherd MCP server + "connect to Claude Code/Cursor" button; MCPTools node; in-app copilot using the Agno docs MCP |
 | **M7** | Pro features | Code → canvas import, guardrails/hooks/evals nodes, schema builder, templates gallery, AgentOS interfaces |
 | **M8** | Ship | Installers (mac/win/linux), auto-update, onboarding, docs site |
 
@@ -177,6 +177,6 @@ with it). Every later milestone adds node families to the same pipeline.
 ---
 
 ## 5. Open decisions
-- Product name: keep **AgnoBird**?
+- Product name: keep **Shepherd**?
 - Copilot model: user brings their own key (default), with a provider picker.
 - Licensing / open source?
