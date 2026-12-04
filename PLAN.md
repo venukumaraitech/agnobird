@@ -140,20 +140,19 @@ Generated projects stay compatible with AgentOS / Studio / the control plane.
 Electron + electron-vite · React 19 + TypeScript · `@xyflow/react` · Zustand + immer ·
 Monaco · Tailwind + shadcn/ui · zod · `@modelcontextprotocol/sdk` · Vitest + Playwright ·
 Python sidecar: uv, agno, pydantic · electron-builder for installers.
+Full rationale for every choice: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ### Repo layout
 ```
 apps/desktop/
-  src/main/        # IPC, files, MCP server, sidecar + AgentOS managers
-  src/preload/
-  src/renderer/    # React UI
-packages/
-  flow-schema/     # Flow/Node/Edge types (zod), shared everywhere
-  catalog/         # generated catalog.json + UX overlays
-  codegen/         # graph → Python project (+ snapshot tests)
-  mcp-server/      # AgnoBird MCP tools
-sidecar/           # Python: introspect, import (ast), validate, copilot
+  src/main/        # IPC bridge, files, MCP server, uv/sidecar + AgentOS managers
+  src/preload/     # typed, zod-validated API
+  src/renderer/    # React UI (canvas, inspector, code, chat, copilot)
+packages/core/     # PURE: schema, operations, reducer, validation, codegen, migrations
+packages/catalog/  # generated catalog.json per Agno version + UX overlays
+sidecar/           # Python: catalog introspection, importer, validation, copilot
 templates/         # starter flows
+docs/DECISIONS.md  # architecture decisions (read before changing foundations)
 ```
 
 ---

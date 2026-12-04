@@ -1,0 +1,312 @@
+# Architecture Decisions
+
+These are the decisions that are expensive to change later. Each one records the
+options we considered and why we chose what we chose. Status values:
+**Accepted** (build on it), **Proposed** (needs owner sign-off), **Deferred**
+(decide when the milestone arrives, but the design already leaves room for it).
+
+Guiding principle: **AgnoBird must never trap a user or itself.** Users always own plain
+Python; the app's internals are split so any part (UI, host, runtime) can be replaced
+without rewriting the rest.
+
+---
+
+## D1. The Flow document is the source of truth; Python is a build output — Accepted
+
+**Options**
+- (a) Python code is the truth; the canvas parses it on every change.
+- (b) **The graph document is the truth; code is generated from it.**
+- (c) Both are editable with two-way sync from day one.
+
+**Decision: (b)**, with a later importer (Python → graph) for onboarding existing projects.
+
+**Why**: parsing arbitrary Python into a graph is lossy and fragile (loops, helper
+functions, dynamic config). A typed document makes the canvas, the MCP server, the
+copilot and undo/redo reliable. (c) is a research project; we can approach it later
+through the importer without changing the document model.
+
+**Consequence: user code must never be overwritten.** See D7.
+
+---
+
+## D2. Document model: component tree with references; edges are derived — Accepted
+
+This is the most important decision in the project.
+
+**Options**
+- (a) Classic node graph (Langflow style): every model, tool and setting is a node, and
+  every relationship is a stored edge. Edges and node data can disagree; ordering
+  (tool order, team member order, workflow step order) needs extra fields; canvases
+  turn into spaghetti.
+- (b) **Component documents with typed parameter values. A relationship is a
+  parameter whose value is a reference to another component. The canvas draws edges
+  from those references; edges are never stored.**
+
+**Decision: (b).**
+
+```jsonc
+// shape only, not final
+{
+  "components": {
+    "c_7f3k": {
+      "type": "agno.agent.Agent",               // fully-qualified Python class
+      "name": "Research Agent",
+      "params": {
+        "model":        { "$component": { "type": "agno.models.openai.OpenAIChat",
+                                          "params": { "id": "gpt-5.5" } } },  // inline
+        "tools":        [ { "$component": { "type": "agno.tools.websearch.WebSearchTools" } } ],
+        "db":           { "$ref": "c_db01" },     // shared component -> drawn as an edge
+        "instructions": [ "Always cite sources" ],// plain JSON literal
+        "markdown": true
+      }
+    }
+  }
+}
+```
+
+**Why**
+- Maps 1:1 onto Agno constructors (`Agent(model=..., tools=[...])`), so codegen, the
+  importer, the MCP tools and Agno's own `to_dict()` all line up.
+- Order lives in arrays (tools, `Team.members`, `Workflow.steps`, `Parallel.steps`)
+  with no ordering side tables.
+- No edge/data inconsistency is possible, because there is only one copy.
+- AI edits become simple and reviewable: "set `params.model` of X".
+
+### D2.1 Parameter value kinds (closed set, versioned)
+| Kind | Example | Codegen |
+|---|---|---|
+| literal | `true`, `"gpt-5.5"`, `["a","b"]` | Python literal |
+| `$component` | inline model/toolkit/etc. | `OpenAIChat(id="gpt-5.5")` |
+| `$ref` | shared component by id | variable name |
+| `$env` | `{ "$env": "OPENAI_API_KEY" }` | `getenv("OPENAI_API_KEY")` |
+| `$code` | raw Python expression | emitted verbatim (escape hatch, flagged in UI) |
+| `$fn` | reference to a user Python function (D7) | import + name |
+
+The escape hatches (`$code`, `$fn`) mean any Agno feature is expressible on day one,
+even before we build dedicated UI for it.
+
+### D2.2 Only non-default values are stored
+Omitted parameter = Agno's default. When Agno changes a default, flows inherit it,
+files stay small, diffs stay readable.
+
+### D2.3 Layout is separate from semantics
+`layout: { [componentId]: { x, y, collapsed } }` lives in its own section (sidecar file,
+see D3). Moving nodes never touches semantic data, and AI edits never touch layout.
+
+### D2.4 Inline vs shared components (the UX rule)
+Things used once (a model, a toolkit) live **inline**, shown as chips inside their
+owner's card. Things used by several components (a db, a knowledge base, an agent
+that is a member of two teams) are **shared** and drawn as nodes with edges. "Promote
+to shared" / "inline" are one-click refactors. This keeps canvases clean: agents,
+teams and workflows are the stars, not plumbing.
+
+---
+
+## D3. Project on disk = a real Python project — Accepted
+
+```
+my-project/
+  agnobird.json              # project manifest: schemaVersion, agno version range, settings
+  flows/
+    research.flow.json       # semantic document (D2)
+    research.layout.json     # canvas positions, viewport (separate = cleaner git diffs)
+  src/my_project/
+    generated/               # 100% owned by AgnoBird, regenerated, header-marked
+      research.py
+    custom/                  # 100% owned by the user, never written after scaffolding
+      tools.py
+  app.py                     # AgentOS entrypoint (generated)
+  pyproject.toml             # generated sections are marked; user deps are preserved
+  .env.example
+```
+
+**Why**: the project is useful without AgnoBird (open it in VS Code, run it, deploy
+it). Git-friendly: semantics and layout diff separately, and generated files are
+deterministic.
+
+---
+
+## D4. Schema versioning and migrations from day one — Accepted
+
+- Every document carries `schemaVersion` (integer).
+- `core/migrations/` holds pure functions `vN -> vN+1`, each with fixtures and tests.
+- Files are migrated on open; the original is kept as `.bak` until save.
+- Unknown fields are preserved, not dropped (forward compatibility).
+- Component ids are opaque, stable and random (`c_` + nanoid); names are
+  display-only. Python identifiers are derived at codegen with collision handling, so
+  renames never break references.
+
+---
+
+## D5. A pure, host-agnostic `core` package — Accepted
+
+`packages/core` contains schema (zod), operations, reducer, validation, catalog types,
+codegen and migrations. It has **zero dependencies on Electron, React, Node or the DOM**.
+
+**Why**: the same core can later power a CLI (`agnobird build`), a VS Code
+extension, a web version, CI checks or a hosted service, with no rewrite. It is also
+trivially unit-testable.
+
+Enforced with a pnpm workspace plus lint rules (core may not import from `apps/*`).
+
+---
+
+## D6. All changes are operations — Accepted
+
+Every mutation, from any source, is a typed operation applied by a pure reducer:
+`addComponent`, `removeComponent`, `setParam`, `unsetParam`, `rename`, `moveLayout`,
+`promoteToShared`, …
+
+- **Undo/redo** = inverse operations.
+- **AI change review**: the copilot and the MCP server produce operation *batches*
+  that the UI can show as a diff ("Accept 6 changes") before applying.
+- **Future collaboration**: an operation log maps onto CRDT/OT later without changing
+  callers.
+- **Audit**: every change is attributable (user, copilot, MCP client).
+
+**Where the authoritative state lives (now)**: in the renderer, per project window.
+The main process is a bridge (files, MCP, processes). MCP operations are forwarded to
+the window that owns the project. Because the reducer is pure and in core, we can move
+authority to the main process or a server later without touching the UI or the MCP tools.
+
+---
+
+## D7. User code lives in user-owned files; generated code is disposable — Accepted
+
+- Custom tools, hooks, workflow functions, Pydantic schemas: written by the user in
+  `src/<pkg>/custom/*.py`, referenced from the document with `$fn` / `$code`.
+- AgnoBird reads those files (via the sidecar) to list functions and signatures, and
+  never writes to them after the initial scaffold.
+- Generated files carry a header (`# Generated by AgnoBird — do not edit`) and are
+  overwritten freely.
+
+**Why**: this is the only model where regeneration is always safe. Every
+"two-way sync" tool eventually destroys someone's code; this design cannot.
+
+---
+
+## D8. Node catalog is generated from Agno's source, plus hand-written overlays — Accepted
+
+- `sidecar/catalog/` parses the installed `agno` package with Python's `ast` (it does
+  not import it, so it needs no optional provider SDKs). Output: every model class,
+  toolkit, vector DB, DB, embedder, reader, chunker, with parameters, types,
+  defaults, docstring descriptions, required pip packages and environment variables.
+- `catalog.json` is keyed by Agno version; the app ships one, and regenerates it for the
+  Agno version actually installed in the project.
+- **Overlays** (hand-written, small) add UX: icons, categories, which fields are primary,
+  friendly labels, port kinds. Missing overlay = still works with generic UI.
+
+**Why**: about 50 model providers and about 170 toolkits cannot be maintained by hand,
+and Agno releases often. Generated + overlay keeps full coverage and quality.
+
+---
+
+## D9. Codegen in TypeScript (core), verified by real Python — Accepted
+
+**Options**: generate in Python (sidecar) vs **TypeScript (core)**.
+
+**Decision: TypeScript**, because:
+- Instant (every keystroke) without a Python process, and works before Python is set up.
+- The MCP server and a future CLI or web version can use it directly.
+
+Safety net: a CI suite generates code for every golden flow, then **imports it with the
+real Agno version in a uv venv** and checks that the objects construct. Output is
+formatted deterministically (our own printer, ruff-compatible style).
+
+---
+
+## D10. Runtime = the user's generated AgentOS app — Accepted
+
+AgnoBird does not run agents itself. "Run" generates the project, syncs its venv with
+**uv**, starts `app.py` (AgentOS) on a free localhost port, and the UI talks to the
+AgentOS REST/SSE API for chat, traces, sessions and memories.
+
+**Why**: what you test is exactly what you deploy, and every AgentOS feature (MCP,
+interfaces, tracing, approvals) comes for free as Agno ships it.
+
+---
+
+## D11. Python environment: bundled `uv`, per-project `.venv` — Accepted
+
+- Ship the `uv` binary inside the app (MIT/Apache-2.0). uv installs Python itself when
+  needed, so users don't need any Python setup.
+- Each project gets its own `.venv` (standard, so VS Code and the terminal see the same env).
+- Never modify the user's global Python.
+- The sidecar (catalog, importer, validation, copilot) runs in an app-managed venv with a
+  pinned Agno, separate from the project's.
+
+---
+
+## D12. MCP surfaces — Accepted (built in M6, designed now)
+
+1. **AgnoBird MCP server**: Streamable HTTP on `127.0.0.1`, random port, per-install
+   bearer token. A tiny stdio bridge (`agnobird mcp`) serves clients that need stdio.
+   Tools are thin wrappers over core operations (D6), so they get validation, undo
+   and review for free.
+2. **Agno docs MCP** (`https://docs.agno.com/mcp`): used by the copilot and the
+   inspector's "Docs" tab.
+3. **MCPTools** components in user flows (normal catalog entries).
+4. **AgentOS `mcp=True`** toggle in generated apps.
+
+---
+
+## D13. Copilot is an Agno agent in the sidecar — Accepted (M6)
+
+The copilot is built with Agno itself (dogfooding): tools = Agno docs MCP + AgnoBird
+operations; it returns operation batches (D6) that the user reviews. The user brings their
+own model API key; no AgnoBird servers are involved.
+
+---
+
+## D14. Agno interoperability: adapter, not coupling — Accepted
+
+Agno has a native config format (`Agent.to_dict()` / `from_dict()`, used by Studio). It is
+partial today: tools, knowledge and memory managers are stored as registry ids, and some
+parts are still TODO. We **do not** use it as our file format. We add an adapter in core:
+`flow → Agno config dicts + Registry` (export to Studio/AgentOS DB) and the reverse,
+when it stabilizes.
+
+---
+
+## D15. Desktop stack — Accepted
+
+| Concern | Choice | Notes |
+|---|---|---|
+| Shell | Electron (latest stable) | Proven for IDEs (VS Code); full Node for uv/process management |
+| Build | electron-vite + electron-builder | fast HMR; mature signed installers and auto-update |
+| UI | React 19 + TypeScript (strict) | |
+| Canvas | `@xyflow/react` (MIT) | custom node renderers, our own styling |
+| State | Zustand + immer (UI state); core reducer (document) | |
+| Styling | Tailwind v4 + CSS variables as design tokens | theming without rewrites |
+| Components | Radix primitives, our own components (shadcn approach: copied, owned) | no UI-kit lock-in |
+| Editor | Monaco, bundled locally | no CDN, works offline |
+| Fonts/icons | Inter + JetBrains Mono (bundled, OFL), lucide icons | |
+| Validation | zod (document schema, IPC payloads) | |
+| Lint/format | Biome | single fast tool |
+| Tests | Vitest (core), Playwright for Electron (e2e), pytest (sidecar + generated code) | |
+| Monorepo | pnpm workspaces | `apps/desktop`, `packages/core`, `sidecar/` |
+
+**Security defaults**: `contextIsolation`, `sandbox`, no `nodeIntegration`, strict CSP,
+a typed preload API validated with zod, API keys in OS keychain via `safeStorage` and
+injected as environment variables at run time, never written to flow files.
+
+---
+
+## D16. Visual identity — Accepted
+
+A professional dark-first developer tool, at the quality level of Linear, Vercel,
+Raycast or AgentOS Studio, but with **its own identity**. We don't copy Agno's logo,
+branding or screens. That protects us legally and keeps us clearly an independent
+tool, which is also what makes it credible to the Agno team. A design-token system
+(color, spacing, radius, type scale, motion) is defined before any screen is built.
+
+---
+
+## Owner decisions (Proposed)
+
+- **P1. Name.** "AgnoBird" contains Agno's name. If we want the Agno team's endorsement
+  (or to avoid trademark trouble), either get their OK or pick a name without "Agno"
+  in it and describe it as "for Agno". Options: ask Agno / rename / keep.
+- **P2. License.** Open source (Apache-2.0 matches Agno; best for adoption and for
+  Agno noticing) vs. proprietary.
+- **P3. Telemetry.** Recommend none by default (opt-in only, local-first trust).
