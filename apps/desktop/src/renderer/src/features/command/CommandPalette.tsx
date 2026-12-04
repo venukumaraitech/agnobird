@@ -93,7 +93,7 @@ export function CommandPalette() {
                   ))}
                 </Command.Group>
               )}
-              {(['Project', 'Edit', 'View'] as const).map((group) => {
+              {(['Project', 'Run', 'Edit', 'View'] as const).map((group) => {
                 const q = query.trim().toLowerCase()
                 const items = commands.filter(
                   (c) => c.group === group && (!q || c.title.toLowerCase().includes(q)),

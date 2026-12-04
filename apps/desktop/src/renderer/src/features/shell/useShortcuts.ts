@@ -37,6 +37,16 @@ export function useShortcuts(): void {
         runCommand('view.code')
         return
       }
+      if (mod && key === 'l') {
+        e.preventDefault()
+        runCommand('view.chat')
+        return
+      }
+      if (mod && key === 'r') {
+        e.preventDefault()
+        runCommand('run.toggle')
+        return
+      }
       if (mod && key === 'n') {
         e.preventDefault()
         runCommand('project.new')
@@ -83,6 +93,9 @@ export function useShortcuts(): void {
         isEditingText() ? document.execCommand('selectAll') : runCommand('edit.select-all'),
       ),
       host.on('menu:toggle-code', () => runCommand('view.code')),
+      host.on('menu:toggle-chat', () => runCommand('view.chat')),
+      host.on('menu:run', () => runCommand('run.toggle')),
+      host.on('menu:api-keys', () => runCommand('run.keys')),
       host.on('menu:command-palette', () => useUi.getState().openCommands()),
     ]
     return () => {

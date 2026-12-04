@@ -2,9 +2,21 @@
  * In-memory host for running the UI in a plain browser (previews, screenshots, future web app).
  * Projects live in localStorage; there is no file system and no Python.
  */
-import type { HostApi, HostEvent, ProjectSnapshot, RecentProject } from '@shared/host'
+import type {
+  HostApi,
+  HostEvent,
+  ProjectSnapshot,
+  RecentProject,
+  RuntimeStatus,
+} from '@shared/host'
 
 const KEY = 'shepherd.web.projects'
+
+/** A browser cannot run Python: running agents needs the desktop app. */
+const WEB_RUNTIME: RuntimeStatus = {
+  state: 'error',
+  message: 'Running agents needs the Shepherd desktop app.',
+}
 
 type Store = Record<string, ProjectSnapshot>
 
@@ -60,6 +72,26 @@ export function createWebHost(): HostApi {
     },
     setDocumentState: ({ title }) => {
       document.title = title
+    },
+    runtime: {
+      start: async () => WEB_RUNTIME,
+      stop: async () => {},
+      status: async () => ({ state: 'stopped' }),
+      logs: async () => [],
+      get: async () => {
+        throw new Error(WEB_RUNTIME.message)
+      },
+      run: async () => {
+        throw new Error(WEB_RUNTIME.message)
+      },
+      cancel: () => {},
+      onStatus: () => () => {},
+      onLog: () => () => {},
+      onStream: () => () => {},
+    },
+    env: {
+      names: async () => [],
+      set: async () => {},
     },
   }
 }

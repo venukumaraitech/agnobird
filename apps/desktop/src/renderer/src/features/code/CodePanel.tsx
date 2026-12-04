@@ -14,7 +14,7 @@ import { cn } from '@/lib/cn'
 import { highlight, languageOf, type Token } from '@/lib/highlight'
 import { useDoc } from '@/store/document'
 import { toast } from '@/store/toasts'
-import { CODE_WIDTH, useUi } from '@/store/ui'
+import { useUi } from '@/store/ui'
 import { useGenerated } from './generated'
 
 const TAB_ORDER: ProjectFile['role'][] = ['flow', 'app', 'deps', 'env']
@@ -37,13 +37,12 @@ function basename(path: string) {
   return path.split('/').pop() ?? path
 }
 
-export function CodePanel({ floating = false }: { floating?: boolean }) {
+export function CodePanel() {
   const project = useGenerated()
   const selection = useDoc((s) => s.selection)
   const select = useDoc((s) => s.select)
-  const width = useUi((s) => s.codeWidth)
   const codeFile = useUi((s) => s.codeFile)
-  const { setCodeFile, toggleCode } = useUi.getState()
+  const { setCodeFile, togglePanel } = useUi.getState()
 
   const tabs = useMemo(
     () =>
@@ -60,16 +59,7 @@ export function CodePanel({ floating = false }: { floating?: boolean }) {
 
   if (!project || !file) return null
   return (
-    <section
-      className={cn(
-        'flex shrink-0 flex-col border-l border-line bg-surface',
-        floating
-          ? 'absolute top-0 right-0 bottom-0 z-20 max-w-[62%] animate-in shadow-[var(--shadow-popover)]'
-          : 'relative h-full',
-      )}
-      style={{ width }}
-    >
-      <Resizer />
+    <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex h-10 shrink-0 items-center gap-0.5 border-b border-line pr-1.5 pl-2">
         <div
           className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto no-scrollbar"
@@ -97,7 +87,7 @@ export function CodePanel({ floating = false }: { floating?: boolean }) {
         </div>
         <CopyButton text={file.content} name={basename(file.path)} />
         <Tooltip content="Hide code" shortcut="mod+j">
-          <IconButton size="sm" onClick={() => toggleCode(false)} aria-label="Hide code">
+          <IconButton size="sm" onClick={() => togglePanel('code', false)} aria-label="Hide code">
             <X size={14} />
           </IconButton>
         </Tooltip>
@@ -122,33 +112,6 @@ export function CodePanel({ floating = false }: { floating?: boolean }) {
         selection={selection}
         onPick={(id) => select([id])}
       />
-    </section>
-  )
-}
-
-function Resizer() {
-  const setCodeWidth = useUi((s) => s.setCodeWidth)
-  return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: pointer-only resize handle; width also persists
-    <div
-      className="group absolute top-0 bottom-0 -left-[3px] z-10 w-[6px] cursor-col-resize"
-      onPointerDown={(e) => {
-        const startX = e.clientX
-        const startW = useUi.getState().codeWidth
-        const el = e.currentTarget
-        el.setPointerCapture(e.pointerId)
-        const move = (ev: PointerEvent) => setCodeWidth(startW + (startX - ev.clientX))
-        const up = () => {
-          el.removeEventListener('pointermove', move)
-          el.removeEventListener('pointerup', up)
-        }
-        el.addEventListener('pointermove', move)
-        el.addEventListener('pointerup', up)
-      }}
-      onDoubleClick={() => setCodeWidth(520)}
-      title={`Drag to resize (${CODE_WIDTH.min}–${CODE_WIDTH.max}px); double-click to reset`}
-    >
-      <div className="mx-auto h-full w-px bg-transparent transition-colors group-hover:bg-brand/60" />
     </div>
   )
 }

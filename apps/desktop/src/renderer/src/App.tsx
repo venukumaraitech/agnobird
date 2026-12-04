@@ -3,12 +3,14 @@ import { Toaster } from '@/components/Toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { host } from '@/host'
 import { useDoc } from '@/store/document'
+import { useRuntime } from '@/store/runtime'
 import { useUi } from '@/store/ui'
 import { Canvas } from './features/canvas/Canvas'
-import { CodePanel } from './features/code/CodePanel'
 import { CommandPalette } from './features/command/CommandPalette'
 import { Inspector } from './features/inspector/Inspector'
 import { Palette } from './features/palette/Palette'
+import { KeysDialog } from './features/run/KeysDialog'
+import { SidePanel } from './features/shell/SidePanel'
 import { StatusBar } from './features/shell/StatusBar'
 import { TitleBar } from './features/shell/TitleBar'
 import { useShortcuts, useWindowTitle } from './features/shell/useShortcuts'
@@ -31,16 +33,17 @@ function useWindowWidth(): number {
 
 export function App() {
   const project = useDoc((s) => s.project)
-  const codeOpen = useUi((s) => s.codeOpen)
-  const codeWidth = useUi((s) => s.codeWidth)
+  const panelOpen = useUi((s) => s.panelOpen)
+  const panelWidth = useUi((s) => s.panelWidth)
   const windowWidth = useWindowWidth()
-  // Dock the code panel beside the canvas when the canvas keeps room to work; otherwise it
+  // Dock the side panel beside the canvas when the canvas keeps room to work; otherwise it
   // floats over the canvas' right side so narrow windows stay usable.
-  const docked = windowWidth - PALETTE_W - INSPECTOR_W - codeWidth >= MIN_CANVAS_W
+  const docked = windowWidth - PALETTE_W - INSPECTOR_W - panelWidth >= MIN_CANVAS_W
   const [electron, setElectron] = useState(false)
 
   useEffect(() => {
     void useDoc.getState().init()
+    useRuntime.getState().init()
     host.info().then(
       (i) => setElectron(i.host === 'electron'),
       () => {},
@@ -63,9 +66,9 @@ export function App() {
             </aside>
             <main className="relative min-w-0 flex-1">
               <Canvas />
-              {codeOpen && !docked && <CodePanel floating />}
+              {panelOpen && !docked && <SidePanel floating />}
             </main>
-            {codeOpen && docked && <CodePanel />}
+            {panelOpen && docked && <SidePanel />}
             <aside
               className="shrink-0 border-l border-line bg-surface"
               style={{ width: INSPECTOR_W }}
@@ -82,6 +85,7 @@ export function App() {
       </div>
       <CommandPalette />
       <NewProjectDialog />
+      <KeysDialog />
       <Toaster />
     </TooltipProvider>
   )

@@ -1,16 +1,28 @@
 import { create } from 'zustand'
 
+/** What the right-hand side panel shows: the generated Python or a chat with the running agents. */
+export type PanelView = 'code' | 'chat'
+
 interface Persisted {
-  codeOpen: boolean
-  codeWidth: number
+  panelOpen: boolean
+  panelView: PanelView
+  panelWidth: number
 }
 
 const KEY = 'shepherd.ui'
-const DEFAULTS: Persisted = { codeOpen: true, codeWidth: 520 }
+const DEFAULTS: Persisted = { panelOpen: true, panelView: 'code', panelWidth: 520 }
 
 function load(): Persisted {
   try {
-    return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Persisted>) }
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Persisted> & {
+      codeOpen?: boolean
+      codeWidth?: number
+    }
+    return {
+      panelOpen: raw.panelOpen ?? raw.codeOpen ?? DEFAULTS.panelOpen,
+      panelView: raw.panelView === 'chat' ? 'chat' : 'code',
+      panelWidth: raw.panelWidth ?? raw.codeWidth ?? DEFAULTS.panelWidth,
+    }
   } catch {
     return DEFAULTS
   }
@@ -19,34 +31,51 @@ function load(): Persisted {
 interface UiStore extends Persisted {
   commandsOpen: boolean
   newProject: { open: boolean; templateId: string }
+  /** The API keys dialog; `missing` lists keys a run is waiting for. */
+  keys: { open: boolean; missing: string[] }
   /** Path of the file shown in the code panel; null = the flow's module. */
   codeFile: string | null
   openCommands(): void
   setCommandsOpen(open: boolean): void
   setNewProject(state: { open: boolean; templateId?: string }): void
-  toggleCode(open?: boolean): void
-  setCodeWidth(width: number): void
+  setKeys(state: { open: boolean; missing?: string[] }): void
+  /** Show `view` (or hide the panel if it is already showing `view`). */
+  togglePanel(view: PanelView, open?: boolean): void
+  setPanelWidth(width: number): void
   setCodeFile(path: string | null): void
 }
 
-export const CODE_WIDTH = { min: 360, max: 960 }
+export const PANEL_WIDTH = { min: 360, max: 960, default: 520 }
 
 export const useUi = create<UiStore>((set, get) => ({
   ...load(),
   commandsOpen: false,
   newProject: { open: false, templateId: 'blank' },
+  keys: { open: false, missing: [] },
   codeFile: null,
   openCommands: () => set({ commandsOpen: true }),
   setCommandsOpen: (commandsOpen) => set({ commandsOpen }),
   setNewProject: ({ open, templateId }) =>
     set((s) => ({ newProject: { open, templateId: templateId ?? s.newProject.templateId } })),
-  toggleCode: (open) => set({ codeOpen: open ?? !get().codeOpen }),
-  setCodeWidth: (width) =>
-    set({ codeWidth: Math.round(Math.min(CODE_WIDTH.max, Math.max(CODE_WIDTH.min, width))) }),
+  setKeys: ({ open, missing }) => set({ keys: { open, missing: missing ?? [] } }),
+  togglePanel: (view, open) => {
+    const { panelOpen, panelView } = get()
+    const showing = panelOpen && panelView === view
+    const next = open ?? !showing
+    set(next ? { panelOpen: true, panelView: view } : { panelOpen: showing ? false : panelOpen })
+  },
+  setPanelWidth: (width) =>
+    set({
+      panelWidth: Math.round(Math.min(PANEL_WIDTH.max, Math.max(PANEL_WIDTH.min, width))),
+    }),
   setCodeFile: (codeFile) => set({ codeFile }),
 }))
 
 useUi.subscribe((s) => {
-  const persisted: Persisted = { codeOpen: s.codeOpen, codeWidth: s.codeWidth }
+  const persisted: Persisted = {
+    panelOpen: s.panelOpen,
+    panelView: s.panelView,
+    panelWidth: s.panelWidth,
+  }
   localStorage.setItem(KEY, JSON.stringify(persisted))
 })

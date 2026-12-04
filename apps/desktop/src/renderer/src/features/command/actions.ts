@@ -4,16 +4,18 @@
  */
 import { canRedo, canUndo, deleteComponents, duplicateComponents } from '@shepherd/core'
 import { useDoc } from '@/store/document'
+import { useRuntime } from '@/store/runtime'
 import { toast } from '@/store/toasts'
 import { useUi } from '@/store/ui'
 import { canvasBridge } from '../canvas/bridge'
+import { useChat } from '../chat/store'
 import { generate } from '../code/generated'
 import { newProject, openProject } from '../welcome/actions'
 
 export interface AppCommand {
   id: string
   title: string
-  group: 'Project' | 'Edit' | 'View'
+  group: 'Project' | 'Run' | 'Edit' | 'View'
   shortcut?: string
   /** Hidden from the palette when false. */
   enabled(): boolean
@@ -74,6 +76,31 @@ export const COMMANDS: AppCommand[] = [
     run: () => useDoc.getState().closeProject(),
   },
   {
+    id: 'run.toggle',
+    title: 'Run / stop project',
+    group: 'Run',
+    shortcut: 'mod+r',
+    enabled: hasProject,
+    run: () => useRuntime.getState().toggle(),
+  },
+  {
+    id: 'run.keys',
+    title: 'API keys…',
+    group: 'Run',
+    enabled: hasProject,
+    run: () => useUi.getState().setKeys({ open: true }),
+  },
+  {
+    id: 'run.chat',
+    title: 'New chat',
+    group: 'Run',
+    enabled: () => hasProject() && useRuntime.getState().status.state === 'running',
+    run: () => {
+      useUi.getState().togglePanel('chat', true)
+      useChat.getState().newChat()
+    },
+  },
+  {
     id: 'edit.undo',
     title: 'Undo',
     group: 'Edit',
@@ -122,7 +149,15 @@ export const COMMANDS: AppCommand[] = [
     group: 'View',
     shortcut: 'mod+j',
     enabled: hasProject,
-    run: () => useUi.getState().toggleCode(),
+    run: () => useUi.getState().togglePanel('code'),
+  },
+  {
+    id: 'view.chat',
+    title: 'Toggle chat',
+    group: 'View',
+    shortcut: 'mod+l',
+    enabled: hasProject,
+    run: () => useUi.getState().togglePanel('chat'),
   },
   {
     id: 'code.copy',

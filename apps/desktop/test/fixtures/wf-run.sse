@@ -1,0 +1,588 @@
+event: WorkflowStarted
+data: {"event":"WorkflowStarted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f"}
+
+event: StepStarted
+data: {"event":"StepStarted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research"}
+
+event: RunStarted
+data: {"event":"RunStarted","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia"}
+
+event: ModelRequestStarted
+data: {"event":"ModelRequestStarted","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"Here's"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" a qui"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ck ove"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"rview "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"of **A"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"gno** "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"teams."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"\n\nA te"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"am coo"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"rdinat"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"es sev"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"eral a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"gents."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" The l"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"eader "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"decide"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"s who "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"works "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"on wha"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"t:\n\n1."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" **Web"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" Resea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"rcher*"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"* find"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"s rece"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"nt sou"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"rces\n2"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":". **Fi"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"nance "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"Analys"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"t** re"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ads th"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"e numb"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ers\n3."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" The l"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"eader "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"writes"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" the f"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"inal a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"nswer\n"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"\n| Mod"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"e | Wh"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"at the"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" leade"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"r does"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" |\n|--"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"-|---|"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"\n| `co"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ordina"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"te` | "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"Delega"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"tes an"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"d comb"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ines a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"nswers"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" |\n| `"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"route`"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" | Sen"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ds the"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" task "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"to one"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" membe"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"r |\n\n`"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"``pyth"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"on\ntea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"m = Te"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"am(mem"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"bers=["}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"resear"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"cher, "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"analys"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"t], mo"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"de=Tea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"mMode."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"coordi"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"nate)\n"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"```\n\n>"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" Tip: "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"give e"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ach me"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"mber a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" clear"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":" `role"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"`, so "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"the le"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"ader d"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"elegat"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"es wel"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"l."}
+
+event: ModelRequestCompleted
+data: {"event":"ModelRequestCompleted","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia","time_to_first_token":0.0926147589999573}
+
+event: RunContentCompleted
+data: {"event":"RunContentCompleted","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research"}
+
+event: RunCompleted
+data: {"event":"RunCompleted","agent_id":"researcher","agent_name":"Researcher","run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well."}
+
+event: StepCompleted
+data: {"event":"StepCompleted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_name":"Research","content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well.","step_response":{"content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well.","step_name":"Research","step_id":"526ce15b-8b33-47cc-984d-0eeaf20269be","step_type":"Step","executor_type":"agent","executor_name":"Researcher","step_run_id":"f96cff38-0f84-4d65-bca6-7d4015dbb407","images":null,"videos":null,"audio":null,"files":null,"metrics":{"time_to_first_token":0.1005565549999119,"duration":0.830351938999911,"details":{"model":[{"id":"meta/llama-3.3-70b-instruct","provider":"Nvidia"}]}},"success":true,"error":null,"stop":false,"is_paused":false}}
+
+event: StepStarted
+data: {"event":"StepStarted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1}
+
+event: RunStarted
+data: {"event":"RunStarted","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia"}
+
+event: ModelRequestStarted
+data: {"event":"ModelRequestStarted","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"Here's"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" a qui"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ck ove"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"rview "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"of **A"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"gno** "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"teams."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"\n\nA te"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"am coo"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"rdinat"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"es sev"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"eral a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"gents."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" The l"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"eader "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"decide"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"s who "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"works "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"on wha"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"t:\n\n1."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" **Web"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" Resea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"rcher*"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"* find"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"s rece"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"nt sou"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"rces\n2"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":". **Fi"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"nance "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"Analys"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"t** re"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ads th"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"e numb"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ers\n3."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" The l"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"eader "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"writes"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" the f"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"inal a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"nswer\n"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"\n| Mod"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"e | Wh"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"at the"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" leade"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"r does"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" |\n|--"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"-|---|"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"\n| `co"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ordina"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"te` | "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"Delega"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"tes an"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"d comb"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ines a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"nswers"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" |\n| `"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"route`"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" | Sen"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ds the"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" task "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"to one"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" membe"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"r |\n\n`"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"``pyth"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"on\ntea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"m = Te"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"am(mem"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"bers=["}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"resear"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"cher, "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"analys"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"t], mo"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"de=Tea"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"mMode."}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"coordi"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"nate)\n"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"```\n\n>"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" Tip: "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"give e"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ach me"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"mber a"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" clear"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":" `role"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"`, so "}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"the le"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"ader d"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"elegat"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"es wel"}
+
+event: RunContent
+data: {"event":"RunContent","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"l."}
+
+event: ModelRequestCompleted
+data: {"event":"ModelRequestCompleted","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"model":"meta/llama-3.3-70b-instruct","model_provider":"Nvidia","time_to_first_token":0.011256101000071794}
+
+event: RunContentCompleted
+data: {"event":"RunContentCompleted","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1}
+
+event: RunCompleted
+data: {"event":"RunCompleted","agent_id":"writer","agent_name":"Writer","run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","workflow_id":"content-pipeline","workflow_run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well."}
+
+event: StepCompleted
+data: {"event":"StepCompleted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_name":"Write","step_index":1,"content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well.","step_response":{"content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well.","step_name":"Write","step_id":"669d02cd-dcf1-41cd-bd2c-1067bbe991c9","step_type":"Step","executor_type":"agent","executor_name":"Writer","step_run_id":"5fe37b34-fe9d-4c06-8717-5518cd1a8eb3","images":null,"videos":null,"audio":null,"files":null,"metrics":{"time_to_first_token":0.011760417999994388,"duration":0.7346305780000648,"details":{"model":[{"id":"meta/llama-3.3-70b-instruct","provider":"Nvidia"}]}},"success":true,"error":null,"stop":false,"is_paused":false}}
+
+event: WorkflowCompleted
+data: {"event":"WorkflowCompleted","workflow_id":"content-pipeline","workflow_name":"Content Pipeline","session_id":"62bd9e58-edd6-48c9-aa1a-908143586538","run_id":"014fe0d1-735b-4537-b474-4090c8afa65f","content":"Here's a quick overview of **Agno** teams.\n\nA team coordinates several agents. The leader decides who works on what:\n\n1. **Web Researcher** finds recent sources\n2. **Finance Analyst** reads the numbers\n3. The leader writes the final answer\n\n| Mode | What the leader does |\n|---|---|\n| `coordinate` | Delegates and combines answers |\n| `route` | Sends the task to one member |\n\n```python\nteam = Team(members=[researcher, analyst], mode=TeamMode.coordinate)\n```\n\n> Tip: give each member a clear `role`, so the leader delegates well."}
+

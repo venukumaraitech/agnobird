@@ -10,10 +10,13 @@ import { join } from 'node:path'
 import {
   type AppInfo,
   createProjectRequestSchema,
+  envSetSchema,
   type HostEvent,
   IPC,
   type ProjectSnapshot,
   type RecentProject,
+  runtimeRunSchema,
+  runtimeStartSchema,
   saveFlowRequestSchema,
 } from '@shared/host'
 import { PRODUCT } from '@shared/product'
@@ -28,7 +31,9 @@ import {
   shell,
 } from 'electron'
 import { z } from 'zod'
+import { readDotEnv, updateDotEnv } from './dotenv'
 import { createProject, readProject, saveFlow } from './projects'
+import { Runtime } from './runtime'
 
 const isMac = process.platform === 'darwin'
 const BG = '#0b0b0d'
@@ -38,6 +43,23 @@ nativeTheme.themeSource = 'dark'
 
 /** Project roots the user opened or created in this session: the only places we write to. */
 const trustedRoots = new Set<string>()
+
+function trusted(path: string): string {
+  if (!trustedRoots.has(path))
+    throw new Error('That folder is not a project opened in this session.')
+  return path
+}
+
+function broadcast(channel: string, payload: unknown): void {
+  for (const win of BrowserWindow.getAllWindows()) win.webContents.send(channel, payload)
+}
+
+/** The user's project running as AgentOS (one at a time). */
+const runtime = new Runtime({
+  status: (status) => broadcast(IPC.runtimeStatusEvent, status),
+  log: (line) => broadcast(IPC.runtimeLogEvent, line),
+  stream: (message) => broadcast(IPC.runtimeStreamEvent, message),
+})
 
 // ---------------------------------------------------------------------------- recent projects
 
@@ -151,6 +173,7 @@ function buildMenu(): void {
           ...shown('CmdOrCtrl+J'),
           click: () => send('menu:toggle-code'),
         },
+        { label: 'Show Chat', ...shown('CmdOrCtrl+L'), click: () => send('menu:toggle-chat') },
         {
           label: 'Command Palette…',
           ...shown('CmdOrCtrl+K'),
@@ -163,6 +186,14 @@ function buildMenu(): void {
         { type: 'separator' },
         { role: 'togglefullscreen' },
         ...(app.isPackaged ? [] : [{ role: 'toggleDevTools' as const }]),
+      ],
+    },
+    {
+      label: 'Run',
+      submenu: [
+        { label: 'Run / Stop Project', ...shown('CmdOrCtrl+R'), click: () => send('menu:run') },
+        { type: 'separator' },
+        { label: 'API Keys…', click: () => send('menu:api-keys') },
       ],
     },
     { role: 'windowMenu' },
@@ -233,6 +264,31 @@ function registerIpc(): void {
     return saveFlow(request.projectPath, request.slug, request.flow, request.layout, request.files)
   })
 
+  ipcMain.handle(IPC.runtimeStart, (_event, raw: unknown) => {
+    const request = runtimeStartSchema.parse(raw)
+    return runtime.start(trusted(request.projectPath), request.requiredEnv)
+  })
+  ipcMain.handle(IPC.runtimeStop, () => runtime.stop())
+  ipcMain.handle(IPC.runtimeStatus, () => runtime.getStatus())
+  ipcMain.handle(IPC.runtimeLogs, () => runtime.getLogs())
+  ipcMain.handle(IPC.runtimeGet, (_event, raw: unknown) =>
+    runtime.get(z.string().max(500).parse(raw)),
+  )
+  ipcMain.handle(IPC.runtimeRun, (_event, raw: unknown) => runtime.run(runtimeRunSchema.parse(raw)))
+  ipcMain.on(IPC.runtimeCancel, (_event, raw: unknown) => {
+    const id = z.string().max(100).safeParse(raw)
+    if (id.success) runtime.cancel(id.data)
+  })
+
+  ipcMain.handle(IPC.envNames, async (_event, raw: unknown) => {
+    const env = await readDotEnv(trusted(z.string().parse(raw)))
+    return Object.keys(env).filter((k) => env[k])
+  })
+  ipcMain.handle(IPC.envSet, (_event, raw: unknown) => {
+    const request = envSetSchema.parse(raw)
+    return updateDotEnv(trusted(request.projectPath), request.values)
+  })
+
   ipcMain.on(IPC.documentState, (event, raw: unknown) => {
     const parsed = z.object({ title: z.string().max(300), dirty: z.boolean() }).safeParse(raw)
     const win = BrowserWindow.fromWebContents(event.sender)
@@ -252,6 +308,8 @@ void app.whenReady().then(() => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
 })
+
+app.on('before-quit', () => runtime.kill())
 
 app.on('window-all-closed', () => {
   if (!isMac) app.quit()

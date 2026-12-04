@@ -3,8 +3,8 @@
 **The visual IDE for [Agno](https://docs.agno.com).** Design agents, teams and workflows on a
 canvas and get real, idiomatic Agno Python.
 
-> Status: **M1 (code generation)**. Design flows and get real, Ruff-formatted Agno Python live.
-> Running flows through AgentOS (M2) comes next. See [PLAN.md](PLAN.md) for the roadmap and
+> Status: **M2 (run and chat)**. Design flows, get real Agno Python live, and run them with one
+> click to chat with your agents, teams and workflows. See [PLAN.md](PLAN.md) for the roadmap and
 > [docs/DECISIONS.md](docs/DECISIONS.md) for why things are the way they are.
 
 ## What works today
@@ -21,6 +21,13 @@ canvas and get real, idiomatic Agno Python.
   to see its code; click code to select the component. Saving writes a runnable project:
   `app.py` (AgentOS), `pyproject.toml` with exactly the packages your components need, and
   `.env.example` with the API keys they read. Run it with `uv run --env-file .env app.py`.
+- **Run and chat.** Press Run (⌘R): Shepherd installs the project's dependencies with uv,
+  starts its AgentOS app on this computer and opens a chat that streams answers, tool calls,
+  team members at work and workflow steps. Saving restarts it with your changes. Server logs
+  are one click away.
+- **Bring your own key.** New agents use NVIDIA NIM by default. The first Run asks for the keys
+  your components need, links to where you get them, and keeps them in the project's
+  git-ignored `.env`, never in the flow or the generated code.
 - **Verified against real Agno.** Every template's generated project passes `ruff format
   --check` and `ruff check`, installs from its own `pyproject.toml`, and constructs with Agno.
 - **Projects are plain folders** (`shepherd.json` + `flows/*.flow.json`), easy to diff and commit.

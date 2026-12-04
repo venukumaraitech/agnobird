@@ -79,6 +79,83 @@ export const createProjectRequestSchema = z.object({
 })
 export type CreateProjectRequest = z.infer<typeof createProjectRequestSchema>
 
+// ---------------------------------------------------------------------------- runtime (M2)
+
+/** The user's project running as an AgentOS server on localhost (docs/DECISIONS.md, D10). */
+export type RuntimeState = 'stopped' | 'preparing' | 'starting' | 'running' | 'stopping' | 'error'
+
+export interface RuntimeStatus {
+  state: RuntimeState
+  projectPath?: string
+  port?: number
+  /** What is happening, or what went wrong, in plain words. */
+  message?: string
+  /** Environment variables the project needs that are not set (in .env or the shell). */
+  missingEnv?: string[]
+  /** uv (the Python package manager Shepherd runs projects with) was not found. */
+  needsUv?: boolean
+}
+
+export interface LogLine {
+  at: number
+  stream: 'out' | 'err' | 'shepherd'
+  text: string
+}
+
+const ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,127}$/
+
+export const runtimeStartSchema = z.object({
+  projectPath: z.string().min(1),
+  /** Env vars the generated code reads that must be set before starting. */
+  requiredEnv: z.array(z.string().regex(ENV_NAME)).max(100).default([]),
+})
+export type RuntimeStartRequest = z.input<typeof runtimeStartSchema>
+
+export const runtimeKinds = ['agents', 'teams', 'workflows'] as const
+export type RuntimeKind = (typeof runtimeKinds)[number]
+
+export const runtimeRunSchema = z.object({
+  kind: z.enum(runtimeKinds),
+  id: z.string().min(1).max(200),
+  message: z.string().min(1).max(200_000),
+  sessionId: z.string().max(200).optional(),
+})
+export type RuntimeRunRequest = z.infer<typeof runtimeRunSchema>
+
+/** One Server-Sent Event from an AgentOS run, or the end of the stream. */
+export type RunStreamMessage = { streamId: string } & (
+  | { type: 'event'; event: string; data: Record<string, unknown> }
+  | { type: 'end' }
+  | { type: 'error'; message: string }
+)
+
+export const envSetSchema = z.object({
+  projectPath: z.string().min(1),
+  values: z.record(z.string().regex(ENV_NAME), z.string().max(10_000)),
+})
+
+export interface RuntimeApi {
+  start(request: RuntimeStartRequest): Promise<RuntimeStatus>
+  stop(): Promise<void>
+  status(): Promise<RuntimeStatus>
+  logs(): Promise<LogLine[]>
+  /** GET a JSON resource from the running AgentOS (e.g. `/agents`). */
+  get(path: string): Promise<unknown>
+  /** Start a streaming run; events arrive through `onStream`. Returns the stream id. */
+  run(request: RuntimeRunRequest): Promise<string>
+  cancel(streamId: string): void
+  onStatus(listener: (status: RuntimeStatus) => void): () => void
+  onLog(listener: (line: LogLine) => void): () => void
+  onStream(listener: (message: RunStreamMessage) => void): () => void
+}
+
+export interface EnvApi {
+  /** Names of variables that have a value in the project's .env (values never leave main). */
+  names(projectPath: string): Promise<string[]>
+  /** Set variables in the project's .env (git-ignored). Empty values remove the line. */
+  set(projectPath: string, values: Record<string, string>): Promise<void>
+}
+
 export interface AppInfo {
   version: string
   platform: 'darwin' | 'win32' | 'linux' | 'web'
@@ -94,6 +171,9 @@ export type HostEvent =
   | 'menu:redo'
   | 'menu:select-all'
   | 'menu:toggle-code'
+  | 'menu:toggle-chat'
+  | 'menu:run'
+  | 'menu:api-keys'
   | 'menu:command-palette'
 
 export interface HostApi {
@@ -108,6 +188,8 @@ export interface HostApi {
   on(event: HostEvent, listener: () => void): () => void
   /** Keep the window title (and macOS "edited" dot) in sync with the document. */
   setDocumentState(state: { title: string; dirty: boolean }): void
+  runtime: RuntimeApi
+  env: EnvApi
 }
 
 /** IPC channel names: one place, so main and preload cannot drift apart. */
@@ -119,4 +201,16 @@ export const IPC = {
   recentProjects: 'shepherd:recent:list',
   documentState: 'shepherd:document:state',
   event: 'shepherd:event',
+  runtimeStart: 'shepherd:runtime:start',
+  runtimeStop: 'shepherd:runtime:stop',
+  runtimeStatus: 'shepherd:runtime:status',
+  runtimeLogs: 'shepherd:runtime:logs',
+  runtimeGet: 'shepherd:runtime:get',
+  runtimeRun: 'shepherd:runtime:run',
+  runtimeCancel: 'shepherd:runtime:cancel',
+  runtimeStatusEvent: 'shepherd:runtime:status-event',
+  runtimeLogEvent: 'shepherd:runtime:log-event',
+  runtimeStreamEvent: 'shepherd:runtime:stream-event',
+  envNames: 'shepherd:env:names',
+  envSet: 'shepherd:env:set',
 } as const

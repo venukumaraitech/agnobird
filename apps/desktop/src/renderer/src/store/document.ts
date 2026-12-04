@@ -5,7 +5,7 @@
  * validation and (later) copilot/MCP review work the same for every source (D6).
  */
 
-import type { ProjectSnapshot } from '@shared/host'
+import type { ProjectSnapshot, SaveResult } from '@shared/host'
 import { type BundledAgnoVersion, loadCatalog } from '@shepherd/catalog'
 import {
   type Catalog,
@@ -67,7 +67,8 @@ interface DocStore {
   select(ids: string[]): void
   openSnapshot(snapshot: ProjectSnapshot): void
   createProject(name: string, initial: DocumentState): Promise<void>
-  save(): Promise<void>
+  /** Save the flow and its generated Python. Resolves to null if nothing was saved. */
+  save(options?: { quiet?: boolean }): Promise<SaveResult | null>
   closeProject(): void
 }
 
@@ -76,6 +77,9 @@ const blank = (): DocumentState => ({ flow: emptyFlow('Main'), layout: emptyLayo
 function diagnose(catalog: Catalog | null, doc: DocumentState): Diagnostic[] {
   return catalog ? validateFlow(doc.flow, catalog) : []
 }
+
+/** Called after every successful save (the runtime restarts when Python files changed). */
+export const saveListeners = new Set<(result: SaveResult) => void>()
 
 export const useDoc = create<DocStore>((set, get) => ({
   catalog: null,
@@ -207,9 +211,9 @@ export const useDoc = create<DocStore>((set, get) => ({
     if (snapshot) get().openSnapshot(snapshot)
   },
 
-  async save() {
+  async save(options) {
     const { project, doc, revision, catalog } = get()
-    if (!project) return
+    if (!project) return null
     try {
       const files = catalog
         ? generate(doc.flow, catalog, project).files.map(({ path, content, owner }) => ({
@@ -231,15 +235,18 @@ export const useDoc = create<DocStore>((set, get) => ({
           `Saved, but ${result.skipped.length} file${result.skipped.length > 1 ? 's were' : ' was'} not updated`,
           result.skipped.map((s) => `${s.path}: ${s.reason}`).join('\n'),
         )
-      } else {
+      } else if (!options?.quiet) {
         toast.quiet(
           result.written.length
             ? `Saved · ${result.written.length} Python file${result.written.length > 1 ? 's' : ''} updated`
             : 'Saved',
         )
       }
+      for (const listener of saveListeners) listener(result)
+      return result
     } catch (e) {
       toast.error('Save failed', (e as Error).message)
+      return null
     }
   },
 

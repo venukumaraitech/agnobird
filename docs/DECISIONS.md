@@ -323,7 +323,7 @@ to `ruff format`, and the golden projects are checked with `ruff format --check`
 - A file at a Shepherd-owned path **without** the marker was written by a person: it is
   never overwritten, and the save reports it.
 - User-owned files (`custom/`, package `__init__.py`, README) are created once, then never
-  touched. `.env` is never written.
+  touched. `.env` is written only by the API keys dialog (D20), never by saving.
 - `pyproject.toml` is fully generated from the components in use. Extra dependencies will be
   declared in `shepherd.json` (planned), not by editing the file.
 
@@ -338,6 +338,31 @@ people edit their own code in `custom/` (M7).
 
 ---
 
+## D20. Run and chat: a runtime in the main process, bring your own key — Accepted (M2)
+
+- **Run** (⌘R) saves quietly (writing the generated project if it is new), checks keys, runs
+  `uv sync`, then `uv run --no-sync uvicorn app:app` on a free `127.0.0.1` port, and polls
+  `/health`. States: stopped, preparing, starting, running, stopping, error, each shown in plain
+  words with the server logs one click away. One project runs at a time; quitting, closing the
+  project or opening another stops it (the whole process group).
+- **Restart on save**: a save that changed Python files restarts the server, so the chat
+  always talks to what the canvas shows. Unsaved changes are flagged in the chat.
+- **Chat** goes through main (the sandboxed UI never touches the network): `GET /agents|teams|
+  workflows` lists what can be chatted with, and `POST …/runs` streams Server-Sent Events back
+  over IPC. A pure reducer turns events into a message: streamed text, reasoning, and activity
+  (tool calls, team members, workflow steps labeled with the agent running them). It is tested
+  on streams recorded from real AgentOS. Conversations keep their AgentOS `session_id`.
+- **Bring your own key.** Codegen reports, per component, the one key it cannot work without
+  (`keys`: the first `*_API_KEY`/`*_TOKEN`-like variable of its catalog `env`); other `env`
+  names are optional settings and never block a run. Missing keys open the API keys dialog,
+  which says where to get each key and writes them to the project's `.env` (git-ignored, mode
+  0600). Key values never leave main: the UI only learns which names are set.
+- uv is found on `PATH` and the usual install locations (`SHEPHERD_UV` overrides). Bundling it
+  (D11) happens when the app is packaged (M8); the lookup is the seam for that.
+- The browser build (`pnpm web`) cannot run Python, and says so.
+
+---
+
 ## Owner decisions
 
 - **P1. Name — Accepted: Shepherd** ("the visual IDE for Agno"). A shepherd guides a flock:
@@ -349,3 +374,6 @@ people edit their own code in `custom/` (M7).
   header: users own their output outright.
 - **P3. Telemetry — Accepted: none.** Local-first. No data leaves the machine except calls to
   model and tool APIs the user configures. No analytics SDKs as dependencies.
+- **P4. Default model — Accepted: NVIDIA NIM** (`agno.models.nvidia.Nvidia`,
+  `meta/llama-3.3-70b-instruct`). New agents and teams, and every template, use it. Keys are
+  bring-your-own: Shepherd asks for `NVIDIA_API_KEY` on the first Run (D20).
