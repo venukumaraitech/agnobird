@@ -13,9 +13,9 @@ type Variant = 'brand' | 'ink' | 'line' | 'quiet'
 
 const VARIANTS: Record<Variant, string> = {
   brand:
-    'bg-brand text-white shadow-[0_1px_2px_rgb(194_71_10/0.3),inset_0_1px_0_rgb(255_255_255/0.18)] hover:bg-brand-strong',
-  ink: 'bg-ink text-white shadow-xs hover:bg-[#292524]',
-  line: 'bg-surface border-line-strong shadow-xs hover:border-[rgb(28_25_23/0.28)]',
+    'bg-brand text-white shadow-[0_8px_24px_-8px_rgb(232_89_12/0.6),inset_0_1px_0_rgb(255_255_255/0.22)] hover:bg-brand-strong',
+  ink: 'bg-ink text-white shadow-[0_8px_24px_-10px_rgb(28_25_23/0.6),inset_0_1px_0_rgb(255_255_255/0.12)] hover:bg-[#292524]',
+  line: 'bg-surface/80 border-line-strong shadow-xs backdrop-blur hover:border-[rgb(28_25_23/0.28)] hover:bg-surface',
   quiet: 'text-fg-muted hover:bg-ink/5 hover:text-fg',
 }
 
@@ -29,7 +29,9 @@ export function Button({
     <a
       className={cx(
         'inline-flex items-center gap-2 whitespace-nowrap border border-transparent font-medium no-underline transition active:translate-y-px',
-        size === 'lg' ? 'h-12 rounded-xl px-5 text-[15px]' : 'h-9.5 rounded-[10px] px-4 text-sm',
+        size === 'lg'
+          ? 'h-13 rounded-full px-6.5 text-[15.5px]'
+          : 'h-10 rounded-full px-4.5 text-sm',
         VARIANTS[variant],
         className,
       )}
@@ -38,25 +40,55 @@ export function Button({
   )
 }
 
-/** Section heading: a small colored label, a title and an optional lede. */
-export function SectionHead({
-  tag,
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
+
+/**
+ * A chapter heading in the page's story: a numbered label on a hairline, a serif title (wrap a
+ * word in <em> for the ember italic) and an optional lede.
+ */
+export function Chapter({
+  n,
+  label,
   title,
   children,
   center,
+  className,
 }: {
-  tag: string
+  /** Chapter number from 1; leave out for a plain section label. */
+  n?: number
+  label: string
   title: ReactNode
   children?: ReactNode
   center?: boolean
+  className?: string
 }) {
   return (
-    <header className={cx('mb-14 max-w-180', center && 'mx-auto text-center')}>
-      <p className="mb-3 text-sm font-semibold text-brand">{tag}</p>
-      <h2 className="text-[clamp(32px,4.4vw,46px)] font-semibold leading-[1.08] tracking-[-0.035em]">
+    <header className={cx('max-w-190', center && 'mx-auto text-center', className)}>
+      <p
+        className={cx(
+          'flex items-center gap-3 text-[12.5px] font-medium tracking-[0.16em] text-fg-subtle uppercase',
+          center && 'justify-center',
+        )}
+      >
+        {n !== undefined && (
+          <span className="whitespace-nowrap text-brand">Chapter {ROMAN[n - 1]}</span>
+        )}
+        {n !== undefined && <span className="h-px w-8 flex-none bg-line-strong" />}
+        {label}
+      </p>
+      <h2 className="mt-5 font-display text-[clamp(40px,5.6vw,72px)] leading-[0.98] tracking-[-0.02em] text-balance [&_em]:text-brand [&_em]:italic">
         {title}
       </h2>
-      {children && <p className="mt-4.5 text-[17px] text-fg-muted">{children}</p>}
+      {children && (
+        <p
+          className={cx(
+            'mt-6 text-[18px] leading-[1.6] text-fg-muted',
+            center && 'mx-auto max-w-160',
+          )}
+        >
+          {children}
+        </p>
+      )}
     </header>
   )
 }
@@ -70,7 +102,7 @@ export function Code({ children }: { children: ReactNode }) {
 }
 
 export function Wrap({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('mx-auto w-[min(1180px,100%-48px)]', className)}>{children}</div>
+  return <div className={cx('mx-auto w-[min(1200px,100%-48px)]', className)}>{children}</div>
 }
 
 export function Shot({

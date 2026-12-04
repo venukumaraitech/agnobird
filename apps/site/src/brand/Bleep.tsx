@@ -1,97 +1,247 @@
 /**
- * A Bleep: one of Shep's flock. Each sheep is an agent, with a screen for a face and an antenna
- * in its kind's color. Original artwork, drawn in SVG and animated with motion.
+ * A Bleep: one of Shep's flock. Each sheep is an agent, with a screen for eyes, an antenna and a
+ * bell in its kind's color. Original artwork, drawn in SVG and animated with motion.
+ *
+ * Moods: `idle` (blinks, breathes), `working` (eyes scan, antenna pulses fast) and `done` (happy
+ * eyes). `hop` adds a little bounce.
  */
 import { motion, useReducedMotion } from 'motion/react'
+import { useId } from 'react'
 
-const WOOL = '#fffdf8'
-const WOOL_LINE = 'rgb(28 25 23 / 0.16)'
-const INK = '#1c1917'
+const OUT = '#2a211c'
+const WOOL = '#fffdf9'
+const WOOL_SHADE = '#efe6dc'
+const WOOL_CURL = '#e2d6c8'
+const FACE = '#3a322d'
+const FACE_LIGHT = '#544a44'
+const SCREEN = '#15110f'
+const LEG = '#3a322d'
 
-/** Wool as overlapping puffs; drawn twice so only the outer edge gets a line. */
-const PUFFS: Array<[number, number, number]> = [
-  [22, 48, 12],
-  [30, 34, 14],
-  [50, 27, 16],
-  [70, 34, 14],
-  [78, 48, 12],
-  [32, 60, 13],
-  [50, 63, 13],
-  [68, 60, 13],
-  [50, 46, 22],
+/** The fleece: a big centre puff ringed by smaller ones. */
+const FLEECE: Array<[number, number, number]> = [
+  [46, 96, 21],
+  [52, 70, 21],
+  [70, 54, 21],
+  [92, 48, 22],
+  [114, 54, 21],
+  [132, 70, 21],
+  [138, 96, 21],
+  [128, 118, 21],
+  [106, 128, 21],
+  [78, 128, 21],
+  [54, 118, 21],
+  [92, 92, 46],
+]
+const TUFT: Array<[number, number, number]> = [
+  [78, 70, 11],
+  [92, 64, 12],
+  [106, 70, 11],
 ]
 
+export type Mood = 'idle' | 'working' | 'done'
+
 export function Bleep({
-  size = 96,
+  size = 120,
   color = '#e8590c',
-  hop = true,
+  mood = 'idle',
+  hop = false,
   delay = 0,
   className,
+  label,
 }: {
   size?: number
-  /** Eyes and antenna: the kind's color. */
+  /** Eyes, antenna and bell: the kind's color. */
   color?: string
+  mood?: Mood
   hop?: boolean
   delay?: number
   className?: string
+  /** Accessible name; decorative when left out. */
+  label?: string
 }) {
-  const still = (useReducedMotion() ?? false) || !hop
-  const forever = { repeat: Number.POSITIVE_INFINITY, delay }
+  const still = useReducedMotion() ?? false
+  const clip = useId()
+  const forever = (duration: number, extra: object = {}) =>
+    still
+      ? { duration: 0 }
+      : { duration, delay, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' as const, ...extra }
+  const anim = <T,>(v: T) => (still ? undefined : v)
+  const working = mood === 'working'
 
   return (
     <motion.svg
-      viewBox="0 0 100 92"
+      viewBox="0 0 184 170"
       width={size}
-      height={(size * 92) / 100}
+      height={(size * 170) / 184}
       className={className}
-      role="img"
-      aria-label="A Bleep, one of Shep's agents"
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      strokeLinejoin="round"
+      strokeLinecap="round"
       style={{ overflow: 'visible' }}
-      animate={still ? undefined : { y: [0, -10, 0, 0], scaleY: [1, 1.04, 0.94, 1] }}
-      transition={
-        still
-          ? undefined
-          : { duration: 1.2, times: [0, 0.35, 0.6, 1], ease: 'easeInOut', ...forever }
-      }
+      animate={anim(hop ? { y: [0, -10, 0, 0] } : { y: 0 })}
+      transition={hop ? forever(0.9, { times: [0, 0.3, 0.6, 1] }) : { duration: 0.3 }}
     >
-      <ellipse cx="50" cy="88" rx="26" ry="3.5" fill={INK} opacity="0.08" />
+      <defs>
+        <clipPath id={clip}>
+          {FLEECE.map(([x, y, r]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
+          ))}
+        </clipPath>
+        <linearGradient id={`${clip}g`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.45" stopColor={WOOL} stopOpacity="0" />
+          <stop offset="1" stopColor={WOOL_SHADE} />
+        </linearGradient>
+      </defs>
+      <ellipse cx="92" cy="160" rx="62" ry="7" fill={OUT} opacity="0.12" />
+
       {/* Legs */}
-      {[36, 45, 55, 64].map((x) => (
-        <rect key={x} x={x - 2.5} y="68" width="5" height="14" rx="2.5" fill={INK} />
+      {[62, 82, 102, 122].map((x, i) => (
+        <g key={x} opacity={i === 1 || i === 2 ? 1 : 0.9}>
+          <path d={`M${x} 130v22`} stroke={OUT} strokeWidth="14" />
+          <path d={`M${x} 130v22`} stroke={i === 0 || i === 3 ? '#2f2824' : LEG} strokeWidth="9" />
+          <path d={`M${x - 6} 153h12`} stroke={OUT} strokeWidth="5" />
+        </g>
       ))}
-      {/* Ears, behind the wool */}
-      <ellipse cx="17" cy="38" rx="9" ry="4.5" fill="#57534e" transform="rotate(-28 17 38)" />
-      <ellipse cx="83" cy="38" rx="9" ry="4.5" fill="#57534e" transform="rotate(28 83 38)" />
-      {/* Wool */}
-      <g fill={WOOL_LINE}>
-        {PUFFS.map(([x, y, r]) => (
-          <circle key={`o${x}${y}`} cx={x} cy={y} r={r + 1.75} />
-        ))}
-      </g>
-      <g fill={WOOL}>
-        {PUFFS.map(([x, y, r]) => (
-          <circle key={`i${x}${y}`} cx={x} cy={y} r={r} />
-        ))}
-      </g>
-      {/* Antenna */}
-      <path d="M50 11V4" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
-      <motion.circle
-        cx="50"
-        cy="3.5"
-        r="3.5"
-        fill={color}
-        animate={still ? undefined : { opacity: [1, 0.35, 1] }}
-        transition={still ? undefined : { duration: 1.6, ...forever }}
-      />
-      {/* Face screen */}
-      <rect x="32" y="34" width="36" height="25" rx="9" fill={INK} />
+
+      {/* Fleece breathes */}
       <motion.g
-        style={{ originY: '46.5px' }}
-        animate={still ? undefined : { scaleY: [1, 1, 0.15, 1] }}
-        transition={still ? undefined : { duration: 3.4, times: [0, 0.9, 0.94, 1], ...forever }}
+        style={{ originX: 0.5, originY: 1 }}
+        animate={anim({ scale: [1, 1.025, 1] })}
+        transition={forever(3)}
       >
-        <rect x="40.5" y="42" width="6" height="9" rx="3" fill={color} />
-        <rect x="53.5" y="42" width="6" height="9" rx="3" fill={color} />
+        <g>
+          {FLEECE.map(([x, y, r]) => (
+            <circle
+              key={`o${x}-${y}`}
+              cx={x}
+              cy={y}
+              r={r}
+              fill={OUT}
+              stroke={OUT}
+              strokeWidth="7"
+            />
+          ))}
+          {FLEECE.map(([x, y, r]) => (
+            <circle key={`f${x}-${y}`} cx={x} cy={y} r={r} fill={WOOL} />
+          ))}
+        </g>
+        <g clipPath={`url(#${clip})`}>
+          <rect x="20" y="26" width="144" height="126" fill={`url(#${clip}g)`} />
+          <path
+            d="M44 84c4-6 10-6 14 0M118 46c4-6 10-6 14 0M138 84c4-6 10-6 14 0M60 122c4-6 10-6 14 0M116 124c4-6 10-6 14 0"
+            stroke={WOOL_CURL}
+            strokeWidth="3"
+            fill="none"
+          />
+          <path d="M58 60c8-8 18-12 28-12" stroke="#fff" strokeWidth="6" fill="none" />
+        </g>
+      </motion.g>
+
+      {/* Ears */}
+      <motion.g
+        style={{ originX: 1, originY: 0.4 }}
+        animate={anim({ rotate: [0, 0, -16, 0, 0] })}
+        transition={forever(3.6, { times: [0, 0.6, 0.66, 0.74, 1] })}
+      >
+        <path
+          d="M68 96c-12-4-26 0-32 10 10 6 24 6 34-2Z"
+          fill={FACE}
+          stroke={OUT}
+          strokeWidth="3.5"
+        />
+        <path d="M62 100c-7-1-14 1-18 5 6 2 12 2 18-1Z" fill="#f7a8b8" />
+      </motion.g>
+      <motion.g
+        style={{ originX: 0, originY: 0.4 }}
+        animate={anim({ rotate: [0, 0, 16, 0, 0] })}
+        transition={forever(3.6, { times: [0, 0.62, 0.68, 0.76, 1] })}
+      >
+        <path
+          d="M116 96c12-4 26 0 32 10-10 6-24 6-34-2Z"
+          fill={FACE}
+          stroke={OUT}
+          strokeWidth="3.5"
+        />
+        <path d="M122 100c7-1 14 1 18 5-6 2-12 2-18-1Z" fill="#f7a8b8" />
+      </motion.g>
+
+      {/* Face */}
+      <path
+        d="M92 70c18 0 28 14 28 32 0 20-12 34-28 34s-28-14-28-34c0-18 10-32 28-32Z"
+        fill={FACE}
+        stroke={OUT}
+        strokeWidth="3.5"
+      />
+      <path d="M74 92c2-8 8-14 16-15" stroke={FACE_LIGHT} strokeWidth="4" fill="none" />
+
+      {/* Screen with eyes in the kind's color */}
+      <rect
+        x="70"
+        y="92"
+        width="44"
+        height="24"
+        rx="12"
+        fill={SCREEN}
+        stroke={color}
+        strokeOpacity="0.45"
+        strokeWidth="1.5"
+      />
+      <rect x="73" y="94" width="38" height="8" rx="4" fill="#fff" opacity="0.06" />
+      {mood === 'done' ? (
+        <g stroke={color} strokeWidth="4" fill="none">
+          <path d="M79 108c2-6 8-6 10 0M95 108c2-6 8-6 10 0" />
+        </g>
+      ) : (
+        <motion.g
+          animate={working ? anim({ x: [-4, 4, -4] }) : anim({ scaleY: [1, 1, 0.1, 1, 1], x: 0 })}
+          style={{ originY: 0.5 }}
+          transition={working ? forever(1.2) : forever(4.4, { times: [0, 0.88, 0.91, 0.94, 1] })}
+        >
+          <circle cx="84" cy="104" r="7" fill={color} opacity="0.3" />
+          <circle cx="100" cy="104" r="7" fill={color} opacity="0.3" />
+          <rect x="80.5" y="98" width="7" height="12" rx="3.5" fill={color} />
+          <rect x="96.5" y="98" width="7" height="12" rx="3.5" fill={color} />
+          <rect x="82" y="100" width="2.5" height="4" rx="1.25" fill="#fff" opacity="0.8" />
+          <rect x="98" y="100" width="2.5" height="4" rx="1.25" fill="#fff" opacity="0.8" />
+        </motion.g>
+      )}
+      {/* Smile and cheeks */}
+      <path d="M86 124c3 3 9 3 12 0" stroke="#d9cec6" strokeWidth="2.5" fill="none" />
+      <ellipse cx="74" cy="121" rx="4.5" ry="2.5" fill="#f7a8b8" opacity="0.45" />
+      <ellipse cx="110" cy="121" rx="4.5" ry="2.5" fill="#f7a8b8" opacity="0.45" />
+
+      {/* Tuft on top of the head */}
+      {TUFT.map(([x, y, r]) => (
+        <circle key={`to${x}`} cx={x} cy={y} r={r} fill={OUT} stroke={OUT} strokeWidth="7" />
+      ))}
+      {TUFT.map(([x, y, r]) => (
+        <circle key={`tf${x}`} cx={x} cy={y} r={r} fill={WOOL} />
+      ))}
+
+      {/* Antenna */}
+      <path d="M92 54c0-8 4-14 10-18" stroke={OUT} strokeWidth="3.5" fill="none" />
+      <motion.circle
+        cx="104"
+        cy="34"
+        r="12"
+        fill={color}
+        animate={anim({ opacity: working ? [0.15, 0.5, 0.15] : [0.1, 0.3, 0.1] })}
+        transition={forever(working ? 0.7 : 2.4)}
+      />
+      <circle cx="104" cy="34" r="6.5" fill={color} stroke={OUT} strokeWidth="3" />
+      <circle cx="102" cy="32" r="2" fill="#fff" opacity="0.8" />
+
+      {/* Bell */}
+      <path d="M80 134c8 4 16 4 24 0" stroke={OUT} strokeWidth="3.5" fill="none" />
+      <motion.g
+        style={{ originX: 0.5, originY: 0 }}
+        animate={anim({ rotate: [0, 12, -12, 0] })}
+        transition={forever(2.2)}
+      >
+        <path d="M85 146c0-6 3-9 7-9s7 3 7 9Z" fill={color} stroke={OUT} strokeWidth="3" />
+        <circle cx="92" cy="147" r="2" fill={OUT} />
       </motion.g>
     </motion.svg>
   )

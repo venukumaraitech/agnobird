@@ -1,6 +1,7 @@
 import { Plus } from '@shepherd/icons'
 import type { ReactNode } from 'react'
-import { Code, Wrap } from '../ui'
+import { Reveal } from '../brand/motion'
+import { Chapter, Code, Wrap } from '../ui'
 
 const QUESTIONS: Array<[string, ReactNode]> = [
   [
@@ -34,25 +35,31 @@ const QUESTIONS: Array<[string, ReactNode]> = [
 
 export function Faq() {
   return (
-    <section id="faq" className="pt-6 pb-24">
-      <Wrap className="grid grid-cols-[4fr_8fr] gap-16 max-md:grid-cols-1 max-md:gap-8">
-        <header>
-          <p className="mb-3 text-sm font-semibold text-brand">Questions</p>
-          <h2 className="text-[clamp(32px,4.4vw,46px)] font-semibold leading-[1.08] tracking-[-0.035em]">
-            Good to know.
-          </h2>
-        </header>
-        <div className="border-t border-line-strong">
+    <section id="faq" className="pb-36 max-md:pb-24">
+      <Wrap className="grid grid-cols-[5fr_7fr] gap-16 max-lg:grid-cols-1 max-lg:gap-10">
+        <Reveal>
+          <Chapter
+            label="Questions"
+            title={
+              <>
+                Good to <em>know.</em>
+              </>
+            }
+          />
+        </Reveal>
+        <Reveal delay={0.05} className="border-t border-line-strong">
           {QUESTIONS.map(([q, a]) => (
             <details key={q} className="group border-b border-line-strong">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
                 {q}
-                <Plus size={18} className="text-fg-subtle transition group-open:rotate-45" />
+                <span className="grid size-8 flex-none place-items-center rounded-full border border-line-strong transition group-open:rotate-45 group-open:border-brand group-open:bg-brand group-open:text-white">
+                  <Plus size={16} />
+                </span>
               </summary>
-              <p className="max-w-160 pb-5.5 text-fg-muted">{a}</p>
+              <p className="max-w-160 pb-6 text-[16px] leading-[1.65] text-fg-muted">{a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </Wrap>
     </section>
   )

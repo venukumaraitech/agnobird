@@ -292,7 +292,7 @@ injected as environment variables at run time, never written to flow files.
 
 ---
 
-## D16. Visual identity — Accepted (revised twice)
+## D16. Visual identity — Accepted (revised three times)
 
 Shepherd has **its own look**, light only. It does not copy agno.com or any other product.
 
@@ -305,6 +305,13 @@ Shepherd has **its own look**, light only. It does not copy agno.com or any othe
   app and the website: 24px grid, round caps and joins, 1.75 stroke. Each icon uses the plainest
   picture of its idea (robot head for an agent, people for a team, chip for a model, wrench for a
   tool, open book for knowledge, shield for a guardrail) so it reads at 14px. No third-party icon set.
+- **Mascots and logo**: Shep, a sheepdog in a navy bandana, and the Bleeps, agent-sheep with a
+  screen for eyes in their kind's color. Shepherd's logo *is* Shep's head: both are drawn from
+  the same parts in `packages/icons/src/shep.tsx`, so they can never drift apart. The favicon and
+  the desktop app icon are rendered from that component by `apps/site/scripts/logo.mjs`.
+- **Website**: tells Shepherd's story in chapters (a scattered flock, rounded up on the canvas,
+  turned into code, out on a run, brought home), with Instrument Serif headlines (OFL) over
+  Geist, scroll-driven scenes and a fallback still frame for reduced motion.
 - **Light only**: no dark theme. One well-made theme beats two half-made ones.
 
 Shepherd uses Agno's name only to say what it builds on, never Agno's logo, wordmark or

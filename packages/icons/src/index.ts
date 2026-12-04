@@ -1,3 +1,5 @@
 export { Dot, type Icon, type IconProps, icon } from './icon'
 export * from './kinds'
+export * from './logo'
+export * from './shep'
 export * from './ui'
