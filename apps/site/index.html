@@ -237,10 +237,9 @@ investment_research_team = <span class="t">Team</span>(
             <h3>macOS</h3>
             <p class="fine">Apple silicon or Intel</p>
             <div class="dl-btns">
-              <a class="btn btn-ink" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-mac-arm64.dmg">Apple silicon</a>
-              <a class="btn btn-line" href="https://github.com/venukumaraitech/agnobird/releases/latest/download/Shepherd-mac-x64.dmg">Intel</a>
+              <a class="btn btn-line" href="https://github.com/venukumaraitech/agnobird/releases">See releases</a>
             </div>
-            <p class="hint">Not signed yet. The first time, right-click the app and choose Open.</p>
+            <p class="hint">The macOS build is coming in a later release. Until then, you can build it from source with <code>pnpm --filter @shepherd/desktop dist</code>.</p>
           </article>
           <article class="dl" data-os="win">
             <h3>Windows</h3>
@@ -320,7 +319,7 @@ investment_research_team = <span class="t">Team</span>(
       const ua = navigator.userAgent
       const base = 'https://github.com/venukumaraitech/agnobird/releases/latest/download/'
       const pick = /Mac/.test(ua)
-        ? ['Shepherd-mac-arm64.dmg', 'Download for macOS', 'Apple silicon. Intel, Windows and Linux builds are below.', 'mac']
+        ? null // no macOS build published yet: keep the generic button
         : /Win/.test(ua)
           ? ['Shepherd-win-x64.exe', 'Download for Windows', 'Windows x64. macOS and Linux builds are below.', 'win']
           : /Linux/.test(ua) && !/Android/.test(ua)
