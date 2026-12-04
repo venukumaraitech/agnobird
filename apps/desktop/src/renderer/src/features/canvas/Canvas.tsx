@@ -11,18 +11,19 @@ import {
   BackgroundVariant,
   type Connection,
   type EdgeChangeset,
+  type FitViewOptions,
   type IsValidConnection,
   MiniMap,
   NodeChangeset,
   ReactFlow,
   ReactFlowProvider,
+  useNodesInitialized,
   useReactFlow,
 } from '@xyflow/react'
 import { Maximize2, Minus, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { IconButton } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
-import { kindColor } from '@/lib/kinds'
 import { useDoc } from '@/store/document'
 import { canvasBridge } from './bridge'
 import { ComponentNode } from './ComponentNode'
@@ -32,6 +33,17 @@ import { placeComponent } from './placement'
 import { RefEdge } from './RefEdge'
 
 const nodeTypes = { component: ComponentNode }
+
+/** Fit the flow into the part of the canvas a floating panel does not cover. */
+function fitOptions(duration: number): FitViewOptions {
+  const right = canvasBridge.inset
+  return {
+    duration,
+    maxZoom: 1,
+    // Pixels: xyflow reads a bare number as px, not a fraction.
+    padding: { top: 56, bottom: 72, left: 48, right: right + 48 },
+  }
+}
 const edgeTypes = { ref: RefEdge }
 
 function ZoomControls() {
@@ -49,11 +61,7 @@ function ZoomControls() {
         </IconButton>
       </Tooltip>
       <Tooltip content="Fit to screen" shortcut="shift+1" side="top">
-        <IconButton
-          size="sm"
-          onClick={() => fitView({ duration: 240, padding: 0.2 })}
-          aria-label="Fit to screen"
-        >
+        <IconButton size="sm" onClick={() => fitView(fitOptions(240))} aria-label="Fit to screen">
           <Maximize2 size={13} />
         </IconButton>
       </Tooltip>
@@ -86,30 +94,52 @@ function CanvasInner() {
           const el = document.querySelector('.react-flow') as HTMLElement | null
           const r = el?.getBoundingClientRect()
           return r
-            ? flow.screenToFlowPosition({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+            ? flow.screenToFlowPosition({
+                x: r.left + (r.width - canvasBridge.inset) / 2,
+                y: r.top + r.height / 2,
+              })
             : { x: 0, y: 0 }
         },
-        () => void flow.fitView({ duration: 240, padding: 0.2, maxZoom: 1 }),
+        () => void flow.fitView(fitOptions(240)),
         (p) => {
           const el = document.querySelector('.react-flow') as HTMLElement | null
           const r = el?.getBoundingClientRect()
           if (!r) return
           const tl = flow.screenToFlowPosition({ x: r.left + 24, y: r.top + 24 })
-          const br = flow.screenToFlowPosition({ x: r.right - 24, y: r.bottom - 24 })
+          const br = flow.screenToFlowPosition({
+            x: r.right - canvasBridge.inset - 24,
+            y: r.bottom - 24,
+          })
           const inside = p.x >= tl.x && p.y >= tl.y && p.x + 288 <= br.x && p.y + 150 <= br.y
           if (!inside) {
             void flow.setCenter(p.x + 144, p.y + 75, { zoom: flow.getZoom(), duration: 280 })
           }
         },
+        () => {
+          const el = document.querySelector('.react-flow') as HTMLElement | null
+          const r = el?.getBoundingClientRect()
+          const all = flow.getNodes()
+          if (!r || !all.length) return
+          const b = flow.getNodesBounds(all)
+          const tl = flow.screenToFlowPosition({ x: r.left + 24, y: r.top + 24 })
+          const br = flow.screenToFlowPosition({
+            x: r.right - canvasBridge.inset - 24,
+            y: r.bottom - 24,
+          })
+          const hidden = b.x < tl.x || b.y < tl.y || b.x + b.width > br.x || b.y + b.height > br.y
+          if (hidden) void flow.fitView(fitOptions(280))
+        },
       ),
     [flow],
   )
 
+  // Fit once nodes have their real sizes: fitting earlier frames node origins, not their boxes.
+  const measured = useNodesInitialized()
   useEffect(() => {
-    if (fitRequest === 0) return
-    const t = setTimeout(() => flow.fitView({ padding: 0.2, duration: 0, maxZoom: 1 }), 30)
+    if (fitRequest === 0 || !measured) return
+    const t = setTimeout(() => flow.fitView(fitOptions(0)), 30)
     return () => clearTimeout(t)
-  }, [fitRequest, flow])
+  }, [fitRequest, measured, flow])
 
   const onNodesChange = useCallback((changes: NodeChangeset<ComponentNodeType>) => {
     // Selection and removal are owned by the document store; positions are local until drop.
@@ -265,7 +295,7 @@ function CanvasInner() {
         snapGrid={[10, 10]}
         proOptions={{ hideAttribution: true }}
         fitView
-        fitViewOptions={{ padding: 0.2, maxZoom: 1 }}
+        fitViewOptions={fitOptions(0)}
         forceColorMode="dark"
       >
         <Background
@@ -278,10 +308,11 @@ function CanvasInner() {
           position="bottom-right"
           pannable
           zoomable
-          nodeColor={(n) => kindColor((n.data as ComponentNodeType['data']).entry?.kind)}
+          nodeColor={(n) => (n.selected ? 'var(--color-brand)' : '#3f3f46')}
           nodeStrokeWidth={0}
           nodeBorderRadius={6}
-          maskColor="oklch(0.145 0.004 286 / 0.7)"
+          maskColor="rgb(17 17 19 / 0.72)"
+          className="minimap"
           style={{ width: 168, height: 108 }}
         />
         <ZoomControls />

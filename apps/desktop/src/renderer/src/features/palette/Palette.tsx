@@ -10,13 +10,16 @@ import {
   searchCatalog,
 } from '@shepherd/catalog'
 import type { CatalogComponent, ComponentKind } from '@shepherd/core'
-import { ChevronRight, Search, X } from 'lucide-react'
+import { ChevronRight, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { IconButton } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/cn'
 import { KindIcon, KindTile, kindColor } from '@/lib/kinds'
 import { useDoc } from '@/store/document'
+import { useUi } from '@/store/ui'
 import { canvasBridge } from '../canvas/bridge'
 import { setDragPayload } from '../canvas/dnd'
 import { placeComponent } from '../canvas/placement'
@@ -31,7 +34,13 @@ function place(entry: CatalogComponent) {
   placeComponent(entry.type, { position: canvasBridge.center(), ...(targetId ? { targetId } : {}) })
 }
 
-export function Palette() {
+export const PALETTE_WIDTH = { full: 264, rail: 56 }
+
+export function Palette({ collapsed = false }: { collapsed?: boolean }) {
+  return collapsed ? <PaletteRail /> : <PaletteFull />
+}
+
+function PaletteFull() {
   const catalog = useDoc((s) => s.catalog)
   const [query, setQuery] = useState('')
   const results = useMemo(
@@ -43,8 +52,8 @@ export function Palette() {
 
   return (
     <aside className="flex h-full w-[264px] shrink-0 flex-col border-r border-line bg-surface">
-      <div className="px-3 pt-3 pb-2">
-        <div className="relative">
+      <div className="flex items-center gap-1 px-3 pt-3 pb-2">
+        <div className="relative min-w-0 flex-1">
           <Search
             size={13}
             className="pointer-events-none absolute top-2.5 left-2.5 text-fg-faint"
@@ -66,6 +75,16 @@ export function Palette() {
             </button>
           )}
         </div>
+        <Tooltip content="Collapse components" shortcut="mod+b">
+          <IconButton
+            size="sm"
+            aria-label="Collapse components"
+            onClick={() => useUi.getState().setPaletteCollapsed(true)}
+            className="-mr-1"
+          >
+            <PanelLeftClose size={15} />
+          </IconButton>
+        </Tooltip>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
@@ -166,13 +185,25 @@ function KindSection({
   )
 }
 
-function PaletteItem({ entry, showKind }: { entry: CatalogComponent; showKind?: boolean }) {
+function PaletteItem({
+  entry,
+  showKind,
+  onDone,
+}: {
+  entry: CatalogComponent
+  showKind?: boolean
+  onDone?: () => void
+}) {
   return (
     <button
       type="button"
       draggable
       onDragStart={(e) => setDragPayload(e, entry.type)}
-      onClick={() => place(entry)}
+      onDragEnd={onDone}
+      onClick={() => {
+        place(entry)
+        onDone?.()
+      }}
       title={entry.description ?? entry.type}
       className="group flex h-8 w-full cursor-grab items-center gap-2.5 rounded-[7px] px-2 text-left text-sm text-fg-muted transition-colors duration-100 hover:bg-hover hover:text-fg active:cursor-grabbing"
     >
@@ -180,5 +211,99 @@ function PaletteItem({ entry, showKind }: { entry: CatalogComponent; showKind?: 
       <span className="flex-1 truncate">{labelFor(entry)}</span>
       {showKind && <span className="text-[10.5px] text-fg-faint">{KINDS[entry.kind].label}</span>}
     </button>
+  )
+}
+
+/** The palette as a slim rail: the three building blocks, plus flyouts for everything else. */
+function PaletteRail() {
+  const catalog = useDoc((s) => s.catalog)
+  if (!catalog)
+    return <aside className="h-full w-[56px] shrink-0 border-r border-line bg-surface" />
+  return (
+    <aside className="flex h-full w-[56px] shrink-0 flex-col items-center gap-1 overflow-y-auto border-r border-line bg-surface py-2.5 no-scrollbar">
+      <Tooltip content="Expand components" shortcut="mod+b" side="right">
+        <IconButton
+          aria-label="Expand components"
+          onClick={() => useUi.getState().setPaletteCollapsed(false)}
+        >
+          <PanelLeftOpen size={16} />
+        </IconButton>
+      </Tooltip>
+      <Tooltip content="Search components" shortcut="mod+k" side="right">
+        <IconButton aria-label="Search components" onClick={() => useUi.getState().openCommands()}>
+          <Search size={15} />
+        </IconButton>
+      </Tooltip>
+      <span className="my-1.5 h-px w-7 bg-line" />
+      {HERO.map((kind) => {
+        const entry = catalog.ofKind(kind)[0]
+        if (!entry) return null
+        return (
+          <Tooltip key={kind} content={`${KINDS[kind].label}: drag or click to add`} side="right">
+            <button
+              type="button"
+              draggable
+              onDragStart={(e) => setDragPayload(e, entry.type)}
+              onClick={() => place(entry)}
+              aria-label={`Add ${KINDS[kind].label}`}
+              className="flex size-10 cursor-grab items-center justify-center rounded-[10px] transition-transform duration-150 hover:-translate-y-px active:cursor-grabbing"
+            >
+              <KindTile kind={kind} size={32} />
+            </button>
+          </Tooltip>
+        )
+      })}
+      <span className="my-1.5 h-px w-7 bg-line" />
+      {PALETTE_KINDS.filter((k) => !HERO.includes(k)).map((kind) => (
+        <RailFlyout key={kind} kind={kind} items={componentsForPicker(catalog, kind)} />
+      ))}
+    </aside>
+  )
+}
+
+function RailFlyout({ kind, items }: { kind: ComponentKind; items: CatalogComponent[] }) {
+  const [open, setOpen] = useState(false)
+  const featured = items.filter(isFeatured)
+  const shown = (featured.length ? featured : items).slice(0, 12)
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tooltip content={KINDS[kind].plural} side="right">
+        <PopoverTrigger asChild>
+          <button
+            type="button"
+            aria-label={KINDS[kind].plural}
+            className={cn(
+              'flex size-9 items-center justify-center rounded-[8px] transition-colors hover:bg-hover',
+              open && 'bg-active',
+            )}
+          >
+            <KindIcon kind={kind} size={16} />
+          </button>
+        </PopoverTrigger>
+      </Tooltip>
+      <PopoverContent side="right" align="start" className="w-[248px] p-1.5">
+        <div className="flex items-center justify-between px-2 pt-1 pb-1.5">
+          <span className="text-xs font-semibold text-fg">{KINDS[kind].plural}</span>
+          <span className="text-[10.5px] text-fg-faint tabular-nums">{items.length}</span>
+        </div>
+        <div className="max-h-[360px] overflow-y-auto">
+          {shown.map((c) => (
+            <PaletteItem key={c.type} entry={c} onDone={() => setOpen(false)} />
+          ))}
+        </div>
+        {items.length > shown.length && (
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              useUi.getState().setPaletteCollapsed(false)
+            }}
+            className="mt-1 flex h-7 w-full items-center rounded-[6px] px-2 text-xs text-fg-subtle hover:bg-hover hover:text-fg"
+          >
+            Browse all {items.length} {KINDS[kind].plural.toLowerCase()}…
+          </button>
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }

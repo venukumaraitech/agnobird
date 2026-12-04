@@ -37,6 +37,11 @@ export function useShortcuts(): void {
         runCommand('view.code')
         return
       }
+      if (mod && key === 'b') {
+        e.preventDefault()
+        runCommand('view.palette')
+        return
+      }
       if (mod && key === 'l') {
         e.preventDefault()
         runCommand('view.chat')

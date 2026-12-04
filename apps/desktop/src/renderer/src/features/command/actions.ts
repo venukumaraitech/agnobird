@@ -152,6 +152,17 @@ export const COMMANDS: AppCommand[] = [
     run: () => useUi.getState().togglePanel('code'),
   },
   {
+    id: 'view.palette',
+    title: 'Toggle components sidebar',
+    group: 'View',
+    shortcut: 'mod+b',
+    enabled: hasProject,
+    run: () => {
+      const rail = document.querySelector('[aria-label="Expand components"]') !== null
+      useUi.getState().setPaletteCollapsed(!rail)
+    },
+  },
+  {
     id: 'view.chat',
     title: 'Toggle chat',
     group: 'View',

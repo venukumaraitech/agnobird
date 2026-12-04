@@ -7,16 +7,21 @@ type Point = { x: number; y: number }
 let centerFn: (() => Point) | null = null
 let fitFn: (() => void) | null = null
 let revealFn: ((p: Point) => void) | null = null
+let keepFn: (() => void) | null = null
+/** Pixels on the right of the canvas covered by a floating panel. */
+let inset = 0
 
 export const canvasBridge = {
-  register(center: () => Point, fit: () => void, reveal: (p: Point) => void) {
+  register(center: () => Point, fit: () => void, reveal: (p: Point) => void, keep: () => void) {
     centerFn = center
     fitFn = fit
     revealFn = reveal
+    keepFn = keep
     return () => {
       centerFn = null
       fitFn = null
       revealFn = null
+      keepFn = null
     }
   },
   /** Pan so a node at this flow position is visible (no-op when it already is). */
@@ -31,5 +36,16 @@ export const canvasBridge = {
   },
   fit() {
     fitFn?.()
+  },
+  /** Refit only if part of the flow is out of view (after the visible area shrank). */
+  keepInView() {
+    keepFn?.()
+  },
+  /** Width covered by a floating panel on the right; fitting and revealing avoid it. */
+  setInset(px: number) {
+    inset = Math.max(0, Math.round(px))
+  },
+  get inset() {
+    return inset
   },
 }

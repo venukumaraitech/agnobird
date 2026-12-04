@@ -281,7 +281,7 @@ function NotRunning() {
   } else {
     body = (
       <>
-        <span className="relative flex size-12 items-center justify-center rounded-[14px] bg-brand/[0.1] shadow-[inset_0_0_0_1px_oklch(0.84_0.15_162/0.22)]">
+        <span className="relative flex size-12 items-center justify-center rounded-[14px] bg-brand/[0.1] shadow-[inset_0_0_0_1px_rgb(255_64_23/0.25)]">
           <Play size={18} className="ml-0.5 text-brand" fill="currentColor" />
         </span>
         <h3 className="mt-4 text-[15px] font-semibold text-fg">Talk to your agents</h3>
@@ -300,7 +300,7 @@ function NotRunning() {
           <Play size={12} fill="currentColor" /> Run project
           <Kbd
             shortcut="mod+r"
-            className="ml-1 opacity-70 [&_kbd]:bg-black/15 [&_kbd]:text-brand-fg"
+            className="ml-1 opacity-70 [&_kbd]:bg-white/20 [&_kbd]:text-white"
           />
         </Button>
         <p className="mt-3 text-[11px] text-fg-faint">
@@ -482,7 +482,7 @@ function Meta({ message }: { message: ChatMessage }) {
 
 function RunError({ message }: { message: ChatMessage }) {
   return (
-    <div className="mt-1.5 flex items-start gap-2 rounded-[9px] bg-danger/[0.07] px-3 py-2 text-[12.5px] text-fg-muted shadow-[inset_0_0_0_1px_oklch(0.7_0.19_23/0.18)]">
+    <div className="mt-1.5 flex items-start gap-2 rounded-[9px] bg-danger/[0.07] px-3 py-2 text-[12.5px] text-fg-muted shadow-[inset_0_0_0_1px_rgb(244_63_94/0.2)]">
       <AlertCircle size={14} className="mt-px shrink-0 text-danger" />
       <div className="min-w-0 flex-1">
         <p className="break-words">{message.error}</p>
@@ -757,7 +757,7 @@ export function RunControl() {
   const busy = isBusy(status)
   if (status.state === 'running')
     return (
-      <div className="flex h-7 items-center gap-0.5 rounded-[7px] bg-success/[0.1] pr-0.5 pl-2.5 shadow-[inset_0_0_0_1px_oklch(0.8_0.15_158/0.22)]">
+      <div className="flex h-7 items-center gap-0.5 rounded-[7px] bg-success/[0.1] pr-0.5 pl-2.5 shadow-[inset_0_0_0_1px_rgb(34_197_94/0.25)]">
         <span className="relative mr-1.5 flex size-1.5">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
           <span className="relative inline-flex size-1.5 rounded-full bg-success" />
@@ -793,7 +793,7 @@ export function RunControl() {
       <button
         type="button"
         onClick={toggle}
-        className="flex h-7 items-center gap-1.5 rounded-[7px] bg-brand px-2.5 text-xs font-semibold text-brand-fg shadow-[inset_0_1px_0_oklch(1_0_0/0.25)] transition-colors hover:bg-brand-strong"
+        className="flex h-7 items-center gap-1.5 rounded-[7px] bg-brand px-3 font-mono text-[11px] font-medium tracking-[0.04em] text-brand-fg uppercase shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] transition-colors hover:bg-brand-strong"
       >
         <Play size={11} fill="currentColor" />
         Run

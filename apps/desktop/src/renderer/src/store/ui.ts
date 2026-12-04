@@ -4,13 +4,20 @@ import { create } from 'zustand'
 export type PanelView = 'code' | 'chat'
 
 interface Persisted {
+  /** null = automatic: a slim rail when the window is too narrow for the full palette. */
+  paletteCollapsed: boolean | null
   panelOpen: boolean
   panelView: PanelView
   panelWidth: number
 }
 
 const KEY = 'shepherd.ui'
-const DEFAULTS: Persisted = { panelOpen: true, panelView: 'code', panelWidth: 520 }
+const DEFAULTS: Persisted = {
+  paletteCollapsed: null,
+  panelOpen: true,
+  panelView: 'code',
+  panelWidth: 520,
+}
 
 function load(): Persisted {
   try {
@@ -19,6 +26,7 @@ function load(): Persisted {
       codeWidth?: number
     }
     return {
+      paletteCollapsed: typeof raw.paletteCollapsed === 'boolean' ? raw.paletteCollapsed : null,
       panelOpen: raw.panelOpen ?? raw.codeOpen ?? DEFAULTS.panelOpen,
       panelView: raw.panelView === 'chat' ? 'chat' : 'code',
       panelWidth: raw.panelWidth ?? raw.codeWidth ?? DEFAULTS.panelWidth,
@@ -42,6 +50,8 @@ interface UiStore extends Persisted {
   /** Show `view` (or hide the panel if it is already showing `view`). */
   togglePanel(view: PanelView, open?: boolean): void
   setPanelWidth(width: number): void
+  /** Collapse or expand the palette (an explicit choice that overrides the automatic one). */
+  setPaletteCollapsed(collapsed: boolean): void
   setCodeFile(path: string | null): void
 }
 
@@ -69,10 +79,12 @@ export const useUi = create<UiStore>((set, get) => ({
       panelWidth: Math.round(Math.min(PANEL_WIDTH.max, Math.max(PANEL_WIDTH.min, width))),
     }),
   setCodeFile: (codeFile) => set({ codeFile }),
+  setPaletteCollapsed: (paletteCollapsed) => set({ paletteCollapsed }),
 }))
 
 useUi.subscribe((s) => {
   const persisted: Persisted = {
+    paletteCollapsed: s.paletteCollapsed,
     panelOpen: s.panelOpen,
     panelView: s.panelView,
     panelWidth: s.panelWidth,

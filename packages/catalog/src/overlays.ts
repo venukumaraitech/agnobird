@@ -31,7 +31,7 @@ export const KINDS: Record<ComponentKind, KindMeta> = {
   agent: {
     label: 'Agent',
     plural: 'Agents',
-    icon: 'bot',
+    icon: 'scan-face',
     accent: 'agent',
     placement: 'node',
     blurb: 'An LLM with instructions, tools, knowledge and memory.',

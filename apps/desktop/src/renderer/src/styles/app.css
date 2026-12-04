@@ -8,47 +8,48 @@
  */
 @theme static {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Surfaces, from the canvas up. */
-  --color-canvas: oklch(0.145 0.004 286);
-  --color-surface: oklch(0.175 0.005 286);
-  --color-raised: oklch(0.205 0.006 286);
-  --color-overlay: oklch(0.225 0.007 286);
-  --color-hover: oklch(1 0 0 / 0.045);
-  --color-active: oklch(1 0 0 / 0.075);
+  /* Surfaces, from the canvas up: the zinc scale Agno's product uses. */
+  --color-canvas: #111113;
+  --color-surface: #18181b;
+  --color-raised: #1f1f23;
+  --color-overlay: #232327;
+  --color-hover: rgb(250 250 250 / 0.045);
+  --color-active: rgb(250 250 250 / 0.08);
 
-  /* Lines. */
-  --color-line: oklch(1 0 0 / 0.07);
-  --color-line-strong: oklch(1 0 0 / 0.12);
+  /* Lines: hairlines. */
+  --color-line: rgb(250 250 250 / 0.08);
+  --color-line-strong: rgb(250 250 250 / 0.14);
 
   /* Text. */
-  --color-fg: oklch(0.96 0.003 286);
-  --color-fg-muted: oklch(0.72 0.008 286);
-  --color-fg-subtle: oklch(0.56 0.01 286);
-  --color-fg-faint: oklch(0.42 0.01 286);
+  --color-fg: #fafafa;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-fg-faint: #52525b;
 
-  /* Brand: pasture mint. */
-  --color-brand: oklch(0.84 0.15 162);
-  --color-brand-strong: oklch(0.76 0.16 162);
-  --color-brand-fg: oklch(0.2 0.04 162);
-  --color-brand-soft: oklch(0.84 0.15 162 / 0.14);
+  /* Brand: Agno's signal orange. */
+  --color-brand: #ff4017;
+  --color-brand-strong: #e8350e;
+  --color-brand-fg: #ffffff;
+  --color-brand-soft: rgb(255 64 23 / 0.16);
 
   /* Status. */
-  --color-danger: oklch(0.7 0.19 23);
-  --color-warning: oklch(0.83 0.15 80);
-  --color-info: oklch(0.76 0.12 240);
-  --color-success: oklch(0.8 0.15 158);
+  --color-danger: #f43f5e;
+  --color-warning: #f59e0b;
+  --color-info: #60a5fa;
+  --color-success: #22c55e;
 
-  /* Component kinds. */
-  --color-kind-agent: oklch(0.76 0.15 293);
-  --color-kind-team: oklch(0.76 0.13 245);
-  --color-kind-workflow: oklch(0.83 0.14 72);
-  --color-kind-model: oklch(0.77 0.15 350);
-  --color-kind-tool: oklch(0.8 0.11 200);
-  --color-kind-knowledge: oklch(0.86 0.16 128);
-  --color-kind-storage: oklch(0.76 0.05 255);
-  --color-kind-safety: oklch(0.72 0.17 28);
+  /* Component kinds. The primitives (agent, team, workflow) share the brand orange, as in
+     Agno; supporting kinds are quiet tints so the primitives lead. */
+  --color-kind-agent: #ff4017;
+  --color-kind-team: #ff6a3d;
+  --color-kind-workflow: #ff8f5a;
+  --color-kind-model: #c4b5fd;
+  --color-kind-tool: #93c5fd;
+  --color-kind-knowledge: #86efac;
+  --color-kind-storage: #a1a1aa;
+  --color-kind-safety: #fcd34d;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -125,7 +126,7 @@
     user-select: text;
   }
   ::selection {
-    background: oklch(0.84 0.15 162 / 0.3);
+    background: rgb(255 64 23 / 0.3);
   }
   :focus-visible {
     outline: 2px solid var(--color-brand);
@@ -154,8 +155,8 @@
   --xy-edge-stroke-width: 1.5;
   --xy-connectionline-stroke: var(--color-brand);
   --xy-connectionline-stroke-width: 1.5;
-  --xy-selection-background-color: oklch(0.84 0.15 162 / 0.06);
-  --xy-selection-border: 1px solid oklch(0.84 0.15 162 / 0.5);
+  --xy-selection-background-color: rgb(255 64 23 / 0.06);
+  --xy-selection-border: 1px solid rgb(255 64 23 / 0.5);
   --xy-handle-background-color: var(--color-raised);
   --xy-handle-border-color: var(--color-line-strong);
 }
@@ -228,28 +229,12 @@
 
 /* ---------------------------------------------------------------- welcome */
 .welcome-glow {
-  background: radial-gradient(60% 100% at 50% -20%, oklch(0.84 0.15 162 / 0.09), transparent 70%);
+  background: radial-gradient(50% 90% at 20% -30%, rgb(255 64 23 / 0.12), transparent 70%);
 }
-.welcome-action {
-  display: flex;
-  height: 36px;
-  min-width: 200px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px 0 12px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-fg);
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  transition:
-    background-color 120ms,
-    box-shadow 120ms;
-}
-.welcome-action:hover {
-  background: var(--color-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+.welcome-preview {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgb(250 250 250 / 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
 /* ---------------------------------------------------------------- code panel */
@@ -310,7 +295,7 @@
 }
 .code-line-selected,
 .code-line-selected:hover {
-  background: oklch(0.84 0.15 162 / 0.07);
+  background: rgb(255 64 23 / 0.08);
 }
 .code-line-selected::before {
   content: "";
@@ -320,7 +305,7 @@
   background: var(--color-brand);
 }
 .code-line-selected > span:first-child {
-  background: color-mix(in oklch, var(--color-surface), oklch(0.84 0.15 162) 7%);
+  background: color-mix(in oklch, var(--color-surface), rgb(255 64 23) 8%);
   color: var(--color-fg-subtle);
 }
 .code-line-fresh {
@@ -328,7 +313,7 @@
 }
 @keyframes code-flash {
   from {
-    background: oklch(0.84 0.15 162 / 0.2);
+    background: rgb(255 64 23 / 0.2);
   }
   to {
     background: transparent;
@@ -508,4 +493,14 @@
   to {
     visibility: hidden;
   }
+}
+
+/* The minimap only helps when the canvas has room for it. */
+@container (max-width: 760px) {
+  .minimap {
+    display: none;
+  }
+}
+.react-flow {
+  container-type: inline-size;
 }

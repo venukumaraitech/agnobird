@@ -117,7 +117,7 @@ function PanelToggle({
         className={cn(
           'flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-xs font-medium transition-colors',
           active
-            ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_oklch(0.84_0.15_162/0.25)]'
+            ? 'bg-brand/[0.12] text-brand shadow-[inset_0_0_0_1px_rgb(255_64_23/0.3)]'
             : 'text-fg-muted hover:bg-hover hover:text-fg',
         )}
       >
