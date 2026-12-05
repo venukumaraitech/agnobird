@@ -48,7 +48,10 @@ export const useRuntime = create<RuntimeStore>((set, get) => ({
   init() {
     if (initialized) return
     initialized = true
-    host.runtime.onStatus((status) => set({ status }))
+    host.runtime.onStatus((status) => {
+      set({ status })
+      if (status.state === 'running') useUi.getState().markRun()
+    })
     host.runtime.onLog((line) => set((s) => ({ logs: [...s.logs, line].slice(-MAX_LOGS) })))
     void host.runtime.status().then((status) => set({ status }))
     void host.runtime.logs().then((logs) => set({ logs: logs.slice(-MAX_LOGS) }))

@@ -310,6 +310,11 @@ Shepherd has **its own look**, light only. It does not copy agno.com or any othe
   Below 40px the logo uses a bolder cut (thicker outlines, no fine details) so it stays crisp.
 - **Screenshots are real**: captured from the app's web build (`pnpm --filter @shepherd/desktop
   web`). Numbers on the page are checked against the bundled catalog.
+- **Progressive disclosure**: the inspector shows only what a kind needs (an agent: name, model,
+  instructions, tools) plus anything required or already set; every other setting is behind
+  "Show all settings", which is remembered. Nested cards (a model) show required and set fields,
+  the rest behind "more options". Empty connection slots appear only on the selected card. A
+  blank canvas asks what to build; then a dismissable three-step checklist leads to the first run.
 - **App defaults**: the code panel starts closed so the canvas has room; panels toggle from one
   neutral segmented control, and Run is the only filled button in the title bar.
 - **Website**: product first. The hero is a real screenshot of a team mid-run, then the three

@@ -685,7 +685,12 @@ function NestedComponentCard({
   collapsedByDefault?: boolean
 }) {
   const [open, setOpen] = useState(!collapsedByDefault)
+  const [more, setMore] = useState(false)
   const essentials = entry ? (paramSections(entry)[0]?.params ?? []).slice(0, 6) : []
+  // Required and already-set fields first; the rest wait behind "More options".
+  const key = (p: CatalogParam) => p.required || params[p.name] !== undefined || p.name === 'id'
+  const shown = more ? essentials : essentials.filter(key)
+  const hiddenCount = essentials.length - shown.length
   const setCount = Object.keys(params).length
   return (
     <div className="overflow-hidden rounded-[10px] bg-ink/[0.025] shadow-[inset_0_0_0_1px_var(--color-line)]">
@@ -718,7 +723,7 @@ function NestedComponentCard({
       </div>
       {open && essentials.length > 0 && (
         <div className="border-t border-line py-1">
-          {essentials.map((p) => (
+          {shown.map((p) => (
             <ParamField
               key={p.name}
               param={p}
@@ -735,6 +740,15 @@ function NestedComponentCard({
               }}
             />
           ))}
+          {hiddenCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setMore(true)}
+              className="mx-3 my-1 flex h-7 items-center gap-1 text-xs font-medium text-fg-subtle hover:text-fg"
+            >
+              <Plus size={12} /> {hiddenCount} more option{hiddenCount === 1 ? '' : 's'}
+            </button>
+          )}
         </div>
       )}
     </div>

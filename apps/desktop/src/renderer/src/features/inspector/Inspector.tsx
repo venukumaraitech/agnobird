@@ -32,8 +32,16 @@ import {
 } from '@/lib/ui-icons'
 import { useDoc } from '@/store/document'
 import { toast } from '@/store/toasts'
+import { useUi } from '@/store/ui'
 import { titleOf } from '../canvas/graph'
 import { ParamField } from './fields'
+
+/** What a newcomer needs to fill in, per kind. Everything else is one click away. */
+const BASIC: Partial<Record<ComponentKind, string[]>> = {
+  agent: ['name', 'model', 'instructions', 'tools'],
+  team: ['name', 'mode', 'model', 'members', 'instructions'],
+  workflow: ['name', 'steps'],
+}
 
 export function Inspector() {
   const selection = useDoc((s) => s.selection)
@@ -85,6 +93,24 @@ function ComponentInspector({ id }: { id: string }) {
   }
 
   const totalParams = sections.reduce((n, s) => n + s.params.length, 0)
+  const allSettings = useUi((s) => s.allSettings)
+  const setAllSettings = useUi((s) => s.setAllSettings)
+  const [essentials, ...rest] = sections
+  // The basic view: the few fields each kind needs, plus anything required or already set.
+  const basic = new Set(entry ? (BASIC[entry.kind] ?? []) : [])
+  const basicParams = (essentials?.params ?? []).filter(
+    (p) => basic.has(p.name) || p.required || component.params[p.name] !== undefined,
+  )
+  const restCount =
+    rest.reduce((n, s) => n + s.params.length, 0) +
+    (essentials?.params.length ?? 0) -
+    basicParams.length
+  const restSet = rest.reduce(
+    (n, s) => n + s.params.filter((p) => component.params[p.name] !== undefined).length,
+    0,
+  )
+  // Only the essentials until the user asks for everything (or searches).
+  const showAll = allSettings || restCount === 0
 
   return (
     <>
@@ -149,19 +175,8 @@ function ComponentInspector({ id }: { id: string }) {
             </MenuContent>
           </Menu>
         </div>
-        <button
-          type="button"
-          title="Copy import path"
-          onClick={() => {
-            void navigator.clipboard.writeText(component.type)
-            toast.quiet('Import path copied')
-          }}
-          className="mt-2.5 block max-w-full truncate rounded-[5px] bg-ink/[0.03] px-1.5 py-0.5 text-left font-mono text-[11px] text-fg-subtle hover:text-fg-muted"
-        >
-          {component.type}
-        </button>
         {entry?.description && (
-          <p className="mt-2 line-clamp-3 text-xs leading-[17px] text-fg-muted">
+          <p className="mt-2.5 line-clamp-2 text-xs leading-[17px] text-fg-subtle">
             {entry.description}
           </p>
         )}
@@ -176,7 +191,7 @@ function ComponentInspector({ id }: { id: string }) {
         </div>
       )}
 
-      {totalParams > 8 && (
+      {showAll && totalParams > 8 && (
         <div className="border-b border-line px-3 py-2">
           <div className="relative">
             <Search
@@ -186,7 +201,7 @@ function ComponentInspector({ id }: { id: string }) {
             <Input
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder={`Filter ${totalParams} settings…`}
+              placeholder="Search settings…"
               className="pl-7"
             />
             {filter && (
@@ -209,25 +224,64 @@ function ComponentInspector({ id }: { id: string }) {
             This component type is not in the Agno catalog, so its settings can't be edited here.
           </p>
         )}
-        {filtered.map((section, i) => (
-          <Section
-            key={section.title}
-            title={section.title}
-            count={section.params.filter((p) => component.params[p.name] !== undefined).length}
-            defaultOpen={i === 0 || Boolean(q)}
-            forceOpen={Boolean(q)}
-          >
-            {section.params.map((p) => (
-              <ParamField
-                key={p.name}
-                param={p}
-                value={component.params[p.name]}
-                ownerId={id}
-                onChange={(v, opts) => change(p.name, v, opts)}
-              />
-            ))}
-          </Section>
-        ))}
+        {!showAll && essentials ? (
+          <>
+            <div className="pt-2 pb-1">
+              {basicParams.map((p) => (
+                <ParamField
+                  key={p.name}
+                  param={p}
+                  value={component.params[p.name]}
+                  ownerId={id}
+                  onChange={(v, opts) => change(p.name, v, opts)}
+                />
+              ))}
+            </div>
+            <div className="px-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setAllSettings(true)}
+                className="flex h-9 w-full items-center justify-center gap-1.5 rounded-[8px] text-xs font-medium text-fg-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-hover hover:text-fg"
+              >
+                Show all settings
+                <span className="text-fg-faint">
+                  · {restCount} more{restSet > 0 ? `, ${restSet} changed` : ''}
+                </span>
+              </button>
+            </div>
+          </>
+        ) : (
+          filtered.map((section, i) => (
+            <Section
+              key={section.title}
+              title={section.title}
+              count={section.params.filter((p) => component.params[p.name] !== undefined).length}
+              defaultOpen={i === 0 || Boolean(q)}
+              forceOpen={Boolean(q)}
+            >
+              {section.params.map((p) => (
+                <ParamField
+                  key={p.name}
+                  param={p}
+                  value={component.params[p.name]}
+                  ownerId={id}
+                  onChange={(v, opts) => change(p.name, v, opts)}
+                />
+              ))}
+            </Section>
+          ))
+        )}
+        {showAll && restCount > 0 && !q && (
+          <div className="px-3 pt-3">
+            <button
+              type="button"
+              onClick={() => setAllSettings(false)}
+              className="flex h-8 w-full items-center justify-center rounded-[8px] text-xs text-fg-subtle hover:bg-hover hover:text-fg"
+            >
+              Show essentials only
+            </button>
+          </div>
+        )}
         {q && filtered.length === 0 && (
           <p className="px-4 py-6 text-center text-xs text-fg-subtle">
             No settings match “{filter}”.

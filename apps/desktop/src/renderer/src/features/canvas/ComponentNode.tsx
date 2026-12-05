@@ -80,6 +80,8 @@ function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
   const tools = data.tools.slice(0, MAX_TOOL_CHIPS)
   const extraTools = data.tools.length - tools.length
   const hasBody = data.model || data.tools.length > 0
+  // Empty slots are connection points: show them only on the card you are working on.
+  const slots = data.slots.filter((slot) => selected || slot.targets.length > 0)
 
   return (
     <div
@@ -155,16 +157,18 @@ function ComponentNodeView({ data, selected }: NodeProps<ComponentNodeType>) {
         </div>
       )}
 
-      {data.slots.length > 0 && (
+      {slots.length > 0 && (
         <div className="border-t border-line py-1">
-          {data.slots.map((slot) => {
+          {slots.map((slot) => {
             const filled = slot.targets.length > 0
             return (
               <div
                 key={slot.key}
                 className="relative flex h-7 items-center justify-between px-3 text-xs"
               >
-                <span className={filled ? 'text-fg-muted' : 'text-fg-faint'}>{slot.label}</span>
+                <span className={filled ? 'text-fg-muted' : 'text-fg-faint'}>
+                  {filled ? slot.label : `+ ${slot.label}`}
+                </span>
                 <span className="mr-2 min-w-0 truncate pl-3 text-right text-fg-faint tabular-nums">
                   {slot.list ? (filled ? slot.targets.length : '') : (slot.titles[0] ?? '')}
                 </span>

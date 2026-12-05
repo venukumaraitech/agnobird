@@ -9,6 +9,12 @@ interface Persisted {
   panelOpen: boolean
   panelView: PanelView
   panelWidth: number
+  /** Inspector: every setting (true) or only the essentials (false). */
+  allSettings: boolean
+  /** The getting-started checklist was dismissed. */
+  guideDismissed: boolean
+  /** The project has been run at least once (ticks the last checklist step). */
+  hasRun: boolean
 }
 
 const KEY = 'shepherd.ui'
@@ -17,6 +23,9 @@ const DEFAULTS: Persisted = {
   panelOpen: false,
   panelView: 'code',
   panelWidth: 440,
+  allSettings: false,
+  guideDismissed: false,
+  hasRun: false,
 }
 
 function load(): Persisted {
@@ -30,6 +39,9 @@ function load(): Persisted {
       panelOpen: raw.panelOpen ?? raw.codeOpen ?? DEFAULTS.panelOpen,
       panelView: raw.panelView === 'chat' ? 'chat' : 'code',
       panelWidth: raw.panelWidth ?? raw.codeWidth ?? DEFAULTS.panelWidth,
+      allSettings: raw.allSettings === true,
+      guideDismissed: raw.guideDismissed === true,
+      hasRun: raw.hasRun === true,
     }
   } catch {
     return DEFAULTS
@@ -53,6 +65,9 @@ interface UiStore extends Persisted {
   /** Collapse or expand the palette (an explicit choice that overrides the automatic one). */
   setPaletteCollapsed(collapsed: boolean): void
   setCodeFile(path: string | null): void
+  setAllSettings(all: boolean): void
+  dismissGuide(): void
+  markRun(): void
 }
 
 export const PANEL_WIDTH = { min: 360, max: 960, default: 440 }
@@ -80,6 +95,9 @@ export const useUi = create<UiStore>((set, get) => ({
     }),
   setCodeFile: (codeFile) => set({ codeFile }),
   setPaletteCollapsed: (paletteCollapsed) => set({ paletteCollapsed }),
+  setAllSettings: (allSettings) => set({ allSettings }),
+  dismissGuide: () => set({ guideDismissed: true }),
+  markRun: () => set({ hasRun: true }),
 }))
 
 useUi.subscribe((s) => {
@@ -88,6 +106,9 @@ useUi.subscribe((s) => {
     panelOpen: s.panelOpen,
     panelView: s.panelView,
     panelWidth: s.panelWidth,
+    allSettings: s.allSettings,
+    guideDismissed: s.guideDismissed,
+    hasRun: s.hasRun,
   }
   localStorage.setItem(KEY, JSON.stringify(persisted))
 })

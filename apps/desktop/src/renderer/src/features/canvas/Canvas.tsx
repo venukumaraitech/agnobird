@@ -27,6 +27,7 @@ import { useDoc } from '@/store/document'
 import { canvasBridge } from './bridge'
 import { ComponentNode } from './ComponentNode'
 import { getDragPayload } from './dnd'
+import { CanvasGuide } from './Guide'
 import { buildGraph, type ComponentNode as ComponentNodeType, slotsFor } from './graph'
 import { placeComponent } from './placement'
 import { RefEdge } from './RefEdge'
@@ -307,6 +308,7 @@ function CanvasInner() {
         />
         <ZoomControls />
       </ReactFlow>
+      <CanvasGuide />
     </div>
   )
 }
